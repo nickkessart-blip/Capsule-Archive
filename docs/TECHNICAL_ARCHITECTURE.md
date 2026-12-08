@@ -24,3 +24,14 @@ Target low-end Intel i3 / 6 GB RAM / GeForce 620M-class machine. Keep sprites sm
 
 ## Tests
 Pure domain unit tests; integration for open-pack-to-save; smoke browser test; screenshot capture and visual review; mobile viewport and touch checks; no external requests.
+
+
+## Prototype 0.1 implementation note
+The first deployed candidate is deliberately simpler than the long-term architecture:
+- site/index.html is the semantic screen shell.
+- site/styles.css contains responsive layout and CSS capsule-open animation.
+- site/app.js currently contains the six-species data, UI rendering, collection, pack, roster, expedition and persistence logic. Extract pure domain modules and deterministic tests before the next major feature.
+- site/sw.js and site/manifest.webmanifest provide static offline caching and install metadata.
+- No build step, framework, CDN or runtime network dependency.
+- The current expedition is a deterministic/simple team power check with a timed combat report. It is not a full battle simulator.
+- Generated WebP hero and six-creature atlas are prototype art only. Final production art needs independent editable source layers and dormant/intermediate/active states.
