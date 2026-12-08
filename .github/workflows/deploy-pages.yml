@@ -30,8 +30,9 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Validate static prototype
+      - name: Validate domain logic and static prototype
         run: |
+          npm run verify
           test -s site/index.html
           test -s site/styles.css
           test -s site/app.js
@@ -61,8 +62,6 @@ jobs:
               raise SystemExit("Unexpected external CSS URL")
           print("Static HTML, manifest, local CSS and core screen anchors validated.")
           PY
-          node --check site/app.js
-          node --check site/sw.js
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
         with:
