@@ -60,8 +60,9 @@
 
 
 ## Next development gate — Prototype 0.2
-- [ ] Extract data and pure domain logic from app.js into separate modules.
-- [ ] Add deterministic unit tests for packs, collection, duplicates, team and expedition.
+- [x] Extract species/pack data and pure game rules into modules.
+- [x] Add 10 deterministic unit tests for saves, pack odds, duplicates, roster, offline cap and expedition.
+- [ ] Add full browser integration tests for the screens and persistence.
 - [ ] Validate imports and malformed/corrupt save files.
 - [ ] Test real capsule reveal and pending reward recovery in a browser.
 - [ ] Fix narrow portrait phone layout based on an actual Android run.
