@@ -1,54 +1,64 @@
 # AI Handoff — Capsule Archive
 
-**Repository:** nickkessart-blip/Capsule-Archive  
-**Branch:** main  
-**State:** pre-production complete enough to begin implementation. No runtime code has been implemented or verified yet.
+Repository: nickkessart-blip/Capsule-Archive
+Branch: main
+State: playable prototype 0.1.0 committed under site/. GitHub Pages deployment workflow added. Confirm Actions result before claiming a live URL.
 
-## Mandatory reading order
+## Mandatory reading
 1. AGENTS.md
 2. MASTER_PROMPT_RU.md
-3. docs/GAME_BIBLE.md
+3. docs/GAME_BIBLE.md and docs/DIMENSIONS_FOUNDATION.md
 4. docs/MVP_SCOPE.md and docs/ROADMAP.md
-5. docs/TECHNICAL_ARCHITECTURE.md
-6. docs/DECISIONS.md and docs/OPEN_QUESTIONS.md
-7. docs/ART_BIBLE.md and docs/VISUAL_REFERENCE_GUIDE.md
-8. docs/visual-prompts/*.md
-9. docs/ASSET_CATALOG.md and research/REFERENCE_CATALOG.md
-10. .opencode/skills/README.md and relevant skill files
+5. docs/DECISIONS.md and docs/OPEN_QUESTIONS.md
+6. docs/ART_BIBLE.md and docs/VISUAL_REFERENCE_GUIDE.md
+7. docs/PROTOTYPE_MVP.md and docs/PLAYTEST_GUIDE.md
+8. docs/TECHNICAL_ARCHITECTURE.md and docs/ASSET_CATALOG.md
+9. research/REFERENCE_CATALOG.md and .opencode/skills/README.md
 
-## Canonical decisions
-- Original IP. Bakugan is only a systems/mechanics reference; never copy protected designs, names, logos, UI or assets.
-- Collection and pack opening are the primary product experience. Battle/expedition is a secondary resource loop.
-- Web-first, offline-first static HTML/CSS/ES modules. DOM/CSS for application UI; Phaser only for reveal and battle scenes if justified.
-- 2D pseudo-3D layered artwork, not a 3D runtime.
-- Premium collectible-miniature look with expressive stylized fantasy-character proportions.
-- Each species has a unique dormant form and a physical opening transformation.
-- Two starter series: Wild Nature and Ancient Forces; distinguish by shape language and motifs, not just color/material.
-- Five rarity tiers. Two pack types, each guarantees one creature. Published odds.
-- Duplicate copies yield species fragments; overflow yields universal Archive Data.
-- Initial offline reward cap: 8 hours, config-driven.
-- Single-player/offline-first. Local versioned saves with migration and export/import.
-- First content target: 15 species (8 Wild Nature, 7 Ancient Forces); only four polished species for the first vertical slice.
-- Phaser 3.90 is the preferred initial candidate for reveal/battle, but first compare it with the user's 3.80 DevKit and measure performance. Do not adopt Phaser 4 without a demonstrated benefit.
+## Product canon
+- Original IP only. Bakugan Dimensions is a systems reference; never copy protected art, names, character silhouettes, toy designs, music, or UI.
+- Preserve the Dimensions-inspired relationship: Brawler identity → functional hub → permanent creature album → team of three → fighting style → battle → layered rewards and progression.
+- Collection and pack opening are the primary product value; expeditions support collection progression.
+- Web-first, offline-first, static HTML/CSS/JavaScript. No backend/account/multiplayer in MVP.
+- Five rarity levels, Field and Relic packs, one guaranteed creature per pack, published odds.
+- Duplicate species yield species fragments; overflow into Archive Data is still a design target and requires further implementation.
+- Eight-hour initial offline reward cap.
+- Six prototype species currently exist; approved full-content goal remains 15.
 
-## Immediate implementation sequence
-1. Audit repository structure, existing DevKit, available skills and local run instructions. Do not overwrite or delete user files without evidence.
-2. Run a tiny Phaser compatibility/performance spike for 3.80.0 vs 3.90.0; choose the simplest reliable option. Record actual results, not assumptions.
-3. Build Slice A only: responsive app shell, navigation, placeholder screens, settings shell, local boot, error handling and a basic smoke test.
-4. Commit code and docs together. Update ROADMAP, CHANGELOG and this handoff after each completed task.
-5. Next implement a single end-to-end pack reveal with one original test creature, deterministic drop, physical transformation mockup and save persistence.
-6. Only after reveal pipeline works, build collection grid and first four production-quality species.
+## Implemented 0.1.0
+- site/index.html, site/styles.css, site/app.js.
+- Archive hub with Brawler profile and selected featured creature.
+- Album filters: all, Wild Nature, Ancient Forces, rare. Unknown silhouettes and selected creature details.
+- Field/Relic boosters with visible odds and one creature per pack.
+- Capsule reveal with separate rotating shell panels, core and creature emergence. Unclaimed paid reveal persists after closing/reload.
+- Team of three and four presets (Rush, Guard, Control, Combo). Duplicate slot assignment is rejected.
+- One basic simulated expedition, rewards and Brawler XP.
+- LocalStorage save, JSON export/import, reset, up to 8 hours offline rewards.
+- PWA manifest, icon, Service Worker cache.
+- Cropped generated concept artwork in site/assets/emberhorn-concept.webp and site/assets/creature-atlas.webp.
 
-## Required checks after each task
-- Run the app locally via HTTP server, not file://.
-- Check browser console for errors.
-- Test desktop and narrow mobile viewport.
-- Run domain tests if domain logic changed.
-- Record exactly which checks passed/failed and any untested items.
-- Commit every coherent task to main unless an explicit branch strategy is established.
+## Important implementation limits
+- 0.1.0 is a functional interaction prototype, not a finished game. Expedition is a simple power check/timed report, not a tactical battle simulator.
+- Reveal is CSS-based, not a Phaser/Canvas scene. This is intentionally a very lightweight first test, not a final renderer decision.
+- State and rules are currently mostly in site/app.js; next code task should extract pure domain logic into modules and add deterministic tests.
+- Creature atlas uses crops from the user's own generated reference boards. Some cards retain embedded framing; these are temporary placeholder art, not final production sprites.
+- No third-party open-source asset pack has been imported yet. Current visual files are original generated concept crops plus original inline SVG/icon work. For later asset integration, verify the exact per-asset license and attribution.
+- Browser-based interaction testing and physical Android QA have not yet been completed.
+- The GitHub Pages repo is private. Do not change visibility. Pages deployment availability depends on the owner's GitHub plan; if blocked, ask only for a deployment-host choice.
 
-## Important asset status
-The three generated concept images are visible in the original ChatGPT conversation. Their prompts are preserved under docs/visual-prompts/. The PNG binaries have not yet been committed to GitHub. Do not fabricate repository paths or claim the image files are present. All final game assets still require original production artwork and proper asset records.
+## Immediate next work
+1. Check latest Actions run "Capsule Archive - Deploy browser prototype"; get the URL only from successful deployment output.
+2. Run docs/PLAYTEST_GUIDE.md on desktop and a real Android phone.
+3. Fix all issues in boot → hub → album → booster → reveal/claim → team/style → expedition/reward → reload.
+4. Refactor app logic into data/domain/UI modules and add unit tests for save, pack odds, duplicate rewards, roster and expedition.
+5. Improve expedition feedback while keeping it secondary to collection.
+6. Replace atlas placeholders with independent layered creature art, including dormant/intermediate/active states.
+7. Benchmark Phaser 3.80 and 3.90 only before expanding visual scene complexity.
 
-## Critical user constraints
-The user is not a programmer and often works from an Android phone. Keep instructions short and executable. The target includes a low-end Intel i3 / 6 GB RAM / GeForce 620M-class PC. Avoid heavy shaders, large textures, excessive particles and unnecessary dependencies. Do not ask the user to reconnect GitHub; use the installed GitHub tools. Ask only when a genuinely product-critical choice cannot be resolved safely by a recommendation.
+## Commands
+Local preview from the repository root:
+python -m http.server 8000 --directory site
+Then open http://localhost:8000. From phone on same Wi-Fi use PC LAN IP with port 8000. Do not use file://.
+
+## Reporting rule
+Do not say deployed/live until Actions is successful. Do not say mobile-tested until tested on a physical Android device. Commit every coherent task together with CHANGELOG, ROADMAP, ASSET_CATALOG and this handoff. Keep instructions short and do not ask the user to reconnect GitHub.
