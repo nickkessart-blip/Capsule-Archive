@@ -52,7 +52,16 @@ Use a mixed visual treatment: expressive stylized proportions and clear characte
 - Detail density should vary by creature and rarity, but small-screen readability is mandatory.
 - Keep the same overall rendering logic across the collection so very different species still belong to one product.
 
-## 7. Creature readability
+## 7. Creature viewpoints and composition
+
+Do not force every creature into the same front-facing or three-quarter pose. Choose a deliberate viewpoint and composition for each species to best communicate its anatomy, silhouette, personality and signature features. Some creatures may be frontal, others in profile, three-quarter, low-angle, high-angle or dynamic poses.
+
+- Keep the collection visually coherent through consistent rendering quality, lighting logic, scale conventions and presentation framing, not identical camera angles.
+- Prioritize a clean silhouette and recognizable face or defining features at thumbnail size.
+- The chosen view is authored artwork, not a promise of free 360-degree inspection or real-time 3D rotation.
+- Transformation frames must preserve spatial continuity so the dormant form visibly unfolds into the active figure from the chosen presentation angle.
+
+## 8. Creature readability
 
 - Each species needs a recognizable silhouette at small display sizes.
 - Prefer a few memorable shape features over excessive surface detail.
@@ -60,25 +69,25 @@ Use a mixed visual treatment: expressive stylized proportions and clear characte
 - Keep effects short and restrained; do not hide the creature behind particles or bloom.
 - Design for 2D presentation and lightweight browser rendering first.
 
-## 8. World and interface
+## 9. World and interface
 
 - Archive technology should feel designed, modular and functional rather than generic neon cyberpunk.
 - Use consistent panel geometry, icon language, spacing and feedback states.
 - Reserve animation and bright effects for meaningful events: opening, discovery, rarity reveal, transformation and expedition rewards.
 - The collection screen must remain readable on narrow mobile screens and low-resolution displays.
 
-## 9. Color and rarity
+## 10. Color and rarity
 
 No final palette or rarity colors are approved yet. Rarity must not rely on color alone; combine color with shape, iconography, labels and restrained effects. Establish accessible contrast and test in grayscale.
 
-## 10. Motion principles
+## 11. Motion principles
 
 - Transformation should be legible as a sequence with anticipation, reveal and settling.
 - Keep routine UI transitions quick; reserve longer animation for pack opening and major discoveries.
 - Avoid expensive full-screen effects and continuous particles.
 - Provide reduced-motion behavior where practical.
 
-## 11. Technical art constraints
+## 12. Technical art constraints
 
 - Web-first, offline-capable 2D game.
 - Prioritize SVG, optimized PNG/WebP and CSS animation where appropriate.
@@ -86,11 +95,11 @@ No final palette or rarity colors are approved yet. Rarity must not rely on colo
 - Avoid large texture atlases, heavy shaders, unnecessary blur and high particle counts.
 - Test on the target low-end PC and a mobile browser before locking effects.
 
-## 12. Reference and asset rules
+## 13. Reference and asset rules
 
 References are for analysis, not permission to copy. Do not reuse protected characters, logos, models, screenshots, music or extracted game assets. Every shipped third-party asset requires a recorded source, creator, license, attribution requirements, modifications and file hash in docs/ASSET_CATALOG.md.
 
-## 13. Validation boards still required
+## 14. Validation boards still required
 
 - Creature silhouette and anatomy board.
 - Capsule closed/open state and transformation sequence.
