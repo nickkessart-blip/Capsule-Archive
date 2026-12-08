@@ -1,0 +1,69 @@
+# Capsule Archive — Art Bible (working draft)
+
+**Status:** Foundation approved; details remain to be validated with reference boards and prototype tests.
+
+## 1. Core art direction
+
+The visual foundation combines:
+- **Sci-fi collectible:** capsules, archive technology, scanners, display devices, laboratory/collector infrastructure and precise interface feedback.
+- **Stylized fantasy:** imaginative creature anatomy, expressive silhouettes, strong character identity and varied visual motifs.
+
+The technology frames and presents the collection. It does not force every creature to look like a robot. A creature may be organic, elemental, crystalline, spectral, mechanical or a deliberate hybrid, provided it belongs to the same fictional world.
+
+## 2. Visual hierarchy
+
+1. The creature is the primary emotional and visual focus.
+2. Its capsule / dormant form creates anticipation and establishes collectible identity.
+3. Rarity and series are communicated through controlled accents, framing, symbols and effects.
+4. The archive interface supports discovery without competing with the creature.
+
+## 3. Creature readability
+
+- Each species needs a recognizable silhouette at small display sizes.
+- Prefer a few memorable shape features over excessive surface detail.
+- Use distinct body proportions, posture and face/eye language to communicate personality.
+- Keep effects short and restrained; do not hide the creature behind particles or bloom.
+- Design for 2D presentation and lightweight browser rendering first.
+
+## 4. World and interface
+
+- Archive technology should feel designed, modular and functional rather than generic neon cyberpunk.
+- Use consistent panel geometry, icon language, spacing and feedback states.
+- Reserve animation and bright effects for meaningful events: opening, discovery, rarity reveal, transformation and expedition rewards.
+- The collection screen must remain readable on narrow mobile screens and low-resolution displays.
+
+## 5. Color and rarity
+
+No final palette or rarity colors are approved yet. Rarity must not rely on color alone; combine color with shape, iconography, labels and restrained effects. Establish accessible contrast and test in grayscale.
+
+## 6. Motion principles
+
+- Transformation should be legible as a sequence with anticipation, reveal and settling.
+- Keep routine UI transitions quick; reserve longer animation for pack opening and major discoveries.
+- Avoid expensive full-screen effects and continuous particles.
+- Provide reduced-motion behavior where practical.
+
+## 7. Technical art constraints
+
+- Web-first, offline-capable 2D game.
+- Prioritize SVG, optimized PNG/WebP and CSS animation where appropriate.
+- Use sprite sheets only when they materially simplify animation or improve performance.
+- Avoid large texture atlases, heavy shaders, unnecessary blur and high particle counts.
+- Test on the target low-end PC and a mobile browser before locking effects.
+
+## 8. Reference and asset rules
+
+References are for analysis, not permission to copy. Do not reuse protected characters, logos, models, screenshots, music or extracted game assets. Every shipped third-party asset requires a recorded source, creator, license, attribution requirements, modifications and file hash in docs/ASSET_CATALOG.md.
+
+## 9. Validation boards still required
+
+- Creature silhouette and anatomy board.
+- Capsule closed/open state and transformation sequence.
+- Two starter-series identity board.
+- Booster packaging and rarity treatment.
+- Archive hub and collection UI.
+- Creature detail, roster and expedition screens.
+- Battle readability and lightweight effects.
+- Typography, iconography, palette and sound direction.
+
+This document is a living foundation. Do not treat unresolved items as final art decisions.
