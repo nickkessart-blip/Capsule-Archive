@@ -1,12 +1,11 @@
 # Open Questions
 
-1. What is the final original IP name and visual identity? Working title Capsule Archive is temporary.
-2. What exact transformation choreography and construction rules will make each dormant collectible form visibly open/unfold into its active figure? The container can vary by creature, but a readable physical transformation is mandatory.
-3. **Resolved by D-021 and D-022:** The first series focuses on wild nature, beasts and elemental creatures; the second focuses on mythic, mystical and ancient beings. Their primary visual distinction is shape language and recurring motifs, supported by flexible material choices. Validate the final motifs, dormant-form language and palette through an art-direction board.
-4. How many rarity tiers are understandable without making collection feel like a slot machine?
-5. What is the duplicate sink: fragments, mastery, evolution material, or a combination?
-6. How much idle reward time should be capped? Tune with retention/economy prototype.
-7. Should pack contents be one guaranteed figure or multiple contents with a guaranteed figure?
-8. Is the first release purely single-player/offline or does a later optional cloud save matter?
-9. Which Phaser version wins the technical spike?
-10. What is the minimum viable creature data schema and animation set?
+All foundational product and art-direction questions have been closed with recommended defaults in D-023 through D-032. Remaining work is validation, tuning and implementation rather than another round of broad concept decisions.
+
+## Validation tasks (not blockers for beginning the vertical slice)
+1. Validate the premium miniature × expressive character treatment with the generated visual reference boards.
+2. Benchmark Phaser 3.80.0 DevKit versus 3.90.0 on the target low-end PC and a mobile browser; retain the simpler compatible option if performance is effectively equal.
+3. Tune exact pack odds, duplicate fragment thresholds, progression costs and 8-hour idle reward rates through deterministic simulation and playtests.
+4. Confirm the final original IP name and logo before public release; Capsule Archive remains a working title.
+5. Validate readability, accessibility, reduced-motion behavior and touch targets on mobile.
+6. Finalize exact species designs and asset production files after the first four-species vertical slice proves the pipeline.
