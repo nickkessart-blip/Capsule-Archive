@@ -1,5 +1,18 @@
 # Roadmap
 
+## Implemented prototype 0.1.0
+- [x] Responsive Web shell, profile and hub navigation.
+- [x] Album, series/rarity filters and unknown species.
+- [x] Two packs, visible odds and one guaranteed creature.
+- [x] Physical shell-opening animation and durable pending reveal.
+- [x] Three-member roster and four Fighting Styles.
+- [x] Basic expedition/reward loop.
+- [x] Local save, export/import, duplicate fragments and 8-hour offline cap.
+- [x] PWA manifest, icon and Service Worker cache.
+- [x] GitHub Pages workflow with static/JavaScript syntax validation.
+- [ ] Confirm Pages deployment and actual public preview URL.
+- [ ] Real browser testing and physical Android playtest.
+
 ## Phase 0 — Preflight
 - [ ] Проверить репозиторий, Node/npm, доступные шаблоны DevKit.
 - [ ] Сравнить Phaser 3.80.0 / 3.90.0 / 4.2.1 на одинаковом минимальном тесте.
@@ -44,3 +57,13 @@
 - [ ] Проверка устройств, сборка и release checklist.
 
 Правило: следующий Slice не начинается, пока предыдущий не проходит критерии приёмки.
+
+
+## Next development gate — Prototype 0.2
+- [ ] Extract data and pure domain logic from app.js into separate modules.
+- [ ] Add deterministic unit tests for packs, collection, duplicates, team and expedition.
+- [ ] Validate imports and malformed/corrupt save files.
+- [ ] Test real capsule reveal and pending reward recovery in a browser.
+- [ ] Fix narrow portrait phone layout based on an actual Android run.
+- [ ] Add individual closed/intermediate/active state art for the first four creatures.
+- [ ] Only after the above, compare Phaser 3.80 / 3.90 for optional reveal/battle scenes.
