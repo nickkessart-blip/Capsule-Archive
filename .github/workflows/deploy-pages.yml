@@ -1,0 +1,55 @@
+name: Capsule Archive - Deploy browser prototype
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "site/**"
+      - ".github/workflows/deploy-pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: capsule-archive-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Validate static prototype
+        run: |
+          test -s site/index.html
+          python - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          class Check(HTMLParser):
+              pass
+          page = Path("site/index.html").read_text(encoding="utf-8")
+          parser = Check()
+          parser.feed(page)
+          parser.close()
+          required = ["screen-hub", "screen-album", "screen-boosters", "screen-team", "screen-expedition", "reveal-modal"]
+          missing = [item for item in required if item not in page]
+          if missing:
+              raise SystemExit("Missing core UI: " + ", ".join(missing))
+          print("Static HTML parse passed; core screens found.")
+          PY
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Upload static site
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
