@@ -33,9 +33,12 @@ jobs:
       - name: Validate static prototype
         run: |
           test -s site/index.html
+          test -s site/styles.css
+          test -s site/app.js
           test -s site/sw.js
           test -s site/manifest.webmanifest
           test -s site/assets/emberhorn-concept.webp
+          test -s site/assets/creature-atlas.webp
           python - <<'PY'
           from html.parser import HTMLParser
           from pathlib import Path
@@ -46,16 +49,19 @@ jobs:
           parser = Check()
           parser.feed(page)
           parser.close()
-          required = ["screen-hub", "screen-album", "screen-boosters", "screen-team", "screen-expedition", "reveal-modal"]
+          required = ["styles.css", "app.js"]
           missing = [item for item in required if item not in page]
+          screens = ["screen-hub", "screen-album", "screen-boosters", "screen-team", "screen-expedition", "reveal-modal"]
+          missing += [item for item in screens if item not in page]
           if missing:
-              raise SystemExit("Missing core UI: " + ", ".join(missing))
-          script = page.split("<script>", 1)[1].split("</script>", 1)[0]
-          Path("/tmp/capsule-inline.js").write_text(script, encoding="utf-8")
+              raise SystemExit("Missing app requirements: " + ", ".join(missing))
           json.loads(Path("site/manifest.webmanifest").read_text(encoding="utf-8"))
-          print("Static HTML, manifest and core screens validated.")
+          css = Path("site/styles.css").read_text(encoding="utf-8")
+          if "http://" in css or "https://" in css:
+              raise SystemExit("Unexpected external CSS URL")
+          print("Static HTML, manifest, local CSS and core screen anchors validated.")
           PY
-          node --check /tmp/capsule-inline.js
+          node --check site/app.js
           node --check site/sw.js
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
