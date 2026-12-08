@@ -10,3 +10,14 @@
 - Two research PDFs in the complete project archive.
 - Toolchain verification: Phaser 3.90 / 4.2.1, Capacitor 9.1.1 and Tauri 2.12.
 - Clarified offline idle rewards as elapsed-time simulation on next launch, not a background timer.
+
+## [0.1.0-playable] - 2026-12-09
+- Added responsive Brawler hub, album, booster selection, team setup, Fighting Styles and expedition screens.
+- Implemented Field and Relic packs with visible odds and one guaranteed creature.
+- Added CSS capsule-opening animation with separate physical shell panels and creature reveal.
+- Added durable pending reward state, local save, import/export, duplicate fragments and 8-hour offline reward cap.
+- Added an original cropped Emberhorn hero image and a six-creature WebP atlas from the user's previously generated concept boards.
+- Added PWA manifest, SVG app icon, Service Worker offline cache and GitHub Pages deploy workflow.
+- Split runtime into index.html, styles.css and app.js.
+- JavaScript syntax validation is configured in the GitHub Actions workflow; check actual run result before claiming validation passed.
+- Real browser and physical Android testing remain outstanding.
