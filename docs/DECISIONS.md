@@ -12,6 +12,7 @@
 - D-012: Visual foundation is a hybrid of sci-fi collectible and stylized fantasy. The world, capsules, archive and interface use a coherent technological language; creatures remain imaginative, expressive and varied rather than uniformly mechanical. This is an art-direction foundation, not a restriction that every creature must contain machinery.
 - D-013: Every creature must have a distinct dormant collectible form and a clearly visible transformation-opening sequence into its active figure. The dormant container may be a capsule, shell, crystal, relic or other creature-specific object, but the reveal/unfolding into the figure is a core fantasy and must never be reduced to a static swap or simple fade.
 - D-014: Creature construction uses a mixed material/anatomy language. Mechanical joints and panels, organic bodies, crystal structures, armor and energy features may coexist across the roster. Each creature should have a coherent species identity and a physically readable opening transformation; the entire roster must not look uniformly robotic or uniformly soft/cartoonish.
+- D-015: The creature roster has a deliberately broad personality and mood range: cute/friendly, majestic, strange, mysterious, intimidating and dangerous designs can coexist. Each creature must remain appealing and collectible through a distinct silhouette and identity; the game should not force every species into a single cute or grim tone.
 
 ## Proposed / needs validation
 - D-009: Phaser 3.80.0 baseline from DevKit, compare against 3.90.0 and 4.2.1 before Slice A.
