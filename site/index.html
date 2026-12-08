@@ -16,7 +16,7 @@
 <header class="top">
 <div class="brand"><div class="logo">◇</div><div>CAPSULE ARCHIVE<small>ARCHIVE NETWORK · BROWSER PROTOTYPE</small></div></div>
 <div class="wallet"><div class="currency">◈ <b id="gems">120</b></div><div class="currency">◉ <b id="coins">1400</b></div></div>
-<div class="profile"><div class="avatar">🧑‍🚀</div><div><strong id="brawler">Броулер · Новичок</strong><div class="small muted">УР. <b id="level">1</b> · <span id="xp">0 / 100 XP</span></div></div></div>
+<div class="profile"><div class="avatar">🧑‍🚀</div><div><strong id="brawler">Броулер · Новичок</strong><div class="small muted">УР. <b id="level">1</b> · <span id="xp">0 / 100 XP</span></div></div><button data-go="settings" aria-label="Настройки" style="margin-left:8px;padding:7px 10px">⚙</button></div>
 </header>
 <nav class="nav" id="nav">
 <button data-screen="hub" class="on"><b>⌂</b>Архив</button><button data-screen="album"><b>▦</b>Альбом</button><button data-screen="boosters"><b>◈</b>Бустеры</button><button data-screen="team"><b>♧</b>Команда</button><button data-screen="expedition"><b>⚔</b>Экспедиции</button>
@@ -67,7 +67,7 @@ if(s.kind==="stone")shape='<path d="M27 27 L52 12 L78 26 L88 55 L76 83 L49 92 L2
 return '<svg viewBox="0 0 100 105" width="'+size+'" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g'+s.id+'" x1="0" y1="0" x2="1" y2="1"><stop stop-color="'+s.c2+'"/><stop offset="1" stop-color="'+s.c1+'"/></linearGradient></defs><ellipse cx="52" cy="94" rx="34" ry="6" fill="#020914" opacity=".55"/>'+shape.replaceAll("C1",'url(#g'+s.id+')').replaceAll("C2",s.c2)+'<ellipse cx="56" cy="52" rx="25" ry="22" fill="none" stroke="#fff" opacity=".12" stroke-width="3"/>'+eyes+'</svg>'}
 function showToast(t){let x=document.getElementById("toast");x.textContent=t;x.classList.add("show");setTimeout(()=>x.classList.remove("show"),2300)}
 function raritySort(r){return rarities.indexOf(r)}
-function teamPower(){const n=state.team.reduce((a,id)=>a+(id?({Common:12,Uncommon:17,Rare:22,Epic:27,Legendary:34}[get(id)?.rarity]||0):0),0);return Math.round(n*({Rush:1.12,Guard:1.05,Control:1.08,Combo:1.1}[state.style]||1))}
+function teamPower(){const n=state.team.reduce((a,id)=>a+(id?({Common:18,Uncommon:22,Rare:25,Epic:30,Legendary:36}[get(id)?.rarity]||0):0),0);return Math.round(n*({Rush:1.12,Guard:1.05,Control:1.08,Combo:1.1}[state.style]||1))}
 function get(id){return species.find(s=>s.id===id)}
 function count(){return Object.keys(state.owned).filter(k=>state.owned[k]>0).length}
 function renderHeader(){document.getElementById("coins").textContent=state.coins;document.getElementById("gems").textContent=state.gems;document.getElementById("level").textContent=state.level;document.getElementById("xp").textContent=state.xp+" / 100 XP";document.getElementById("stat-level").textContent=state.level;document.getElementById("stat-xp").textContent=state.xp+" / 100";document.getElementById("xp-bar").style.width=state.xp+"%";document.getElementById("collection-count").textContent=count()+" / "+species.length+" найдено";document.getElementById("album-progress").textContent=count()+" / "+species.length;document.getElementById("stat-species").textContent=count()+" / "+species.length;document.getElementById("team-power").textContent=teamPower();document.getElementById("exp-power").textContent="Сила отряда: "+teamPower()}
