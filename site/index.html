@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#090f19"><meta name="description" content="Capsule Archive — собирай существ, раскрывай капсулы, собирай команду.">
+<meta name="theme-color" content="#090f19"><link rel="manifest" href="./manifest.webmanifest"><meta name="description" content="Capsule Archive — собирай существ, раскрывай капсулы, собирай команду.">
 <title>Capsule Archive · Архив коллекционера</title>
 <style>
 :root{color-scheme:dark;--bg:#080e17;--panel:#111d2b;--panel2:#17283a;--line:#29455d;--cyan:#65d8ff;--gold:#ffca68;--muted:#91a7bb;--text:#edf6ff;--green:#73e0b0;--purple:#c7a2ff}
@@ -95,5 +95,6 @@ document.getElementById("import-save").onclick=()=>document.getElementById("impo
 document.getElementById("import-file").onchange=async e=>{try{let x=JSON.parse(await e.target.files[0].text());if(x.version!==1||!x.owned||!Array.isArray(x.team))throw Error();state={...structuredClone(initial),...x};save();refresh();showToast("Сохранение импортировано")}catch{showToast("Файл сохранения не распознан")}};
 document.getElementById("reset-save").onclick=()=>{if(confirm("Удалить весь локальный прогресс?")){state=structuredClone(initial);save();refresh();showToast("Новый архив создан")}};
 const elapsed=Math.max(0,Math.min(8*60*60*1000,Date.now()-(state.lastSeen||Date.now())));if(elapsed>60000){let reward=Math.floor(elapsed/3600000)*25;state.coins+=reward;if(reward)showToast("Офлайн-награда: +"+reward+" монет")};state.lastSeen=Date.now();save();refresh();if(location.hash&&document.getElementById("screen-"+location.hash.slice(1)))go(location.hash.slice(1));
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}
 </script>
 </body></html>
