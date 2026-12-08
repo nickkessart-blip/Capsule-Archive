@@ -1,0 +1,20 @@
+{
+  "name": "Capsule Archive",
+  "short_name": "Capsule",
+  "description": "Коллекция трансформирующихся существ.",
+  "lang": "ru",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#080e17",
+  "theme_color": "#090f19",
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
