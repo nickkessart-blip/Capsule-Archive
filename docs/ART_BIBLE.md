@@ -23,6 +23,7 @@ Every creature has two designed states: a compact dormant collectible form and a
 
 - The transformation must be understandable in silhouette, even at small size.
 - The active figure should visibly emerge from or be assembled out of the dormant form; avoid a simple dissolve or instant model swap.
+- Creature construction may mix mechanical joints/panels, organic anatomy, crystals, armor and energy motifs. Choose materials to support each species identity rather than applying one material recipe to the entire roster.
 - Give the sequence anticipation, mechanical/physical release, reveal and a brief final pose.
 - Each species may have its own transformation motif, while sharing timing and visual grammar so the collection feels coherent.
 - Keep the first implementation 2D-friendly and lightweight; layered sprites, vector parts and CSS/Phaser animation are valid approaches.
