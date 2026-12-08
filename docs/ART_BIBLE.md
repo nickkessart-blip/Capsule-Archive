@@ -32,7 +32,17 @@ Every creature has two designed states: a compact dormant collectible form and a
 
 The collection should contain a broad range of creature personalities rather than a single uniform mood. Cute companions, playful oddities, majestic guardians, mysterious entities and dangerous predators may coexist. Each design needs a clear emotional read and a memorable identity. Contrast between species makes opening boosters and completing the collection more rewarding. Avoid making every creature either harmlessly cute or relentlessly aggressive.
 
-## 5. Creature readability
+## 5. Rendering approach: 2D pseudo-3D
+
+The approved presentation is 2D pseudo-3D. Creatures and dormant forms should feel like small physical collectible figures with volume and depth, while remaining lightweight 2D assets suitable for a browser game.
+
+- Build depth through layered artwork, perspective, overlapping forms, controlled highlights, material shading and cast shadows.
+- Use limited parallax or small presentation turns only where they improve the sense of volume; do not promise unrestricted 360-degree inspection.
+- Transformations can use separated illustrated parts, pivot-based movement, scale/rotation and frame sequences to make the dormant object physically unfold into the active creature.
+- Prefer reusable layered source files and optimized exported PNG/WebP assets. Keep a clean fallback for small screens and low-end devices.
+- This is not a mandate for real-time 3D models, 3D rendering, complex shaders or a 3D engine.
+
+## 6. Creature readability
 
 - Each species needs a recognizable silhouette at small display sizes.
 - Prefer a few memorable shape features over excessive surface detail.
@@ -40,25 +50,25 @@ The collection should contain a broad range of creature personalities rather tha
 - Keep effects short and restrained; do not hide the creature behind particles or bloom.
 - Design for 2D presentation and lightweight browser rendering first.
 
-## 6. World and interface
+## 7. World and interface
 
 - Archive technology should feel designed, modular and functional rather than generic neon cyberpunk.
 - Use consistent panel geometry, icon language, spacing and feedback states.
 - Reserve animation and bright effects for meaningful events: opening, discovery, rarity reveal, transformation and expedition rewards.
 - The collection screen must remain readable on narrow mobile screens and low-resolution displays.
 
-## 7. Color and rarity
+## 8. Color and rarity
 
 No final palette or rarity colors are approved yet. Rarity must not rely on color alone; combine color with shape, iconography, labels and restrained effects. Establish accessible contrast and test in grayscale.
 
-## 8. Motion principles
+## 9. Motion principles
 
 - Transformation should be legible as a sequence with anticipation, reveal and settling.
 - Keep routine UI transitions quick; reserve longer animation for pack opening and major discoveries.
 - Avoid expensive full-screen effects and continuous particles.
 - Provide reduced-motion behavior where practical.
 
-## 9. Technical art constraints
+## 10. Technical art constraints
 
 - Web-first, offline-capable 2D game.
 - Prioritize SVG, optimized PNG/WebP and CSS animation where appropriate.
@@ -66,11 +76,11 @@ No final palette or rarity colors are approved yet. Rarity must not rely on colo
 - Avoid large texture atlases, heavy shaders, unnecessary blur and high particle counts.
 - Test on the target low-end PC and a mobile browser before locking effects.
 
-## 10. Reference and asset rules
+## 11. Reference and asset rules
 
 References are for analysis, not permission to copy. Do not reuse protected characters, logos, models, screenshots, music or extracted game assets. Every shipped third-party asset requires a recorded source, creator, license, attribution requirements, modifications and file hash in docs/ASSET_CATALOG.md.
 
-## 11. Validation boards still required
+## 12. Validation boards still required
 
 - Creature silhouette and anatomy board.
 - Capsule closed/open state and transformation sequence.
