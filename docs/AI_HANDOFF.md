@@ -26,7 +26,7 @@ State: playable prototype 0.1.0 committed under site/. GitHub Pages workflow add
 - Six prototype species currently exist; approved full-content goal remains 15.
 
 ## Implemented 0.1.0
-- site/index.html, site/styles.css, site/app.js.
+- site/index.html, site/styles.css, site/app.js, site/js/game-data.js, site/js/game-core.js.
 - Archive hub with Brawler profile and selected featured creature.
 - Album filters: all, Wild Nature, Ancient Forces, rare. Unknown silhouettes and selected creature details.
 - Field/Relic boosters with visible odds and one creature per pack.
@@ -34,13 +34,15 @@ State: playable prototype 0.1.0 committed under site/. GitHub Pages workflow add
 - Team of three and four presets (Rush, Guard, Control, Combo). Duplicate slot assignment is rejected.
 - One basic simulated expedition, rewards and Brawler XP.
 - LocalStorage save, JSON export/import, reset, up to 8 hours offline rewards.
+- Pure domain rules extracted to game-core.js; 10 Node unit tests in tests/game-core.test.js.
+- npm scripts: npm run verify runs Node syntax checks and the test suite.
 - PWA manifest, icon, Service Worker cache.
 - Cropped generated concept artwork in site/assets/emberhorn-concept.webp and site/assets/creature-atlas.webp.
 
 ## Important implementation limits
 - 0.1.0 is a functional interaction prototype, not a finished game. Expedition is a simple power check/timed report, not a tactical battle simulator.
 - Reveal is CSS-based, not a Phaser/Canvas scene. This is intentionally a very lightweight first test, not a final renderer decision.
-- State and rules are currently mostly in site/app.js; next code task should extract pure domain logic into modules and add deterministic tests.
+- Screen/UI wiring remains in site/app.js; the main data and game rules are now extracted into site/js modules. Continue extracting UI event modules only when necessary.
 - Creature atlas uses crops from the user's own generated reference boards. Some cards retain embedded framing; these are temporary placeholder art, not final production sprites.
 - No third-party open-source asset pack has been imported yet. Current visual files are original generated concept crops plus original inline SVG/icon work. For later asset integration, verify the exact per-asset license and attribution.
 - Browser-based interaction testing and physical Android QA have not yet been completed.
@@ -61,4 +63,4 @@ python -m http.server 8000 --directory site
 Then open http://localhost:8000. From phone on same Wi-Fi use PC LAN IP with port 8000. Do not use file://.
 
 ## Reporting rule
-Do not say deployed/live until Actions is successful. Do not say mobile-tested until tested on a physical Android device. Commit every coherent task together with CHANGELOG, ROADMAP, ASSET_CATALOG and this handoff. Keep instructions short and do not ask the user to reconnect GitHub.
+10 domain tests passed in the Actions run log. Do not say deployed/live until Actions deployment is successful. Do not say mobile-tested until tested on a physical Android device. Commit every coherent task together with CHANGELOG, ROADMAP, ASSET_CATALOG and this handoff. Keep instructions short and do not ask the user to reconnect GitHub.
