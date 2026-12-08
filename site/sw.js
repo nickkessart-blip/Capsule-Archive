@@ -2,9 +2,12 @@ const CACHE_NAME = "capsule-archive-static-v01";
 const CORE_FILES = [
   "./",
   "./index.html",
+  "./styles.css",
+  "./app.js",
   "./manifest.webmanifest",
   "./assets/icon.svg",
-  "./assets/emberhorn-concept.webp"
+  "./assets/emberhorn-concept.webp",
+  "./assets/creature-atlas.webp"
 ];
 
 self.addEventListener("install", (event) => {
