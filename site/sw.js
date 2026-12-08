@@ -1,9 +1,11 @@
-const CACHE_NAME = "capsule-archive-static-v01";
+const CACHE_NAME = "capsule-archive-static-v02";
 const CORE_FILES = [
   "./",
   "./index.html",
   "./styles.css",
   "./app.js",
+  "./js/game-data.js",
+  "./js/game-core.js",
   "./manifest.webmanifest",
   "./assets/icon.svg",
   "./assets/emberhorn-concept.webp",
