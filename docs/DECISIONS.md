@@ -10,6 +10,7 @@
 - D-007: Local versioned saves with migrations and export/import.
 - D-008: Start with 12–18 species, two series, two pack types, three roster slots, one expedition.
 - D-012: Visual foundation is a hybrid of sci-fi collectible and stylized fantasy. The world, capsules, archive and interface use a coherent technological language; creatures remain imaginative, expressive and varied rather than uniformly mechanical. This is an art-direction foundation, not a restriction that every creature must contain machinery.
+- D-013: Every creature must have a distinct dormant collectible form and a clearly visible transformation-opening sequence into its active figure. The dormant container may be a capsule, shell, crystal, relic or other creature-specific object, but the reveal/unfolding into the figure is a core fantasy and must never be reduced to a static swap or simple fade.
 
 ## Proposed / needs validation
 - D-009: Phaser 3.80.0 baseline from DevKit, compare against 3.90.0 and 4.2.1 before Slice A.
