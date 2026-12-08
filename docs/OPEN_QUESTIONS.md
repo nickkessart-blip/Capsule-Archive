@@ -1,11 +1,31 @@
-# Open Questions
+# Open Questions and validation plan
 
-All foundational product and art-direction questions have been closed with recommended defaults in D-023 through D-032. Remaining work is validation, tuning and implementation rather than another round of broad concept decisions.
+The user has accepted the dual-foundation direction. No broad concept question blocks the next production step. Remaining work should be solved by testing, not by sending long questionnaires.
 
-## Validation tasks (not blockers for beginning the vertical slice)
-1. Validate the premium miniature × expressive character treatment with the generated visual reference boards.
-2. Benchmark Phaser 3.80.0 DevKit versus 3.90.0 on the target low-end PC and a mobile browser; retain the simpler compatible option if performance is effectively equal.
-3. Tune exact pack odds, duplicate fragment thresholds, progression costs and 8-hour idle reward rates through deterministic simulation and playtests.
-4. Confirm the final original IP name and logo before public release; Capsule Archive remains a working title.
-5. Validate readability, accessibility, reduced-motion behavior and touch targets on mobile.
-6. Finalize exact species designs and asset production files after the first four-species vertical slice proves the pipeline.
+## Technical validation
+- Compare local renderer options using the same tiny hub and defense scene.
+- Decide whether the 2D hub and battlefield share one runtime.
+- Measure boot time, bundle size, frame time, memory and touch input.
+
+## Battle validation
+- Test readability of three lanes on desktop and portrait mobile.
+- Tune Beacon health, enemy speed, spawn intervals and attack cooldowns.
+- Verify that Guardian, Striker and Controller roles produce different team decisions.
+- Tune the cost and frequency of pack purchases.
+- Validate the player's control load: lane priority, Protocol timing and between-wave swaps.
+- Tune Mastery retention after a failed run and boss difficulty.
+
+## Collection and economy
+- Balance creature/protocol chances per chapter pool.
+- Choose fragment thresholds and duplicate overflow behavior.
+- Confirm that every protocol has a distinct tactical purpose.
+- Tune permanent Mastery upgrade costs and chapter unlock requirements.
+- Validate save v1 → v2 migration and recovery from malformed saves.
+
+## UX and art
+- Validate the size and navigation of the first hub.
+- Establish a visual identity for the Archive Beacon and three lane paths.
+- Ensure all creature transformations read on small screens.
+- Test touch targets, reduced motion and color-independent rarity markers.
+
+The assistant should choose sensible defaults and resolve reversible details autonomously. Ask the user only when a decision is irreversible or materially changes the product.

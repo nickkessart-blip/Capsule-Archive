@@ -1,47 +1,43 @@
-# AGENTS.md — постоянные правила ИИ-агентов
+# AGENTS.md — permanent rules for AI agents
 
-## Перед любой задачей
-Прочитать README.md, MASTER_PROMPT_RU.md, docs/GAME_BIBLE.md, docs/DECISIONS.md, docs/ROADMAP.md, docs/MVP_SCOPE.md, профильные документы и релевантные навыки. Не спрашивать повторно сведения, которые уже есть в репозитории.
+## Start every task by reading
+Read `README.md`, `MASTER_PROMPT_RU.md`, `docs/GAME_BIBLE.md`, both foundation documents, `docs/CORE_LOOP.md`, `docs/COLLECTION_AND_PACKS.md`, `docs/DEFENSE_BATTLE_SPEC.md`, `docs/MVP_SCOPE.md`, `docs/ROADMAP.md`, `docs/TECHNICAL_ARCHITECTURE.md`, `docs/DECISIONS.md`, `docs/OPEN_QUESTIONS.md`, and `docs/AI_HANDOFF.md`. Then inspect the actual source tree and relevant tests. Never assume a document or skill folder exists merely because an old prompt mentions it.
 
-## Жёсткие продуктовые ограничения
-- Игра оригинальная и неофициальная. Bakugan — только внутренний референс. Не использовать названия, персонажей, логотипы, сюжет, музыку, модели, иллюстрации и узнаваемые конкретные дизайны правообладателей.
-- Главная ценность — коллекция трансформирующихся фигурок и открытие бустеров.
-- Idle-бои вторичны и обслуживают коллекционную прогрессию.
-- Dimensions — системный фундамент, но не повод делать 3D MMO.
-- MVP — маленький, законченный и проверяемый вертикальный срез.
-- Не добавлять PvP, торговлю, сервер/аккаунты, платные случайные бустеры, рекламу, кланы и социальную MMO-инфраструктуру в MVP.
-- Не вводить монетизацию до проверки бесплатного игрового цикла.
-- Не заявлять, что функция, тест, сборка или ресурс интегрированы, пока это не подтверждено.
+## Product canon
+- The game has two equal foundations: **Bakugan Dimensions** for avatar/world/hub/collection/squad/RPG meta-structure, and **Booster Pack Heroes** for the pack-driven wave-defense/incremental progression loop.
+- The intended game is an original 2D creature-collection strategy RPG with a navigable hub and real-time wave-based tower defense. It is not a passive idle collector.
+- Every creature has a compact dormant collectible form and a readable physical transformation into its active figure.
+- The persistent collection, three-creature squad, packs, battle, Mastery upgrades, chapter unlocks and hub must form one connected progression loop.
+- Prototype 0.1.1 is legacy scaffolding. Do not mistake its tabs and timed power-check expedition for the target game.
+- The long-term starter roster target is 15 original species across two series. Do not expand the roster ahead of the first proven gameplay vertical slice.
+- The first battle prototype uses a compact three-lane defense layout around an original Archive Beacon. This is a scope constraint for testing, not a requirement to copy another game's layout.
+- No PvP, trading, backend accounts, multiplayer, paid random packs, advertising, clans, chat or social MMO features in MVP.
 
-## Технические ограничения
-- HTML/CSS/JavaScript modules; Phaser — локальный рендерер reveal/боевой сцены. Сравнить Phaser 3.80.0, 3.90.0 и 4.2.1 коротким техническим spike.
-- Игра запускается на статическом локальном HTTP-сервере и совместима с GitHub Pages без backend.
-- Сначала Web. Android/desktop — обёртки позже, поверх общей кодовой базы.
-- Не использовать 3D, тяжёлые шейдеры, большие атласы или постоянную физическую симуляцию.
-- Игровые правила — чистые JS-модули без зависимости от Phaser.
-- Баланс и контент — в JSON/JS data-модулях, не в UI-коде.
-- Сохранения: schemaVersion, миграции, экспорт/импорт.
+## IP and asset safety
+All shipped names, creatures, silhouettes, capsules, lore, UI, icons, audio and effects must be original or individually cleared for use. Bakugan and Booster Pack Heroes are design references, not asset sources. Never copy their specific characters, units, names, exact capsule/toy designs, UI layouts, screenshots, music, code or extracted files. Record every third-party asset's source, author, license, attribution, acquisition date and modifications in `docs/ASSET_CATALOG.md`.
 
-## Рабочий процесс
-1. Определить измеримый результат и критерии приёмки.
-2. Изучить реализацию и контекст. Не переписывать всё ради узкой задачи.
-3. Разбить работу на небольшие автономные вертикальные шаги.
-4. Добавить тесты логики до расширения реализации.
-5. Реализовать один законченный срез.
-6. Запустить unit, smoke, desktop/mobile capture и визуальную проверку.
-7. Открыть скриншоты и оценить UI.
-8. Обновить roadmap, decisions, handoff, asset catalog и changelog.
-9. Коммитить каждый законченный этап.
-10. В отчёте указать файлы, commit/branch, проверки, ограничения и следующий шаг.
+Do not generate art unless the user explicitly asks for image generation in the current request.
 
-## Git
-Этот репозиторий — единственный source-of-truth новой игры и документации. Не коммитить в games-workspace, Shpy, Triglav и другие проекты. Проверять HEAD и статус перед записью. Пользователь просил не спрашивать разрешения на рутинные коммиты и обновления документации.
+## Technical constraints
+- Static Web deployment first; no backend or runtime CDN dependency.
+- Keep gameplay/domain rules independent from the renderer.
+- Use a lightweight 2D runtime for the walkable hub and wave-defense scene only after a measured compatibility spike. DOM/CSS remains appropriate for menus, collection and forms.
+- Preserve low-end PC and mobile-browser performance. Avoid full 3D, heavy shaders, large textures, excessive particles and unnecessary physics.
+- All assets must be local and optimized.
+- Save data must have an explicit schema version, migrations, validation and export/import.
+- Battle progression and random pack selection must be deterministic under seeded tests.
 
-## Definition of Done
-- Логика имеет тесты или повторяемый test case.
-- Нет ошибок консоли и отсутствующих локальных файлов.
-- Нет непреднамеренных внешних запросов.
-- Сохранения проверены, если затронуты.
-- Desktop/mobile визуально просмотрены.
-- Документы и статус обновлены.
-- Известен SHA коммита.
+## Required workflow
+1. Inspect the current branch, HEAD, tree and affected source before editing.
+2. State the measurable result and acceptance criteria.
+3. Make one small vertical slice at a time.
+4. Add unit tests for domain rules before expanding UI.
+5. Keep content definitions data-driven and validate references.
+6. Run `npm run verify` and relevant browser tests.
+7. Capture and visually inspect desktop and mobile layouts where tools permit.
+8. Update the roadmap, decisions, handoff and changelog.
+9. Commit each coherent completed task to `main`, unless the user explicitly requests another branch.
+10. Report exactly what changed, the commit, tests actually run and any remaining limitations.
+
+## Git and truthfulness
+This repository is the source of truth for this project. The user has authorized routine commits without repeated permission requests. Never claim that a build, device test, deployment or visual review succeeded unless a tool result proves it. Verify repository visibility and deployment from GitHub rather than repeating stale documentation.

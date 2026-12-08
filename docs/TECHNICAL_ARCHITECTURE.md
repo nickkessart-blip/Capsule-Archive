@@ -1,45 +1,70 @@
-# Technical Architecture
+# Technical Architecture — new direction
 
 ## Platform
-Static HTML5 app, CSS, ES modules. No backend for MVP. GitHub Pages compatible. Run via local HTTP server, never file://. No CDN or runtime network dependency.
+Static HTML5, CSS and JavaScript ES modules. No backend for the MVP. GitHub Pages-compatible and offline-capable after the first successful load. No CDN or runtime network dependency.
 
-## Rendering
-DOM/CSS for album, pack store, settings, inventory and navigation. Phaser only where a canvas scene materially improves reveal or battle presentation. Compare Phaser 3.80.0, 3.90.0 and 4.2.1 in a limited spike before locking version.
+## Runtime and rendering
+- DOM/CSS for profile, collection, pack shop, training, settings, result panels and accessibility-friendly overlays.
+- A lightweight 2D scene runtime for the navigable hub, reveal stage where helpful, and wave-defense battlefield.
+- Compare the current DevKit runtime with a local Phaser 3.90 candidate and, only if justified, Phaser 4.2.1. Measure local startup, compressed bundle size, memory, frame time, touch input and compatibility on the actual low-end target.
+- Keep all runtime packages local. Do not load scripts from a CDN.
+- No real-time 3D, high-end shaders, large continuous particle systems or unnecessary physics.
 
-## Layers
-- UI: screens and components.
-- Domain: pack, collection, roster, battle, economy.
-- Content: validated JSON/JS definitions.
-- Persistence: versioned local save, migrations, backup/export.
-- Platform adapter: clock, haptics, safe area and storage.
+## Scene boundaries
+- `BootScene`: asset manifest, save load and runtime readiness.
+- `HubScene`: Archivist movement, world collision, stations and transition points.
+- `DefenseScene`: Beacon, lanes, waves, enemies, defenders and battle feedback.
+- `RevealScene` or DOM overlay: physical pack opening and result confirmation.
+- DOM overlays: collection details, squad configuration, pack odds, upgrades, settings and result summary.
 
-## Domain contracts
-ContentRegistry, PackService, CollectionService, DuplicateService, RosterService, BattleSimulator, IdleRewardService, ProgressionService, EconomyService, SaveService, PlatformAdapter. Introduce only when each has a real, testable responsibility.
+## Domain layers
+1. **Content:** species, specimens, protocols, enemies, chapters, pack pools and wave data.
+2. **Domain:** seeded RNG, collection, pack purchases, lane assignments, combat rules, Mastery and chapter unlocks.
+3. **Simulation:** deterministic wave/attack timeline and state transitions.
+4. **Presentation:** Phaser or Canvas scene rendering plus DOM interface.
+5. **Persistence:** schema-versioned local save, migration, validation and backup.
+6. **Platform adapter:** clock, storage, safe-area, vibration and input abstraction.
 
-## Idle calculation
-Persist lastClaimAt. On next launch calculate elapsed wall-clock time, clamp to a configured cap, simulate rewards deterministically, and update timestamp. Service Workers are not a reliable background timer and must not be used as one. Handle clock rollback and corrupted timestamps.
+## Proposed domain modules
+- `content-registry.js`: validate and expose all game definitions.
+- `pack-service.js`: seeded draws, costs, chapter pools, pending pulls.
+- `collection-service.js`: species and specimen ownership, discovery history.
+- `duplicate-service.js`: fragment conversion and overflow rules.
+- `roster-service.js`: three-creature squad, lane assignment, reserve.
+- `defense-simulator.js`: fixed-step deterministic wave/combat state.
+- `wave-director.js`: authored wave schedule and boss phases.
+- `mastery-service.js`: rewards, permanent upgrades and unlock requirements.
+- `chapter-service.js`: boss-clear gates and next pack/region unlock.
+- `save-service.js`: schema v2, migrations and validation.
+- `platform-adapter.js`: storage, clock, touch, safe-area and vibration.
+
+Create modules only when there is a real responsibility and a test for it. Avoid a monolithic `app.js` and avoid service proliferation for naming's sake.
+
+## Save and migration
+The deployed prototype uses schema version 1. New gameplay data requires schema version 2. A migration must preserve currencies, discovered species, fragments, owned instances, squad choices and profile progress where valid. Invalid or unknown fields must not crash the game; offer recoverable backup/export behavior.
+
+Persist at stable transaction boundaries:
+- after a pack pull is claimed;
+- after an intermission purchase/choice;
+- after a wave ends;
+- after Mastery/upgrade spend;
+- after boss clear or final loss result.
+
+Pending pack pulls must prevent duplicate purchase and duplicate claim after reload.
+
+## Determinism and testing
+Use seeded RNG and stable simulation time steps. Unit tests cover:
+- pack pool boundaries and invalid pools;
+- duplicate draws and unique specimen IDs;
+- lane assignment and team constraints;
+- enemy pathing and Beacon damage;
+- allied attack ranges and cooldowns;
+- wave escalation and boss phases;
+- run win/loss and reward retention;
+- Mastery spend and chapter unlock;
+- save migration v1 → v2 and invalid-save recovery.
+
+Browser integration tests cover hub movement, station interaction, run start, intermission pack opening, reveal recovery, battle completion and save reload.
 
 ## Performance
-Target low-end Intel i3 / 6 GB RAM / GeForce 620M-class machine. Keep sprites small, avoid continuous particles and expensive filters, cap active entities, profile mobile browser. Record load time, frame time, asset bytes and memory where measurable.
-
-## Tests
-Pure domain unit tests; integration for open-pack-to-save; smoke browser test; screenshot capture and visual review; mobile viewport and touch checks; no external requests.
-
-
-## Prototype 0.1 implementation note
-The first deployed candidate is deliberately simpler than the long-term architecture:
-- site/index.html is the semantic screen shell.
-- site/styles.css contains responsive layout and CSS capsule-open animation.
-- site/app.js currently contains the six-species data, UI rendering, collection, pack, roster, expedition and persistence logic. Extract pure domain modules and deterministic tests before the next major feature.
-- site/sw.js and site/manifest.webmanifest provide static offline caching and install metadata.
-- No build step, framework, CDN or runtime network dependency.
-- The current expedition is a deterministic/simple team power check with a timed combat report. It is not a full battle simulator.
-- Generated WebP hero and six-creature atlas are prototype art only. Final production art needs independent editable source layers and dormant/intermediate/active states.
-
-
-## Prototype domain modules
-- site/js/game-data.js: species definitions, packs, rarity order and initial save profile.
-- site/js/game-core.js: save validation, weighted pack selection, duplicate claim, team power, offline reward cap and expedition result.
-- tests/game-core.test.js: deterministic Node tests. Run npm run verify from repository root.
-- site/app.js remains the UI coordinator and owns DOM event handlers/rendering. Avoid adding more business rules there; add them to game-core.js with tests.
-- Service Worker cache is versioned and precaches both domain modules for reliable first offline use.
+Target low-end laptops and Android browsers. Keep sprites and scene counts small, cap simultaneous enemies/effects, avoid full-screen blur and continuous particles, and profile real frame time. Never claim low-end support without a measured test or clearly labeled approximation.

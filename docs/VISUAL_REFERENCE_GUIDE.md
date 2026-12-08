@@ -1,32 +1,32 @@
 # Visual Reference Guide — Capsule Archive
 
-**Purpose:** production-facing visual direction for the first playable slice. Generated images are mood/layout references, not final UI or production creature assets.
+**Purpose:** guide the first playable hub-to-defense slice. Earlier generated concept boards remain optional mood references for creature rendering; their tab-based screen layout is superseded.
 
-## Approved visual target
-- Dark, restrained archive/lab interface; cyan/blue structural accents, gold reserved for high-value actions and discoveries.
-- Premium collectible-miniature presentation crossed with expressive stylized fantasy characters.
-- 2D pseudo-3D artwork: layered illustration, authored perspective, controlled highlights, cast shadows and small part-based animation.
-- Creature is always the primary focal point. UI frames it; UI must not compete with it.
-- Distinct dormant object and active creature for every species. The transition must physically unfold/split/hinge/rotate/expand; never just fade or swap.
-- Wild Nature: organic, asymmetrical, growth-driven shapes; varied materials and colors.
-- Ancient Forces: deliberate geometry, symbolic/relic motifs, controlled symmetry; varied materials and colors.
-- Battle is a supporting activity. Do not let battle HUD or combat effects dominate collection/reveal.
+## Target presentation
+- Compact navigable 2D hub with a visible Archivist avatar.
+- Functional locations embedded in the environment rather than a dashboard of tabs.
+- Sci-fi archive technology paired with expressive fantasy creature designs.
+- Premium collectible-miniature appearance with 2D pseudo-3D depth.
+- Dormant figure visibly unfolds into an active creature.
+- Readable three-lane defense arena around an original Archive Beacon.
+- Enemies, allies, wave state, Beacon health and boss telegraphs remain clear.
+- Booster opening is a major reward moment between waves.
+- DOM/CSS overlays remain acceptable for collection, pack odds, training, settings and results.
 
-## Reference images
-The first three concept images were generated in this conversation and are visible in its attachments:
-1. Archive hub / creature showcase — docs/visual-prompts/01-archive-hub.md
-2. Multi-screen gameplay overview (battle, collection, reveal, transformation) — docs/visual-prompts/02-gameplay-overview.md
-3. Battle + collection + transformation + pack opening + rare discovery montage — docs/visual-prompts/03-feature-montage.md
+## Main scenes
+1. **Hub:** avatar movement, paths, stations, Chapter Gate and archive display.
+2. **Defense:** three lanes, allies, enemies, Beacon health and wave HUD.
+3. **Pack reveal:** sealed pack, figure/protocol reveal, reward confirmation.
+4. **Archive:** dormant/active forms, role, stats, levels, abilities and discovery status.
+5. **Training:** Mastery spend and upgrade outcomes.
+6. **Chapter map:** frontier routes, current boss, locked/unlocked pack pools.
 
-**Repository binary status:** the image files themselves have not been committed to GitHub in this update. Do not assume a path exists under the repository. The prompt briefs below preserve the generation instructions so the boards can be regenerated or recreated by an artist. When the images are added later, place them in docs/visual-reference/ and update this index.
+## Small-screen rules
+- Keep all three lanes visible in portrait mode.
+- Stack side panels; do not shrink enemies/creatures below readable size.
+- Put lane priority and Protocol controls within thumb reach.
+- Avoid hover-only interactions.
+- Provide reduced-motion and skippable reveal behavior.
 
-## What to build from these references
-- Archive hub: central display pedestal, current expedition summary, creature identity panel, compact capsule/pack rail, currencies and navigation.
-- Collection: responsive grid, series filters, unknown silhouettes, selected creature details and rarity cues.
-- Reveal: dormant capsule → visible physical opening → active creature → result card and claim action.
-- Transformation: show at least three readable states (closed, mid-open, active); the final animation may use more frames/parts.
-- Battle: one readable arena lane, three allied units maximum, enemy telegraphs, clear HP bars, small number of effects, fast feedback.
-- Mobile: preserve the hierarchy but stack panels; do not shrink desktop UI until unreadable.
-
-## Do not copy
-No Bakugan names, characters, logos, exact capsule designs, proprietary screenshots, creature silhouettes or recognizable UI layouts. All game creatures, marks, copy and interface details must be original.
+## IP protection
+Do not copy Bakugan or Booster Pack Heroes characters, exact silhouettes, toys, capsules, names, art, chapter names, card designs, UI layouts, screenshots, sound, text or code. All shipped work must be original.

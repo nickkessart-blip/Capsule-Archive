@@ -1,71 +1,62 @@
-# Roadmap
+# Roadmap — Capsule Archive
 
-## Implemented prototype 0.1.0
-- [x] Responsive Web shell, profile and hub navigation.
-- [x] Album, series/rarity filters and unknown species.
-- [x] Two packs, visible odds and one guaranteed creature.
-- [x] Physical shell-opening animation and durable pending reveal.
-- [x] Three-member roster and four Fighting Styles.
-- [x] Basic expedition/reward loop.
-- [x] Local save, export/import, duplicate fragments and 8-hour offline cap.
-- [x] PWA manifest, icon and Service Worker cache.
-- [x] GitHub Pages workflow with static/JavaScript syntax validation.
-- [x] Owner enabled GitHub Pages; deployment succeeded. Public preview: https://nickkessart-blip.github.io/Capsule-Archive/
-- [ ] Real browser testing and physical Android playtest.
+## Legacy baseline: 0.1.1
+- [x] Static browser prototype, collection, pack buttons, CSS reveal, local save and export/import.
+- [x] Ten domain unit tests and Pages workflow.
+- [x] Save-reset bug fix and successful deployment.
+- [ ] Full browser/Android playtest.
+- [ ] No real wave-defense gameplay exists yet.
 
-## Phase 0 — Preflight
-- [ ] Проверить репозиторий, Node/npm, доступные шаблоны DevKit.
-- [ ] Сравнить Phaser 3.80.0 / 3.90.0 / 4.2.1 на одинаковом минимальном тесте.
-- [ ] Проверить офлайн-запуск и GitHub Pages.
-- [ ] Зафиксировать стек и ADR.
+## Design pivot 0.2.0 — completed in documentation
+- [x] Establish Dimensions as the world/avatar/collection/squad/RPG foundation.
+- [x] Establish Booster Pack Heroes as the pack/wave-defense/Mastery/boss progression foundation.
+- [x] Replace the idle-expedition target with active three-lane defense.
+- [x] Define a compact walkable hub and the first gameplay vertical slice.
+- [x] Record the new canon in Game Bible, core loop, battle, packs, MVP and AI-agent rules.
 
-## Slice A — Bootable shell
-- [ ] Структура проекта и локальный HTTP сервер.
-- [ ] Responsive shell desktop/mobile.
-- [ ] Boot screen и состояние готовности.
-- [ ] Smoke test, console check, capture desktop/mobile.
-- [ ] window.__GAME_READY__ и __GAME_STATS__.
+## Next: 0.2.1 — technical and data foundation
+1. Inspect available DevKit/runtime templates.
+2. Benchmark local Phaser 3.80 and 3.90; test Phaser 4 only if there is a concrete benefit.
+3. Choose renderer based on startup size, touch support, memory and stable frame time.
+4. Design version-2 save model and migrate v1 data without losing valid collection/currency.
+5. Extract validated definitions for species, specimens, protocols, pack pools, enemies, waves and chapters.
+6. Add deterministic tests for pack pulls, lane assignments, combat, Beacon damage and reward retention.
 
-## Slice B — Pack reveal
-- [ ] Content schema и 3–5 тестовых оригинальных существ.
-- [ ] Seeded RNG, drop table и unit tests.
-- [ ] Reveal animation и reward card.
-- [ ] Выдача одного экземпляра в инвентарь.
+## Slice A — navigable hub
+- [ ] Small 2D hub room/plaza with controllable Archivist avatar.
+- [ ] Archive, Pack Terminal, Training Station and Chapter Gate.
+- [ ] Keyboard/mouse and mobile touch movement.
+- [ ] Interactions, doors/routes, hub-to-arena transition.
+- [ ] Save/reload position only if it improves the experience; do not overbuild world simulation.
 
-## Slice C — Collection
-- [ ] Album grid, неизвестные виды, фильтры.
-- [ ] Instance details и variants.
-- [ ] Duplicate conversion.
-- [ ] Save schema, migration, export/import.
-- [ ] Integration/regression tests.
+## Slice B — playable defense
+- [ ] Three approach lanes and Archive Beacon health.
+- [ ] Three distinct starter creatures and roles.
+- [ ] Two regular enemy archetypes and one boss.
+- [ ] Five waves, intermissions, boss phase and victory/loss.
+- [ ] Automated basic attacks plus lane priority and at least one player Protocol.
+- [ ] Deterministic simulation and battle state persistence.
 
-## Slice D — Team + idle expedition
-- [ ] Roster из трёх экземпляров.
-- [ ] Deterministic battle simulator.
-- [ ] Одна короткая экспедиция.
-- [ ] Offline reward cap и расчёт при возвращении.
+## Slice C — Booster Pack Heroes loop adaptation
+- [ ] Battle Credits earned from combat.
+- [ ] Chapter-specific booster pool and between-wave pack purchase.
+- [ ] Creature or Combat Protocol pull and durable reveal/claim.
+- [ ] New discoveries saved permanently, duplicates become fragments.
+- [ ] Reserve swap during intermissions.
+- [ ] Mastery rewards and three meaningful permanent upgrades.
+- [ ] Boss clear unlocks next chapter and pack pool.
 
-## Phase 2 — Content & polish
-- [ ] 12–18 видов и две серии.
-- [ ] Баланс выпадения, экономика и долгосрочные цели.
-- [ ] Accessibility, звук/вибрация с настройками.
-- [ ] Low-end profiling.
+## Slice D — complete vertical slice and QA
+- [ ] Hub → prepare → defend → open pack → upgrade → boss → unlock → return.
+- [ ] v1 → v2 save migration, backup/export/import and invalid-save recovery.
+- [ ] Browser integration tests and console/network checks.
+- [ ] Desktop and mobile visual review.
+- [ ] Performance profiling and reduced-motion behavior.
 
-## Phase 3 — Platform
-- [ ] Android wrapper после стабильного Web.
-- [ ] Desktop wrapper после Web.
-- [ ] Проверка устройств, сборка и release checklist.
+## Later
+- [ ] Expand to 15 original creatures across Wild Nature and Ancient Forces.
+- [ ] Additional chapters, bosses, enemy archetypes, booster pools and protocols.
+- [ ] Further avatar customization, optional missions and hub NPCs.
+- [ ] Android/desktop wrappers only after stable Web runtime.
 
-Правило: следующий Slice не начинается, пока предыдущий не проходит критерии приёмки.
-
-
-## Next development gate — Prototype 0.2
-- [x] Extract species/pack data and pure game rules into modules.
-- [x] Add 10 deterministic unit tests for saves, pack odds, duplicates, roster, offline cap and expedition.
-- [ ] Add full browser integration tests for the screens and persistence.
-- [x] Fix save-reset action to create a fresh valid save.
-- [ ] Validate imports and malformed/corrupt save files.
-- [ ] Test real capsule reveal and pending reward recovery in a browser.
-- [ ] Fix narrow portrait phone layout based on an actual Android run.
-- [ ] Add individual closed/intermediate/active state art for the first four creatures.
-- [ ] Only after the above, compare Phaser 3.80 / 3.90 for optional reveal/battle scenes.
+Do not expand art/content volume or add passive idle systems ahead of a proven complete chapter.

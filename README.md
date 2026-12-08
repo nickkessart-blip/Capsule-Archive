@@ -1,69 +1,61 @@
-# CAPSULE ARCHIVE — проектный пакет
+# CAPSULE ARCHIVE
 
-**Статус:** браузерный прототип 0.1.0 опубликован через GitHub Pages; последний deployment завершился успешно. Автоматические проверки и 10 unit-тестов прошли. Реальное браузерное и Android-тестирование ещё требуется.  
-**Дата:** 2026-12-08. **Рабочее название:** Capsule Archive (временное).
+**Status:** legacy browser prototype 0.1.1 is published; the project direction has been re-founded around two equal design foundations. The next production target is a small, playable hub-to-defense vertical slice.  
+**Working title:** Capsule Archive. **Date:** 2026-12-09.
 
-Оригинальная 2D HTML incremental-игра о коллекционировании трансформирующихся существ-фигурок. Главная референсная архитектура — **Bakugan Dimensions**: личность игрока-броулера, коллекция, команда, развитие, арена/сражения, хаб и последовательные награды. Другие игры Bakugan — источники отдельных механик, не равноправные основы.
+## Product identity
+An original, lightweight 2D browser creature-collection strategy RPG with incremental progression and real-time wave defense. The player explores a compact world hub, collects transforming creature figures, forms a three-creature squad, opens boosters, defends an Archive Beacon from enemy waves, improves the roster, and unlocks new chapters.
 
-## Продуктовый тезис
+This is **not** a passive idle collector with a decorative battle button. Combat, the hub, the collection, and pack progression must feed one another.
 
-Игрок приходит **собирать фигурки и открывать бустеры**. Он остаётся ради поиска редких экземпляров, визуального раскрытия фигурки, заполнения серий и оптимизации команды. Idle-бои служат вторичной системой, производящей ресурсы для следующих бустеров.
+## Two equal design foundations
 
-Не строить «обычную idle RPG с наклеенными на неё бустерами». Коллекция — продукт, бои — поддерживающий контур.
+### Bakugan Dimensions — world and RPG structure
+Use as the reference for player identity and avatar, a navigable hub/world, distinct locations and functional stations, permanent creature collection, a prepared three-creature roster, fighting styles, creature statistics/skills, and progression after battles. Translate the useful structure into a compact original 2D single-player game; do not reproduce the MMO.
 
-## Обязательный порядок чтения
+### Booster Pack Heroes — core game and progression loop
+Use as the reference for packs with different hero/spell pools, opening packs as an active decision, defending a central structure against escalating waves, earning progression currency, upgrading heroes and abilities, and defeating chapter bosses to unlock new packs and challenges. Our version uses original transforming figures, original tactical protocols, an Archive Beacon, and an original world.
 
-1. `AGENTS.md` — правила ИИ.
-2. `MASTER_PROMPT_RU.md` — мастер-промпт.
-3. `docs/GAME_BIBLE.md` — канон продукта.
-4. `docs/DIMENSIONS_FOUNDATION.md` — адаптация Dimensions.
-5. `docs/ATOMIC_MECHANIC_ANALYSIS.md` — декомпозиция механик франшизы.
-6. `docs/MVP_SCOPE.md`, `docs/ROADMAP.md` — объём производства.
-7. `docs/TECHNICAL_ARCHITECTURE.md` — стек и архитектура.
-8. `docs/DECISIONS.md`, `docs/OPEN_QUESTIONS.md` — решения и неизвестное.
-9. `research/REFERENCE_CATALOG.md` — игры, видео, источники.
-10. `.opencode/skills/README.md` и нужные `SKILL.md`.
+## Core loop
+Explore the hub → choose a frontier chapter and three-creature squad → enter a defense arena → hold the Archive Beacon against waves → spend battle credits on chapter-specific boosters between waves → reveal a creature or tactical protocol → earn Mastery and upgrade the roster → defeat the chapter boss → unlock a new region and pack pool → return to the hub.
 
-## Исследования
+New creature discoveries are recorded permanently. Duplicates have a useful progression conversion. A defeated run still keeps discoveries and a portion of earned progress.
 
-В исходном исследовательском наборе находятся два самостоятельных PDF:
+## Mandatory reading order
+1. `AGENTS.md` — AI-agent rules.
+2. `MASTER_PROMPT_RU.md` — production prompt.
+3. `docs/GAME_BIBLE.md` — canonical product definition.
+4. `docs/DIMENSIONS_FOUNDATION.md` — world, avatar, collection and squad adaptation.
+5. `docs/BOOSTER_PACK_HEROES_FOUNDATION.md` — pack, wave-defense and boss-progression adaptation.
+6. `docs/CORE_LOOP.md`, `docs/COLLECTION_AND_PACKS.md`, `docs/DEFENSE_BATTLE_SPEC.md` — playable systems.
+7. `docs/MVP_SCOPE.md`, `docs/ROADMAP.md` — production scope and milestones.
+8. `docs/TECHNICAL_ARCHITECTURE.md` — runtime and domain boundaries.
+9. `docs/DECISIONS.md`, `docs/OPEN_QUESTIONS.md` — accepted decisions and remaining validation.
+10. `docs/ART_BIBLE.md`, `docs/VISUAL_REFERENCE_GUIDE.md`, `docs/ASSET_CATALOG.md` — art and asset rules.
+11. `docs/AI_HANDOFF.md`, `research/REFERENCE_CATALOG.md` — current state and source index.
 
-- `bakugan_inspired_incremental_research.pdf` — анализ рынка incremental-, collection- и pack-opening-игр.
-- `bakugan_dimensions_official_games_design_audit.pdf` — аудит официальных игр Bakugan с приоритетом Dimensions.
+## Current implementation
+The deployed 0.1.1 prototype is a **legacy interaction test**, not the intended game:
+- static HTML/CSS/JavaScript screens;
+- a six-species placeholder collection;
+- Field and Relic pack buttons;
+- a CSS capsule reveal;
+- a three-slot squad;
+- a timed expedition report that only checks total squad power;
+- LocalStorage, JSON export/import, and an eight-hour offline coin cap;
+- pure domain functions and ten Node unit tests.
 
-Оба PDF включены в подготовленный ZIP-пакет в каталоге `Capsule-Archive/research/`. На текущем этапе в GitHub-репозитории они ещё не размещены отдельными бинарными файлами. Не считать наличие ZIP или упоминание файлов в документации подтверждением их отдельной загрузки в GitHub.
+Useful foundations may be retained: save/export code, collection records, pack data, reveal choreography and deterministic tests. The tab-based interface and power-check expedition are not the target experience and must be replaced rather than polished into the final game.
 
-## Текущая рекомендация по технологии
+**Legacy preview:** https://nickkessart-blip.github.io/Capsule-Archive/
 
-Стартовать с HTML/CSS/JavaScript и использовать локальный Phaser как рендерер reveal/боевой сцены, а не как обязательную основу всего интерфейса. В пользовательском DevKit уже встроен Phaser 3.80.0; последняя ветка Phaser 3 — 3.90.0, а актуальная основная ветка Phaser 4 — 4.2.1 (проверено 08.12.2026). Поэтому Phase 0 должна сравнить готовый DevKit 3.80.0, upgrade-path на 3.90.0 и Phaser 4.2.1 на маленьком одинаковом прототипе.
+## Repository and publication
+GitHub API reports this repository as **public** as of 2026-12-09. The Pages preview is also public. This task did not change repository visibility. Do not describe the source repository as private unless a fresh GitHub check confirms that it has changed.
 
-## Пакет
+## Technical direction
+Web-first, offline-capable, static hosting. Keep rules and progression in plain JavaScript modules; use a lightweight 2D scene runtime for the navigable hub and defense battlefield, with DOM/CSS for menus and collection details where suitable. Compare the available Phaser paths before choosing a runtime version. No CDN, backend, multiplayer, real-time 3D, or heavy effects in the MVP.
 
-Полный подготовленный пакет включает документацию, OpenCode-агентов и skills, а также два PDF. ZIP хранится отдельно от GitHub-репозитория; отдельная загрузка бинарных PDF в репозиторий пока не подтверждена.
+The full target is 15 original creatures across two starter series, but do not mass-produce content until the new hub → pack → defense → boss loop is fun and technically stable.
 
-
-## Играбельный прототип 0.1.0
-
-- Запуск: файл site/index.html (адаптивный Web UI, без сборщика и внешних зависимостей).
-- Экраны: Архив, Альбом, Бустеры, Команда, Экспедиции и Настройки.
-- Основной цикл: профиль Броулера → бустер → физическое раскрытие капсулы → коллекция → команда из трёх → автоэкспедиция → награды.
-- Есть сохранение в LocalStorage, JSON экспорт/импорт, дубликаты, офлайн-награды с лимитом 8 часов и Service Worker cache. Игровые правила вынесены в отдельные модули site/js/, есть Node unit tests.
-- Ассеты: site/assets/emberhorn-concept.webp и site/assets/creature-atlas.webp сделаны из собственных концептов, сгенерированных ранее в ChatGPT Library; site/assets/icon.svg — оригинальная иконка проекта. Это временные прототипные иллюстрации, не финальные спрайты.
-- Проверка JS, статики и PWA манифеста выполняется в workflow GitHub Actions. Браузерное и физическое Android QA ещё не выполнены.
-
-**Опубликованный адрес Pages:** https://nickkessart-blip.github.io/Capsule-Archive/ — URL получен из успешного deployment log GitHub Actions run `48186835175`.
-
-Репозиторий остаётся приватным. GitHub Pages deployment подтверждён Actions run `48186835175` (success). Сама опубликованная Pages-страница общедоступна в интернете. Не менять видимость исходного репозитория.
-
-### Локальный запуск и проверка на телефоне
-
-На ПК в корне проекта: python -m http.server 8000 --directory site. На этом же Wi-Fi открыть на телефоне http://IP-АДРЕС-ПК:8000. Для работы вне домашней сети использовать только подтверждённый Pages URL.
-
-## Визуальная предподготовка
-- `docs/VISUAL_REFERENCE_GUIDE.md` — утверждённая визуальная цель и карта экранов.
-- `docs/visual-prompts/` — отдельный полный промт для каждого из трёх концептов.
-- Концепты показывают архив-хаб, коллекцию, бой, бустер, редкое открытие и физическую трансформацию.
-- Три концепт-борда и их индивидуальные промты сохранены в docs/visual-prompts/. Для первого прототипа вырезаны и добавлены два WebP-ресурса в site/assets/.
-
-## Старт разработки
-Новый чат/агент должен начать с `docs/AI_HANDOFF.md`, затем выполнить только Phase 0 preflight и Slice A. Не начинать массовое создание существ до проверки UI shell, сохранений и pipeline трансформации.
+## Research files
+The `research/` directory contains the project research PDF/DOCX files and the reference catalog. Treat research as analysis only, not permission to reuse copyrighted assets or designs.
