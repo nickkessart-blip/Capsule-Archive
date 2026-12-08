@@ -76,9 +76,14 @@ Do not force every creature into the same front-facing or three-quarter pose. Ch
 - Reserve animation and bright effects for meaningful events: opening, discovery, rarity reveal, transformation and expedition rewards.
 - The collection screen must remain readable on narrow mobile screens and low-resolution displays.
 
-## 10. Color and rarity
+## 10. Color atmosphere and rarity
 
-No final palette or rarity colors are approved yet. Rarity must not rely on color alone; combine color with shape, iconography, labels and restrained effects. Establish accessible contrast and test in grayscale.
+The overall atmosphere is balanced between a restrained dark technological archive and a vivid, varied collection. Archive panels, navigation, scanners and structural UI elements use darker neutral foundations. Creatures, dormant forms, series identities and discovery moments provide the stronger color accents.
+
+- Do not turn the entire interface into a wall of neon. Reserve saturated highlights for interactive focus, rarity cues and important events.
+- Give each creature a distinctive palette suited to its identity, while maintaining consistent lighting and material rendering.
+- Rarity must not rely on color alone; combine color with shape, iconography, labels and restrained effects.
+- Exact base colors, accent colors and rarity palette are not yet locked. Establish them on the art-direction board and test contrast, color-blind readability and grayscale legibility.
 
 ## 11. Motion principles
 
