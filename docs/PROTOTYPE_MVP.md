@@ -16,11 +16,11 @@
 Six test creatures: Aetherfox (Uncommon), Mossling (Common), Emberhorn (Rare), Noctyra (Epic), Solwyrm (Legendary), Basaltide (Common). Three are granted at the start.
 
 ## Technical implementation
-Static HTML/CSS/JavaScript. DOM for screens and navigation; CSS for reveal choreography; LocalStorage save; JSON import/export; Service Worker cache. No Phaser dependency yet. The initial expedition is a simple team-power check with a timed combat report, not a deep battle system.
+Static HTML/CSS/JavaScript. DOM for screens and navigation; CSS for reveal choreography; LocalStorage save; JSON import/export; Service Worker cache. Species/pack data are in site/js/game-data.js; pure game rules are in site/js/game-core.js. No Phaser dependency yet. The initial expedition is a simple team-power check with a timed combat report, not a deep battle system.
 
 ## Known limitations
 - The main logic is still concentrated in site/app.js and should be extracted into pure testable modules.
 - Not every approved economy rule is implemented yet: fragment overflow to Archive Data and mastery thresholds are still future work.
 - Creature art is temporary and uses crops from user-generated concept boards. Some atlas tiles retain card framing.
-- The prototype has passed JavaScript syntax checking through the GitHub workflow's validation step only if the workflow reports success; physical Android and real-browser QA remain pending.
+- Ten domain tests have passed in the GitHub Actions log. Static HTML/manifest checks also pass. Pages deployment still requires manual repository Pages configuration; physical Android and full browser QA remain pending.
 - The repository is private. Do not change its visibility to obtain a public preview without the owner's explicit approval.
