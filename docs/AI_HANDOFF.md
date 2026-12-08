@@ -2,7 +2,7 @@
 
 Repository: nickkessart-blip/Capsule-Archive
 Branch: main
-State: playable prototype 0.1.0 committed under site/. GitHub Pages deployment workflow added. Confirm Actions result before claiming a live URL.
+State: playable prototype 0.1.0 committed under site/. GitHub Pages workflow added. Static validation passes, but the latest deploy failed while creating/enabling the Pages site because the Actions integration lacks permission to change repository Pages settings. Owner must enable Settings → Pages → Build and deployment → Source: GitHub Actions. Private-repo Pages eligibility depends on GitHub plan.
 
 ## Mandatory reading
 1. AGENTS.md
@@ -44,10 +44,10 @@ State: playable prototype 0.1.0 committed under site/. GitHub Pages deployment w
 - Creature atlas uses crops from the user's own generated reference boards. Some cards retain embedded framing; these are temporary placeholder art, not final production sprites.
 - No third-party open-source asset pack has been imported yet. Current visual files are original generated concept crops plus original inline SVG/icon work. For later asset integration, verify the exact per-asset license and attribution.
 - Browser-based interaction testing and physical Android QA have not yet been completed.
-- The GitHub Pages repo is private. Do not change visibility. Pages deployment availability depends on the owner's GitHub plan; if blocked, ask only for a deployment-host choice.
+- The GitHub Pages repo is private. Do not change visibility. GitHub's configure-pages action tried enablement but the GitHub Actions integration was not authorized to create the Pages site. Manual repository Settings → Pages configuration is required. Private-repo Pages requires a paid GitHub plan; if blocked by plan, ask the owner before creating a separate public deployment-only repo. The public website itself is visible on the internet.
 
 ## Immediate next work
-1. Check latest Actions run "Capsule Archive - Deploy browser prototype"; get the URL only from successful deployment output.
+1. Ask owner to set repository Settings → Pages → Build and deployment → Source to GitHub Actions. Do not alter repo visibility. If GitHub Free blocks Pages for the private repo, obtain explicit permission before creating a separate public deployment-only repository. Then rerun workflow and get URL only from successful deployment output.
 2. Run docs/PLAYTEST_GUIDE.md on desktop and a real Android phone.
 3. Fix all issues in boot → hub → album → booster → reveal/claim → team/style → expedition/reward → reload.
 4. Refactor app logic into data/domain/UI modules and add unit tests for save, pack odds, duplicate rewards, roster and expedition.
