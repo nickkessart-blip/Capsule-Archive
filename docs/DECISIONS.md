@@ -37,7 +37,7 @@
 - Any old roadmap item describing a single idle expedition as the target battle mode is obsolete.
 
 ## Deferred / validation decisions
-- Exact runtime version (Phaser 3.80.0 / 3.90.0 / 4.2.1 or a smaller custom Canvas solution) requires a measured comparison.
+- Exact runtime version (DevKit Phaser 3.80.0, latest Phaser 3.90.0, Phaser 4.2.1 or a smaller custom Canvas solution) requires a measured spike.
 - Exact pack odds, Battle Credit income, Mastery costs, duplicate thresholds and boss tuning require simulation and playtests.
 - Exact number of creatures and protocol slots deployed during a run may be adjusted after the first working battle prototype, without changing the three-creature pre-run squad foundation.
 

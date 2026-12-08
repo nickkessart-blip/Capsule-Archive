@@ -6,7 +6,8 @@ Static HTML5, CSS and JavaScript ES modules. No backend for the MVP. GitHub Page
 ## Runtime and rendering
 - DOM/CSS for profile, collection, pack shop, training, settings, result panels and accessibility-friendly overlays.
 - A lightweight 2D scene runtime for the navigable hub, reveal stage where helpful, and wave-defense battlefield.
-- Compare the current DevKit runtime with a local Phaser 3.90 candidate and, only if justified, Phaser 4.2.1. Measure local startup, compressed bundle size, memory, frame time, touch input and compatibility on the actual low-end target.
+- User-owned shared DevKit provides a working local Phaser 3.80.0 baseline. Compare it with Phaser 3.90.0 before selecting the shipped v3 runtime; Phaser 4.2.1 is optional research, not an assumed upgrade. Version availability and reuse details are in `DEVKIT_INTEGRATION.md`.
+- Benchmark boot time, local payload size, memory, stable frame time, keyboard/touch input and offline operation on target devices. No version is declared faster from release notes alone.
 - Keep all runtime packages local. Do not load scripts from a CDN.
 - No real-time 3D, high-end shaders, large continuous particle systems or unnecessary physics.
 
@@ -64,7 +65,7 @@ Use seeded RNG and stable simulation time steps. Unit tests cover:
 - Mastery spend and chapter unlock;
 - save migration v1 → v2 and invalid-save recovery.
 
-Browser integration tests cover hub movement, station interaction, run start, intermission pack opening, reveal recovery, battle completion and save reload.
+Browser integration tests cover hub movement, station interaction, run start, intermission pack opening, reveal recovery, battle completion and save reload. Use the shared DevKit smoke/capture/play-test and visual-review scripts when available; exact tool paths are in `DEVKIT_INTEGRATION.md`.
 
 ## Performance
 Target low-end laptops and Android browsers. Keep sprites and scene counts small, cap simultaneous enemies/effects, avoid full-screen blur and continuous particles, and profile real frame time. Never claim low-end support without a measured test or clearly labeled approximation.

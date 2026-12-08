@@ -19,8 +19,6 @@ Use as the reference for packs with different hero/spell pools, opening packs as
 ## Core loop
 Explore the hub → choose a frontier chapter and three-creature squad → enter a defense arena → hold the Archive Beacon against waves → spend battle credits on chapter-specific boosters between waves → reveal a creature or tactical protocol → earn Mastery and upgrade the roster → defeat the chapter boss → unlock a new region and pack pool → return to the hub.
 
-New creature discoveries are recorded permanently. Duplicates have a useful progression conversion. A defeated run still keeps discoveries and a portion of earned progress.
-
 ## Mandatory reading order
 1. `AGENTS.md` — AI-agent rules.
 2. `MASTER_PROMPT_RU.md` — production prompt.
@@ -29,7 +27,7 @@ New creature discoveries are recorded permanently. Duplicates have a useful prog
 5. `docs/BOOSTER_PACK_HEROES_FOUNDATION.md` — pack, wave-defense and boss-progression adaptation.
 6. `docs/CORE_LOOP.md`, `docs/COLLECTION_AND_PACKS.md`, `docs/DEFENSE_BATTLE_SPEC.md` — playable systems.
 7. `docs/MVP_SCOPE.md`, `docs/ROADMAP.md` — production scope and milestones.
-8. `docs/TECHNICAL_ARCHITECTURE.md` — runtime and domain boundaries.
+8. `docs/TECHNICAL_ARCHITECTURE.md`, `docs/DEVKIT_INTEGRATION.md` — renderer, tooling and test requirements.
 9. `docs/DECISIONS.md`, `docs/OPEN_QUESTIONS.md` — accepted decisions and remaining validation.
 10. `docs/ART_BIBLE.md`, `docs/VISUAL_REFERENCE_GUIDE.md`, `docs/ASSET_CATALOG.md` — art and asset rules.
 11. `docs/AI_HANDOFF.md`, `research/REFERENCE_CATALOG.md` — current state and source index.
@@ -53,7 +51,7 @@ Useful foundations may be retained: save/export code, collection records, pack d
 GitHub API reports this repository as **public** as of 2026-12-09. The Pages preview is also public. This task did not change repository visibility. Do not describe the source repository as private unless a fresh GitHub check confirms that it has changed.
 
 ## Technical direction
-Web-first, offline-capable, static hosting. Keep rules and progression in plain JavaScript modules; use a lightweight 2D scene runtime for the navigable hub and defense battlefield, with DOM/CSS for menus and collection details where suitable. Compare the available Phaser paths before choosing a runtime version. No CDN, backend, multiplayer, real-time 3D, or heavy effects in the MVP.
+Web-first, offline-capable, static hosting. Keep rules and progression in plain JavaScript modules; use a lightweight 2D scene runtime for the navigable hub and defense battlefield, with DOM/CSS for menus and collection details where suitable. The user's existing `games-workspace/_devkit` contains an offline Phaser 3.80.0 baseline and Playwright QA scripts. Read `docs/DEVKIT_INTEGRATION.md` before selecting or copying a runtime. No CDN, backend, multiplayer, real-time 3D, or heavy effects in the MVP.
 
 The full target is 15 original creatures across two starter series, but do not mass-produce content until the new hub → pack → defense → boss loop is fun and technically stable.
 

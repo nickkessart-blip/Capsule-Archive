@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.2.1-devkit-audit] - 2026-12-09
+- Inspected the user's games-workspace and GameDevkit repositories.
+- Recorded the local Phaser 3.80.0 DevKit template, MIT license, scene/input structure, and shared Playwright smoke/capture/play-test plus visual-review tooling.
+- Added exact paths to the Phaser 2D, Playwright QA and visual-review OpenCode skills.
+- Documented that the survival-shooter sample is only a technical reference, not Capsule Archive gameplay.
+- Added an evidence-based Phaser version check: Phaser 3.90.0 is the latest v3 and Phaser 4.2.1 the latest v4 as of 2026-12-09; no target-hardware benchmark has yet been run.
+- Updated the production roadmap to require a small measured runtime comparison before selecting the shipped renderer.
+
 ## [0.2.0-design-pivot] - 2026-12-09
 - Established Bakugan Dimensions and Booster Pack Heroes as equal design foundations.
 - Positioned Dimensions as the avatar, navigable hub, collection, three-creature squad and RPG progression framework.

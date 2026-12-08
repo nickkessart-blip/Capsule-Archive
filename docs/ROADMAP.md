@@ -12,15 +12,16 @@
 - [x] Establish Booster Pack Heroes as the pack/wave-defense/Mastery/boss progression foundation.
 - [x] Replace the idle-expedition target with active three-lane defense.
 - [x] Define a compact walkable hub and the first gameplay vertical slice.
-- [x] Record the new canon in Game Bible, core loop, battle, packs, MVP and AI-agent rules.
+- [x] Record the new canon in Game Bible, core loop, battle, packs and AI-agent rules.
 
 ## Next: 0.2.1 — technical and data foundation
-1. Inspect available DevKit/runtime templates.
-2. Benchmark local Phaser 3.80 and 3.90; test Phaser 4 only if there is a concrete benefit.
-3. Choose renderer based on startup size, touch support, memory and stable frame time.
-4. Design version-2 save model and migrate v1 data without losing valid collection/currency.
-5. Extract validated definitions for species, specimens, protocols, pack pools, enemies, waves and chapters.
-6. Add deterministic tests for pack pulls, lane assignments, combat, Beacon damage and reward retention.
+1. Inspect available DevKit/runtime templates and read `docs/DEVKIT_INTEGRATION.md`.
+2. Build the same tiny hub movement and lane-defense scene in Phaser 3.80.0 and 3.90.0; include Phaser 4 only if there is a concrete benefit.
+3. Use shared DevKit smoke, capture, play-test and visual scripts; measure startup, local payload, frame time, memory and touch input.
+4. Choose the simplest renderer that passes the target requirements.
+5. Design version-2 save model and migrate v1 data without losing valid collection/currency.
+6. Extract validated definitions for species, specimens, protocols, pack pools, enemies, waves and chapters.
+7. Add deterministic tests for pack pulls, lane assignments, combat, Beacon damage and reward retention.
 
 ## Slice A — navigable hub
 - [ ] Small 2D hub room/plaza with controllable Archivist avatar.
