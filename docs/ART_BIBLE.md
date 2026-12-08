@@ -32,7 +32,18 @@ Every creature has two designed states: a compact dormant collectible form and a
 
 The setting is a hybrid fantasy-science universe. The roster is not restricted to a single creature category or source of inspiration: cosmic fauna, mythic beings, elemental entities, engineered lifeforms and wholly original organisms may coexist.
 
-The first release still needs two clearly identifiable series. Each series should have its own visual hook, recurring motifs, dormant-form design language and palette logic, while both belong to the same wider universe and share the game's rendering and archive presentation rules. Avoid making the two series feel like unrelated games or reducing either one to a generic element list.
+### Series One: Wild Nature and Elements
+The first series is rooted in living nature: beasts, predators, guardians, unusual fauna, plant-like organisms and elemental creatures. Its visual language should suggest vitality, instinct, habitats, natural patterns and elemental forces. Dormant forms can evoke seeds, shells, stones, eggs, pods, fossils or naturally grown mineral structures, while retaining a collectible-object silhouette.
+
+### Series Two: Ancient Forces and Myth
+The second series is rooted in the legendary and unknowable: mythic beings, mystical entities, ancient guardians, forgotten powers and creatures associated with relics, cosmic mysteries or lost civilizations. Its visual language should suggest age, ritual, symbols, mystery and power. Dormant forms can evoke sealed relics, runic stones, talismans, ancient mechanisms or enigmatic artifacts.
+
+### Shared rules
+- These are thematic identities, not rigid taxonomic cages. A creature can combine nature, myth and technology when its design has a clear dominant identity.
+- Both series share the same world, 2D pseudo-3D rendering quality, lighting logic and archive technology.
+- Make the distinction readable through recurring motifs, silhouette tendencies, dormant-form language and palette logic, not by assigning one series a single element or one fixed color.
+- Avoid making Series One merely “green animals” and Series Two merely “purple magic”. Each needs a broad, varied palette.
+- Future series may expand the universe without invalidating this first pair.
 
 ## 5. Creature personality and tone
 
