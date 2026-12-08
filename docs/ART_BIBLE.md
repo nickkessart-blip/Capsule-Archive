@@ -28,11 +28,17 @@ Every creature has two designed states: a compact dormant collectible form and a
 - Each species may have its own transformation motif, while sharing timing and visual grammar so the collection feels coherent.
 - Keep the first implementation 2D-friendly and lightweight; layered sprites, vector parts and CSS/Phaser animation are valid approaches.
 
-## 4. Creature personality and tone
+## 4. Creature universe and series identity
+
+The setting is a hybrid fantasy-science universe. The roster is not restricted to a single creature category or source of inspiration: cosmic fauna, mythic beings, elemental entities, engineered lifeforms and wholly original organisms may coexist.
+
+The first release still needs two clearly identifiable series. Each series should have its own visual hook, recurring motifs, dormant-form design language and palette logic, while both belong to the same wider universe and share the game's rendering and archive presentation rules. Avoid making the two series feel like unrelated games or reducing either one to a generic element list.
+
+## 5. Creature personality and tone
 
 The collection should contain a broad range of creature personalities rather than a single uniform mood. Cute companions, playful oddities, majestic guardians, mysterious entities and dangerous predators may coexist. Each design needs a clear emotional read and a memorable identity. Contrast between species makes opening boosters and completing the collection more rewarding. Avoid making every creature either harmlessly cute or relentlessly aggressive.
 
-## 5. Rendering approach: 2D pseudo-3D
+## 6. Rendering approach: 2D pseudo-3D
 
 The approved presentation is 2D pseudo-3D. Creatures and dormant forms should feel like small physical collectible figures with volume and depth, while remaining lightweight 2D assets suitable for a browser game.
 
@@ -42,7 +48,7 @@ The approved presentation is 2D pseudo-3D. Creatures and dormant forms should fe
 - Prefer reusable layered source files and optimized exported PNG/WebP assets. Keep a clean fallback for small screens and low-end devices.
 - This is not a mandate for real-time 3D models, 3D rendering, complex shaders or a 3D engine.
 
-## 6. Stylization and material rendering
+## 7. Stylization and material rendering
 
 Use a mixed visual treatment: expressive stylized proportions and clear character acting, paired with carefully rendered materials, lighting and surface detail. The result should feel like premium illustrated collectible figures, not flat icons and not miniature photorealistic creatures.
 
@@ -52,7 +58,7 @@ Use a mixed visual treatment: expressive stylized proportions and clear characte
 - Detail density should vary by creature and rarity, but small-screen readability is mandatory.
 - Keep the same overall rendering logic across the collection so very different species still belong to one product.
 
-## 7. Creature viewpoints and composition
+## 8. Creature viewpoints and composition
 
 Do not force every creature into the same front-facing or three-quarter pose. Choose a deliberate viewpoint and composition for each species to best communicate its anatomy, silhouette, personality and signature features. Some creatures may be frontal, others in profile, three-quarter, low-angle, high-angle or dynamic poses.
 
@@ -61,7 +67,7 @@ Do not force every creature into the same front-facing or three-quarter pose. Ch
 - The chosen view is authored artwork, not a promise of free 360-degree inspection or real-time 3D rotation.
 - Transformation frames must preserve spatial continuity so the dormant form visibly unfolds into the active figure from the chosen presentation angle.
 
-## 8. Creature readability
+## 9. Creature readability
 
 - Each species needs a recognizable silhouette at small display sizes.
 - Prefer a few memorable shape features over excessive surface detail.
@@ -69,14 +75,14 @@ Do not force every creature into the same front-facing or three-quarter pose. Ch
 - Keep effects short and restrained; do not hide the creature behind particles or bloom.
 - Design for 2D presentation and lightweight browser rendering first.
 
-## 9. World and interface
+## 10. World and interface
 
 - Archive technology should feel designed, modular and functional rather than generic neon cyberpunk.
 - Use consistent panel geometry, icon language, spacing and feedback states.
 - Reserve animation and bright effects for meaningful events: opening, discovery, rarity reveal, transformation and expedition rewards.
 - The collection screen must remain readable on narrow mobile screens and low-resolution displays.
 
-## 10. Color atmosphere and rarity
+## 11. Color atmosphere and rarity
 
 The overall atmosphere is balanced between a restrained dark technological archive and a vivid, varied collection. Archive panels, navigation, scanners and structural UI elements use darker neutral foundations. Creatures, dormant forms, series identities and discovery moments provide the stronger color accents.
 
@@ -85,14 +91,14 @@ The overall atmosphere is balanced between a restrained dark technological archi
 - Rarity must not rely on color alone; combine color with shape, iconography, labels and restrained effects.
 - Exact base colors, accent colors and rarity palette are not yet locked. Establish them on the art-direction board and test contrast, color-blind readability and grayscale legibility.
 
-## 11. Motion principles
+## 12. Motion principles
 
 - Transformation should be legible as a sequence with anticipation, reveal and settling.
 - Keep routine UI transitions quick; reserve longer animation for pack opening and major discoveries.
 - Avoid expensive full-screen effects and continuous particles.
 - Provide reduced-motion behavior where practical.
 
-## 12. Technical art constraints
+## 13. Technical art constraints
 
 - Web-first, offline-capable 2D game.
 - Prioritize SVG, optimized PNG/WebP and CSS animation where appropriate.
@@ -100,11 +106,11 @@ The overall atmosphere is balanced between a restrained dark technological archi
 - Avoid large texture atlases, heavy shaders, unnecessary blur and high particle counts.
 - Test on the target low-end PC and a mobile browser before locking effects.
 
-## 13. Reference and asset rules
+## 14. Reference and asset rules
 
 References are for analysis, not permission to copy. Do not reuse protected characters, logos, models, screenshots, music or extracted game assets. Every shipped third-party asset requires a recorded source, creator, license, attribution requirements, modifications and file hash in docs/ASSET_CATALOG.md.
 
-## 14. Validation boards still required
+## 15. Validation boards still required
 
 - Creature silhouette and anatomy board.
 - Capsule closed/open state and transformation sequence.
