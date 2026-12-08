@@ -1,0 +1,19 @@
+# Architecture & Product Decisions
+
+## Accepted
+- D-001: Original IP only. Bakugan is a functional design reference, not an asset source.
+- D-002: Collection and booster opening are the primary product loop; idle battle is secondary.
+- D-003: Bakugan Dimensions is the systemic foundation for player/collection/roster/hub/battle relationships.
+- D-004: Web-first static HTML application; Android and desktop wrappers only after Web MVP.
+- D-005: No backend or multiplayer in MVP.
+- D-006: DOM/CSS for collection UI; Phaser only for canvas scenes if justified.
+- D-007: Local versioned saves with migrations and export/import.
+- D-008: Start with 12–18 species, two series, two pack types, three roster slots, one expedition.
+
+## Proposed / needs validation
+- D-009: Phaser 3.80.0 baseline from DevKit, compare against 3.90.0 and 4.2.1 before Slice A.
+- D-010: Offline idle rewards are calculated on next launch using elapsed time and a cap.
+- D-011: Duplicate conversion into a universal material or species mastery; exact economy requires prototype tests.
+
+## Rejected for MVP
+PvP, trade, accounts/backend, paid random packs, ads, clans/chat, live operations, 3D world, large campaign.
