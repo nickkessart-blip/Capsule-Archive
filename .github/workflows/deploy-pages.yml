@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - "site/**"
+      - "tests/**"
+      - "package.json"
       - ".github/workflows/deploy-pages.yml"
   workflow_dispatch:
 
@@ -36,6 +38,8 @@ jobs:
           test -s site/index.html
           test -s site/styles.css
           test -s site/app.js
+          test -s site/js/game-core.js
+          test -s site/js/game-data.js
           test -s site/sw.js
           test -s site/manifest.webmanifest
           test -s site/assets/emberhorn-concept.webp
