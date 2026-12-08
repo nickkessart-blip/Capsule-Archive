@@ -10,7 +10,7 @@
 - [x] Local save, export/import, duplicate fragments and 8-hour offline cap.
 - [x] PWA manifest, icon and Service Worker cache.
 - [x] GitHub Pages workflow with static/JavaScript syntax validation.
-- [ ] Confirm Pages deployment and actual public preview URL.
+- [ ] Owner enables repository Settings → Pages → Source: GitHub Actions; then confirm deployment and actual public preview URL.
 - [ ] Real browser testing and physical Android playtest.
 
 ## Phase 0 — Preflight
