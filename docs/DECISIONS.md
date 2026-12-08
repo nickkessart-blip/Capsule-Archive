@@ -21,6 +21,18 @@
 - D-021: The first two collectible series are divided by **wild nature and ancient forces**. Series One focuses on natural, beast-like and elemental creatures; Series Two focuses on mythic, mystical and ancient beings. Both belong to the same hybrid fantasy-science universe and share the core rendering and archive presentation language. Their motifs, dormant-form designs and palette logic must make the distinction clear without restricting future species to rigid categories.
 - D-022: The two starter series are visually differentiated primarily through **shape language and recurring motifs**, supported by material choices. Wild Nature uses more organic, asymmetrical, flowing or growth-driven forms and motifs drawn from anatomy, habitats and natural patterns. Ancient Forces uses more deliberate geometry, symbolic structures, ritual ornament, relic-like construction and controlled symmetry or monumental shapes. Materials reinforce these identities but do not become rigid rules; either series may use varied materials. Do not reduce the distinction to “green animals” versus “purple magic”.
 
+- D-023: Creature figures use a **premium collectible miniature × expressive stylized fantasy character hybrid**. They feel like tangible carefully rendered collectibles while retaining expressive proportions, faces and silhouettes. Avoid flat icons and photorealism.
+- D-024: The prototype and MVP use five rarity tiers: Common, Uncommon, Rare, Epic and Legendary. Rarity must not rely on color alone.
+- D-025: Duplicates grant species fragments. The full economy target converts fragment overflow into universal Archive Data after a species-specific threshold; the current prototype only grants fragments and a small coin bonus.
+- D-026: Every Field or Relic pack grants exactly one creature. Pack odds are visible before purchase; no paid random packs or real-money purchase flow.
+- D-027: Initial offline reward cap is eight hours and remains configurable.
+- D-028: MVP is fully single-player and offline-first. Local save export/import is required; cloud sync is deferred.
+- D-029: Transformation grammar is anticipation → physical shell release (split/hinge/unfold/rotate) → creature reveal/emergence → final identity pose. The current prototype demonstrates rotating split shell panels with CSS.
+- D-030: Minimum species content schema must separate species definitions from player-owned instances, including stable ID, series, role, rarity, stats, visual states, asset references and transformation timeline. The current prototype is a temporary compact data model in app.js.
+- D-031: Phaser 3.90 remains the preferred candidate for future richer reveal/battle canvas scenes, subject to a measured comparison with the user's 3.80 DevKit. No Phaser dependency is included in prototype 0.1.0.
+- D-032: Full starter roster goal is 15 species (8 Wild Nature, 7 Ancient Forces); prototype 0.1.0 intentionally uses six test species.
+- D-033: First working vertical slice uses static HTML/CSS/JavaScript with DOM-based screens, CSS shell-opening animation and a timed expedition result. This prioritizes a fast, mobile-linkable, low-end-friendly test. It is not a final renderer/architecture lock; refactor domain logic before adding more content.
+
 ## Proposed / needs validation
 - D-009: Phaser 3.80.0 baseline from DevKit, compare against 3.90.0 and 4.2.1 before Slice A.
 - D-010: Offline idle rewards are calculated on next launch using elapsed time and a cap.
