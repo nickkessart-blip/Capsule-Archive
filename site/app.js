@@ -41,6 +41,6 @@ document.getElementById("start-battle").onclick=()=>{let button=document.getElem
 document.getElementById("export-save").onclick=()=>{let blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="capsule-archive-save.json";a.click();URL.revokeObjectURL(url)};
 document.getElementById("import-save").onclick=()=>document.getElementById("import-file").click();
 document.getElementById("import-file").onchange=async e=>{try{let x=JSON.parse(await e.target.files[0].text());if(!isValidSave(x))throw Error();state=x;save();refresh();showToast("Сохранение импортировано")}catch{showToast("Файл сохранения не распознан")}};
-document.getElementById("reset-save").onclick=()=>{if(confirm("Удалить весь локальный прогресс?")){state=structuredClone(initial);save();refresh();showToast("Новый архив создан")}};
+document.getElementById("reset-save").onclick=()=>{if(confirm("Удалить весь локальный прогресс?")){state=createInitialSave();save();refresh();showToast("Новый архив создан")}};
 const offline=applyOfflineRewards(state,Date.now());if(offline.coins)showToast("Офлайн-награда: +"+offline.coins+" монет");save();refresh();if(location.hash&&document.getElementById("screen-"+location.hash.slice(1)))go(location.hash.slice(1));
 if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}
