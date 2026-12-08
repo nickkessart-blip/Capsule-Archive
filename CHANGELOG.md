@@ -21,3 +21,5 @@
 - Split runtime into index.html, styles.css and app.js.
 - JavaScript syntax validation is configured in the GitHub Actions workflow; check actual run result before claiming validation passed.
 - Real browser and physical Android testing remain outstanding.
+
+- Pages static validation completed successfully, but automatic Pages site creation was blocked because the Actions integration cannot change repository Pages settings. Manual Settings → Pages → Source: GitHub Actions is required; private-repository Pages also depends on the GitHub plan.
