@@ -23,3 +23,7 @@
 - Real browser and physical Android testing remain outstanding.
 
 - Pages static validation completed successfully, but automatic Pages site creation was blocked because the Actions integration cannot change repository Pages settings. Manual Settings → Pages → Source: GitHub Actions is required; private-repository Pages also depends on the GitHub plan.
+
+- Extracted species definitions and pack configuration to site/js/game-data.js; extracted validation, pack rolls, duplicate claims, roster power, expedition rewards and offline cap to site/js/game-core.js.
+- Added 10 deterministic Node unit tests for initial save, save validation, pack odds, duplicate rewards, roster rules, offline cap and expedition XP.
+- Service Worker cache version bumped and now preloads the game data/domain modules.
