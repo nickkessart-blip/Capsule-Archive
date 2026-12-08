@@ -35,3 +35,11 @@ The first deployed candidate is deliberately simpler than the long-term architec
 - No build step, framework, CDN or runtime network dependency.
 - The current expedition is a deterministic/simple team power check with a timed combat report. It is not a full battle simulator.
 - Generated WebP hero and six-creature atlas are prototype art only. Final production art needs independent editable source layers and dormant/intermediate/active states.
+
+
+## Prototype domain modules
+- site/js/game-data.js: species definitions, packs, rarity order and initial save profile.
+- site/js/game-core.js: save validation, weighted pack selection, duplicate claim, team power, offline reward cap and expedition result.
+- tests/game-core.test.js: deterministic Node tests. Run npm run verify from repository root.
+- site/app.js remains the UI coordinator and owns DOM event handlers/rendering. Avoid adding more business rules there; add them to game-core.js with tests.
+- Service Worker cache is versioned and precaches both domain modules for reliable first offline use.
