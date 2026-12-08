@@ -2,7 +2,7 @@
 
 1. What is the final original IP name and visual identity? Working title Capsule Archive is temporary.
 2. What exact transformation choreography and construction rules will make each dormant collectible form visibly open/unfold into its active figure? The container can vary by creature, but a readable physical transformation is mandatory.
-3. What distinct identities should the first two creature series have within the approved hybrid fantasy-science universe, and how should their motifs appear in creatures, dormant forms and archive presentation? Validate with an art direction board and low-end readability check.
+3. **Resolved by D-021:** The first series focuses on wild nature, beasts and elemental creatures; the second focuses on mythic, mystical and ancient beings. The visual distinction still needs validation through an art-direction board, including recurring motifs, dormant-form language and palette logic.
 4. How many rarity tiers are understandable without making collection feel like a slot machine?
 5. What is the duplicate sink: fragments, mastery, evolution material, or a combination?
 6. How much idle reward time should be capped? Tune with retention/economy prototype.
