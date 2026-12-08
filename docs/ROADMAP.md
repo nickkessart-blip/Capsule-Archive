@@ -10,7 +10,7 @@
 - [x] Local save, export/import, duplicate fragments and 8-hour offline cap.
 - [x] PWA manifest, icon and Service Worker cache.
 - [x] GitHub Pages workflow with static/JavaScript syntax validation.
-- [ ] Owner enables repository Settings → Pages → Source: GitHub Actions; then confirm deployment and actual public preview URL.
+- [x] Owner enabled GitHub Pages; deployment succeeded. Public preview: https://nickkessart-blip.github.io/Capsule-Archive/
 - [ ] Real browser testing and physical Android playtest.
 
 ## Phase 0 — Preflight
@@ -63,6 +63,7 @@
 - [x] Extract species/pack data and pure game rules into modules.
 - [x] Add 10 deterministic unit tests for saves, pack odds, duplicates, roster, offline cap and expedition.
 - [ ] Add full browser integration tests for the screens and persistence.
+- [x] Fix save-reset action to create a fresh valid save.
 - [ ] Validate imports and malformed/corrupt save files.
 - [ ] Test real capsule reveal and pending reward recovery in a browser.
 - [ ] Fix narrow portrait phone layout based on an actual Android run.
