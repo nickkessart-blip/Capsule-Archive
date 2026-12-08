@@ -1,7 +1,7 @@
 # Playtest Guide — Capsule Archive 0.1.0
 
 ## Access
-Expected Pages URL: https://nickkessart-blip.github.io/Capsule-Archive/ . Use it only after the GitHub Actions run succeeds and outputs the deployment URL.
+Expected Pages URL: https://nickkessart-blip.github.io/Capsule-Archive/ . Use it only after the repository owner enables Settings → Pages → Source: GitHub Actions and the GitHub Actions run succeeds. The latest attempt failed because the integration could not create the Pages site automatically.
 
 For local desktop preview from the repository root:
 python -m http.server 8000 --directory site
