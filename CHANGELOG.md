@@ -27,3 +27,8 @@
 - Extracted species definitions and pack configuration to site/js/game-data.js; extracted validation, pack rolls, duplicate claims, roster power, expedition rewards and offline cap to site/js/game-core.js.
 - Added 10 deterministic Node unit tests for initial save, save validation, pack odds, duplicate rewards, roster rules, offline cap and expedition XP.
 - Service Worker cache version bumped and now preloads the game data/domain modules.
+
+## [0.1.1] - 2026-12-09
+- Confirmed successful GitHub Pages deployment; recorded the public preview URL while keeping the source repository private.
+- Fixed the Settings → Reset Save action, which referenced an undefined initial-save variable and could fail at runtime.
+- Updated README, roadmap, playtest guide and AI handoff to reflect the actual deployment state and next QA tasks.
