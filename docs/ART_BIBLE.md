@@ -33,13 +33,26 @@ Every creature has two designed states: a compact dormant collectible form and a
 The setting is a hybrid fantasy-science universe. The roster is not restricted to a single creature category or source of inspiration: cosmic fauna, mythic beings, elemental entities, engineered lifeforms and wholly original organisms may coexist.
 
 ### Series One: Wild Nature and Elements
-The first series is rooted in living nature: beasts, predators, guardians, unusual fauna, plant-like organisms and elemental creatures. Its visual language should suggest vitality, instinct, habitats, natural patterns and elemental forces. Dormant forms can evoke seeds, shells, stones, eggs, pods, fossils or naturally grown mineral structures, while retaining a collectible-object silhouette.
+The first series is rooted in living nature: beasts, predators, guardians, unusual fauna, plant-like organisms and elemental creatures. Its visual language should suggest vitality, instinct, habitats, natural patterns and elemental forces.
+
+**Primary shape language:** organic, asymmetrical, flowing, branching, layered or growth-driven forms. Silhouettes may draw from anatomy, shells, horns, roots, leaves, fins, claws, flowing bodies and natural formations. Avoid making every creature a conventional animal; the series can include strange organisms and elemental life.
+
+**Material support:** fur, hide, scales, shell, wood-like structures, stone, naturally formed crystal, water/ice, flame-like energy and other materials that reinforce the individual creature. These are options, not a fixed checklist.
+
+Dormant forms can evoke seeds, shells, stones, eggs, pods, fossils or naturally grown mineral structures, while retaining a collectible-object silhouette.
 
 ### Series Two: Ancient Forces and Myth
-The second series is rooted in the legendary and unknowable: mythic beings, mystical entities, ancient guardians, forgotten powers and creatures associated with relics, cosmic mysteries or lost civilizations. Its visual language should suggest age, ritual, symbols, mystery and power. Dormant forms can evoke sealed relics, runic stones, talismans, ancient mechanisms or enigmatic artifacts.
+The second series is rooted in the legendary and unknowable: mythic beings, mystical entities, ancient guardians, forgotten powers and creatures associated with relics, cosmic mysteries or lost civilizations.
+
+**Primary shape language:** deliberate geometry, symbolic structures, ritual ornament, relic-like construction and controlled symmetry where appropriate. Silhouettes may use monumental proportions, repeated patterns, carved planes, rings, seals, runic arrangements or architectural references. Avoid making every creature a humanoid wizard or a generic monster covered in runes.
+
+**Material support:** aged metal, carved stone, ceramic, glass, luminous mineral, engraved armor, antique mechanisms, spectral matter and other materials that reinforce age, mystery or power. These are options, not a fixed checklist.
+
+Dormant forms can evoke sealed relics, runic stones, talismans, ancient mechanisms or enigmatic artifacts.
 
 ### Shared rules
 - These are thematic identities, not rigid taxonomic cages. A creature can combine nature, myth and technology when its design has a clear dominant identity.
+- **Shape language and recurring motifs create the main distinction; materials reinforce it.** Do not rely on materials alone.
 - Both series share the same world, 2D pseudo-3D rendering quality, lighting logic and archive technology.
 - Make the distinction readable through recurring motifs, silhouette tendencies, dormant-form language and palette logic, not by assigning one series a single element or one fixed color.
 - Avoid making Series One merely “green animals” and Series Two merely “purple magic”. Each needs a broad, varied palette.
