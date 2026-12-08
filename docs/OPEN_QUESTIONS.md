@@ -2,7 +2,7 @@
 
 1. What is the final original IP name and visual identity? Working title Capsule Archive is temporary.
 2. What exact transformation choreography and construction rules will make each dormant collectible form visibly open/unfold into its active figure? The container can vary by creature, but a readable physical transformation is mandatory.
-3. How should the hybrid sci-fi collectible + stylized fantasy direction be expressed in the first creature series, capsule designs and archive UI? Validate with a small art direction board and low-end readability check.
+3. How should the hybrid sci-fi collectible + stylized fantasy direction be expressed in the first creature series, capsule designs and archive UI within the approved 2D pseudo-3D presentation? Validate with a small art direction board and low-end readability check.
 4. How many rarity tiers are understandable without making collection feel like a slot machine?
 5. What is the duplicate sink: fragments, mastery, evolution material, or a combination?
 6. How much idle reward time should be capped? Tune with retention/economy prototype.
