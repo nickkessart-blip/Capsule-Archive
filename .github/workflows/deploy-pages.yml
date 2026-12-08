@@ -26,12 +26,20 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
       - name: Validate static prototype
         run: |
           test -s site/index.html
+          test -s site/sw.js
+          test -s site/manifest.webmanifest
+          test -s site/assets/emberhorn-concept.webp
           python - <<'PY'
           from html.parser import HTMLParser
           from pathlib import Path
+          import json
           class Check(HTMLParser):
               pass
           page = Path("site/index.html").read_text(encoding="utf-8")
@@ -42,8 +50,13 @@ jobs:
           missing = [item for item in required if item not in page]
           if missing:
               raise SystemExit("Missing core UI: " + ", ".join(missing))
-          print("Static HTML parse passed; core screens found.")
+          script = page.split("<script>", 1)[1].split("</script>", 1)[0]
+          Path("/tmp/capsule-inline.js").write_text(script, encoding="utf-8")
+          json.loads(Path("site/manifest.webmanifest").read_text(encoding="utf-8"))
+          print("Static HTML, manifest and core screens validated.")
           PY
+          node --check /tmp/capsule-inline.js
+          node --check site/sw.js
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
       - name: Upload static site
