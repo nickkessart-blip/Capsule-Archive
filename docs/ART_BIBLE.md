@@ -17,7 +17,17 @@ The technology frames and presents the collection. It does not force every creat
 3. Rarity and series are communicated through controlled accents, framing, symbols and effects.
 4. The archive interface supports discovery without competing with the creature.
 
-## 3. Creature readability
+## 3. Dormant form and transformation (core requirement)
+
+Every creature has two designed states: a compact dormant collectible form and an active figure. The dormant object may be a capsule, shell, crystal, relic or another creature-specific container, but it must physically open, unfold, split, rotate, expand or otherwise transform to reveal the figure. The opening sequence is a signature part of the collection fantasy, not an optional flourish.
+
+- The transformation must be understandable in silhouette, even at small size.
+- The active figure should visibly emerge from or be assembled out of the dormant form; avoid a simple dissolve or instant model swap.
+- Give the sequence anticipation, mechanical/physical release, reveal and a brief final pose.
+- Each species may have its own transformation motif, while sharing timing and visual grammar so the collection feels coherent.
+- Keep the first implementation 2D-friendly and lightweight; layered sprites, vector parts and CSS/Phaser animation are valid approaches.
+
+## 4. Creature readability
 
 - Each species needs a recognizable silhouette at small display sizes.
 - Prefer a few memorable shape features over excessive surface detail.
@@ -25,25 +35,25 @@ The technology frames and presents the collection. It does not force every creat
 - Keep effects short and restrained; do not hide the creature behind particles or bloom.
 - Design for 2D presentation and lightweight browser rendering first.
 
-## 4. World and interface
+## 5. World and interface
 
 - Archive technology should feel designed, modular and functional rather than generic neon cyberpunk.
 - Use consistent panel geometry, icon language, spacing and feedback states.
 - Reserve animation and bright effects for meaningful events: opening, discovery, rarity reveal, transformation and expedition rewards.
 - The collection screen must remain readable on narrow mobile screens and low-resolution displays.
 
-## 5. Color and rarity
+## 6. Color and rarity
 
 No final palette or rarity colors are approved yet. Rarity must not rely on color alone; combine color with shape, iconography, labels and restrained effects. Establish accessible contrast and test in grayscale.
 
-## 6. Motion principles
+## 7. Motion principles
 
 - Transformation should be legible as a sequence with anticipation, reveal and settling.
 - Keep routine UI transitions quick; reserve longer animation for pack opening and major discoveries.
 - Avoid expensive full-screen effects and continuous particles.
 - Provide reduced-motion behavior where practical.
 
-## 7. Technical art constraints
+## 8. Technical art constraints
 
 - Web-first, offline-capable 2D game.
 - Prioritize SVG, optimized PNG/WebP and CSS animation where appropriate.
@@ -51,11 +61,11 @@ No final palette or rarity colors are approved yet. Rarity must not rely on colo
 - Avoid large texture atlases, heavy shaders, unnecessary blur and high particle counts.
 - Test on the target low-end PC and a mobile browser before locking effects.
 
-## 8. Reference and asset rules
+## 9. Reference and asset rules
 
 References are for analysis, not permission to copy. Do not reuse protected characters, logos, models, screenshots, music or extracted game assets. Every shipped third-party asset requires a recorded source, creator, license, attribution requirements, modifications and file hash in docs/ASSET_CATALOG.md.
 
-## 9. Validation boards still required
+## 10. Validation boards still required
 
 - Creature silhouette and anatomy board.
 - Capsule closed/open state and transformation sequence.
