@@ -18,7 +18,7 @@
 - `site/js/incremental-core.js`: authoritative Credits/Mastery/wave/upgrades state and deterministic active/offline simulation.
 - `site/js/save-service.js`: schema v2, validation and v1 migration.
 - `site/js/game-core.js`: unified wallet; duplicate rewards grant fragments and Credits; active/offline calls share the same simulator.
-- `site/app.js`: active progression ticks and header displays Credits/Mastery.
+- `site/app.js`: active progression ticks, header displays Credits/Mastery, and the hub has three working upgrade purchase controls.
 - v1 migration preserves profile, level/XP, owned species, fragments, team/style, pending pack, gems; legacy coins become Credits.
 - No duplicate `coins` field exists in v2.
 - `tests/game-core.test.js` now checks migration and shared active/offline simulation.
@@ -26,7 +26,7 @@
 
 ## Known incomplete work
 - The legacy expedition presentation still exists and is not yet a real enemy/team/boss simulator.
-- No upgrade purchase UI yet, although pure upgrade transactions exist.
+- Upgrade controls exist for Combat Power, Credit Yield and Mastery Yield; balance and costs remain prototype values.
 - Packs are still legacy creature-only pools and use the old random source.
 - No chapter/boss gate, Combat Protocols, offline summary screen or automation policy yet.
 - No browser integration, Playwright, Android or low-end PC QA has been performed for this slice.
