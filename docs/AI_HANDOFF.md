@@ -3,7 +3,7 @@
 **Repository:** nickkessart-blip/Capsule-Archive  
 **Branch:** main  
 **Last reviewed:** 2026-12-09  
-**Target:** incremental-first auto-battler, current implementation slice 0.4.0.
+**Target:** incremental-first auto-battler, current implementation slice 0.4.1.
 
 ## Canonical direction
 - Main genre: incremental / idle creature collection.
@@ -23,7 +23,7 @@
 - `site/index.html`: old manual expedition button removed; battle screen is now an automatic status view.
 - `tests/battle-core.test.js`: role stats, automatic wave rewards, first boss, second boss wall, empty squad and Combat Power scaling.
 - `tests/game-core.test.js`: v1 and earlier-v2 save compatibility.
-- `scripts/balance-lab.js`: deterministic 5/15/30/60-minute active and 1/4/8-hour offline cohorts, plus two 60-minute upgrade orders. Run with `npm run balance`.
+- `scripts/balance-lab.js`: deterministic 5/15/30/60-minute active and 1/4/8-hour offline cohorts, plus three 60-minute upgrade orders including a balanced strategy. Run with `npm run balance`.
 
 ## Current battle rules (prototype values)
 - Starter team: Aetherfox (scout), Mossling (support), Basaltide (guardian).
@@ -42,7 +42,7 @@
 - Browser, Android and low-end PC QA have not been performed for this slice.
 
 ## Next tasks
-1. Run and inspect the balance lab; tune the first 45 waves so early bosses are achievable with sensible upgrade choices.
+1. Run and inspect the balance lab including the balanced strategy; tune the first 45 waves so early bosses are achievable with sensible upgrade choices.
 2. Add boss-specific enemy identities and a lightweight readable battle animation without moving economy logic into rendering.
 3. Add Combat Protocol rewards and seeded pack results.
 4. Add a proper offline return summary and automation policies.
