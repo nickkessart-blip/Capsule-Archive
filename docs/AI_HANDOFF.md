@@ -7,7 +7,8 @@ Last UI milestone: Arena-first interface, commit 48477ae37c93b194bf7ebc7dc3421c3
 Last Arena core milestone: semi-auto encounter, commit 0e1a4b8c309e235fc9f390e8ec3c4f8bfdb91c0c
 Latest combat-style/CI wiring: b4c2954420c5a35979fcbb6daa577479f808c06c
 Latest Arena tick-test fix: 530cb437eea80fe44988cb22e92dcc53af6411b9
-Latest successful CI + Pages: run 48417805524 (51/51 tests)
+Arena default-launch routing fix: 350ec1fc730108edc85b9998d790440b0fc8350a
+Latest successful CI + Pages: run 48418702804 (51/51 tests)
 
 ## Read first
 README → AGENTS → MASTER_PROMPT_RU → GAMEPLAY_VISION → GAME_BIBLE → BATTLE_MODES_SPEC → ARENA_PROTOTYPE_SPEC → COLLECTION_AND_PACKS → CORE_LOOP → INCREMENTAL_SYSTEMS → AUTO_BATTLE_SPEC → TECHNICAL_ARCHITECTURE → MVP_SCOPE → DECISIONS → OPEN_QUESTIONS → ROADMAP. Then inspect current source, tests, HEAD and Actions.
