@@ -77,7 +77,7 @@
 ## 8. ПОРЯДОК РАБОТЫ
 
 1. Проверить Git branch, HEAD, tree и фактическую реализацию.
-2. Изучить `docs/INCREMENTAL_SYSTEMS.md` и текущий `site/js/incremental-core.js`.
+2. Изучить `docs/INCREMENTAL_SYSTEMS.md`, `docs/AUTO_BATTLE_SPEC.md`, `docs/AI_HANDOFF.md` и фактические модули `site/js/incremental-core.js` / `site/js/battle-core.js`.
 3. Развить тестируемую экономику/симуляцию и проверить баланс на 5/15/30/60 минутах и 1/4/8 часах офлайн.
 4. Создать schema v2 и миграцию v1 без потери полезного прогресса.
 5. Интегрировать авто-бой, бустеры, коллекцию, апгрейды и offline summary.
