@@ -54,11 +54,18 @@ export function isValidSave(value) {
   return true;
 }
 
+function inferBattleState(incremental) {
+  const wave = incremental?.wave || 1;
+  const bossesDefeated = wave > 45 ? 3 : wave > 25 ? 2 : wave > 10 ? 1 : 0;
+  const chapter = bossesDefeated + 1;
+  return { ...createBattleState(), chapter, unlockedChapters: chapter, bossesDefeated, enemiesDefeated: incremental?.wavesCompleted || 0 };
+}
+
 export function migrateSave(value, now = Date.now()) {
   if (!value || typeof value !== "object" || Array.isArray(value)) return null;
   if (value.version === 2) {
     const upgraded = structuredClone(value);
-    if (!upgraded.battle) upgraded.battle = createBattleState();
+    if (!upgraded.battle) upgraded.battle = inferBattleState(upgraded.incremental);
     return isValidSave(upgraded) ? upgraded : null;
   }
   if (value.version !== 1 || !validLegacyFields(value) || !Number.isFinite(value.coins) || value.coins < 0) return null;
