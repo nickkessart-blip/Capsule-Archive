@@ -1,6 +1,6 @@
 # CAPSULE ARCHIVE
 
-**Status:** incremental-first prototype 0.4.0. Schema v2, automatic battle simulation, chapter boss gates and research upgrades are connected; balance and presentation remain in progress.  
+**Status:** incremental-first prototype 0.4.1. Schema v2, automatic battle simulation, chapter boss gates and research upgrades are connected; balance and presentation remain in progress.  
 **Working title:** Capsule Archive. **Date:** 2026-12-09.
 
 ## Product identity
@@ -31,7 +31,7 @@ Automatic squad combat → Credits and wave milestones → boosters and upgrades
 
 ## Current implementation state
 
-### Incremental runtime 0.4.0
+### Incremental runtime 0.4.1
 - Schema v2 save creation and v1/earlier-v2 migration.
 - Credits/Mastery progression with one authoritative wallet.
 - Deterministic automatic squad combat with role stats, elites and boss gates.
