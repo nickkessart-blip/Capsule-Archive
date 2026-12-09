@@ -12,7 +12,7 @@ const cohorts = [
   ["Offline 8h", 8 * 60 * 60_000]
 ];
 
-function runCohort(label, elapsedMs, strategy = null) {
+function runCohort(label, elapsedMs, strategy = null, maxPerUpgrade = Number.POSITIVE_INFINITY) {
   let state = createIncrementalState(0);
   let battle = createBattleState();
   let remaining = elapsedMs;
@@ -27,9 +27,11 @@ function runCohort(label, elapsedMs, strategy = null) {
     if (strategy) {
       for (const id of strategy) {
         let purchase = purchaseIncrementalUpgrade(state, id);
-        while (purchase.purchased) {
+        let purchases = 0;
+        while (purchase.purchased && purchases < maxPerUpgrade) {
           state = purchase.state;
           purchasedAny = true;
+          purchases += 1;
           purchase = purchaseIncrementalUpgrade(state, id);
         }
       }
@@ -52,6 +54,7 @@ function runCohort(label, elapsedMs, strategy = null) {
 const rows = cohorts.map(([label, elapsed]) => runCohort(label, elapsed));
 rows.push(runCohort("Active 60m · combat-first", 60 * 60_000, ["combatPower", "creditYield", "masteryYield"]));
 rows.push(runCohort("Active 60m · economy-first", 60 * 60_000, ["creditYield", "masteryYield", "combatPower"]));
+rows.push(runCohort("Active 60m · balanced", 60 * 60_000, ["combatPower", "creditYield", "masteryYield"], 1));
 
 console.log("Capsule Archive deterministic balance lab");
 console.log("Starter squad: Aetherfox / Mossling / Basaltide · Rush · no random rolls");
