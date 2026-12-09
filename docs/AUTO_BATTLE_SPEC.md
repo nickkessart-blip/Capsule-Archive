@@ -71,3 +71,22 @@ The deterministic lab compares 5/15/30/60-minute active sessions, 1/4/8-hour off
 - Enemy presentation currently uses a shared visual placeholder, while names and combat stats come from the simulator.
 - Combat Protocols, enemy abilities, multi-phase bosses and chapter-specific arenas are not implemented.
 - No browser, Android or low-end-device performance QA has been completed for this slice.
+
+## First balance-lab observation (prototype, 2026-12-09)
+
+The first deterministic run used the starter squad Aetherfox / Mossling / Basaltide in Rush style:
+
+| Scenario | Wave | Bosses cleared | Result |
+|---|---:|---:|---|
+| Active 5 min, no purchases | 11 | 1 | Reaches chapter 2 |
+| Active 15 min, no purchases | 22 | 1 | Approaches second boss |
+| Active 30 min, no purchases | 25 | 1 | Stops at wave-25 boss |
+| Offline 1 / 4 / 8 hours, no purchases | 25 | 1 | All stop at the same boss decision boundary |
+| Active 60 min, combat-first upgrades | 45 | 2 | Reaches wave-45 boss |
+| Active 60 min, economy-first upgrades | 25 | 1 | Combat investment is insufficient to pass wave 25 |
+
+Interpretation:
+- The first boss arrives early enough to make chapter 2 visible in a short session.
+- The second boss is a real decision boundary; offline time does not silently bypass it.
+- Upgrade order currently has a large effect. Combat-first is substantially stronger than economy-first, so the next balance pass must test a mixed strategy and reduce the penalty for investing in economy.
+- These are engine outputs, not player-tested pacing or approved final values.
