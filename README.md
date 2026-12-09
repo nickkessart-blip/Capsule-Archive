@@ -52,3 +52,7 @@ GitHub API reports this repository as public as of 2026-12-09. The Pages preview
 
 ## Technical direction
 Web-first, offline-capable, static hosting. Plain JavaScript domain simulation owns all progression; Phaser/Canvas only visualizes hub and battle when justified. DOM/CSS handles archive, boosters, upgrades, settings and results. No CDN, backend, multiplayer, runtime 3D or heavy effects in MVP.
+
+## Current status
+
+The 0.3.0 foundation connects schema v2 saves to the incremental progression simulator. Existing v1 collections migrate forward; old coins become Credits. The live UI is still a partial prototype: automatic resource progression is active, while enemy/boss combat, upgrade controls and protocol packs remain in development.
