@@ -1,5 +1,5 @@
 import { packs, rarities, species } from "./game-data.js";
-import { applyOfflineProgress, createIncrementalState, simulateIncrementalProgress } from "./incremental-core.js";
+import { simulateBattleProgress } from "./battle-core.js";
 import { createInitialSave, isValidSave, migrateSave } from "./save-service.js";
 
 const STYLE_MULTIPLIERS = { Rush: 1.12, Guard: 1.05, Control: 1.08, Combo: 1.1 };
@@ -50,23 +50,32 @@ export function claimPendingReward(save) {
 }
 
 export function applyOfflineRewards(save, now = Date.now()) {
-  const result = applyOfflineProgress(save.incremental, now);
+  const previousTimestamp = save.incremental.lastSeenAt;
+  const rawElapsedMs = Math.max(0, now - previousTimestamp);
+  const elapsedMs = Math.min(8 * 60 * 60 * 1000, rawElapsedMs);
+  const result = simulateBattleProgress(save.incremental, save.battle, save.team, save.style, elapsedMs);
+  result.state.lastSeenAt = Math.max(previousTimestamp, now);
   save.incremental = result.state;
+  save.battle = result.battle;
   save.lastSeen = result.state.lastSeenAt;
   return {
-    elapsedMs: result.elapsedMs,
-    hours: Math.floor(result.elapsedMs / 3600000),
+    elapsedMs,
+    hours: Math.floor(elapsedMs / 3600000),
     credits: result.creditsEarned,
     mastery: result.masteryEarned,
     waves: result.wavesCompleted,
-    capped: result.capped,
-    clockMovedBackwards: result.clockMovedBackwards
+    bosses: result.bossesDefeated,
+    stoppedBy: result.stoppedBy,
+    capped: rawElapsedMs > 8 * 60 * 60 * 1000,
+    clockMovedBackwards: now < previousTimestamp,
+    battle: result.battle
   };
 }
 
 export function advanceActiveProgress(save, elapsedMs) {
-  const result = simulateIncrementalProgress(save.incremental, elapsedMs);
+  const result = simulateBattleProgress(save.incremental, save.battle, save.team, save.style, elapsedMs);
   save.incremental = result.state;
+  save.battle = result.battle;
   return result;
 }
 
