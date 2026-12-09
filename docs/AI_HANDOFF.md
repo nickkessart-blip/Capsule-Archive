@@ -3,44 +3,56 @@
 **Repository:** nickkessart-blip/Capsule-Archive  
 **Branch:** main  
 **Last reviewed:** 2026-12-09  
-**State:** schema v2 is integrated with the incremental simulator; visible UI is only partially migrated.
+**Target:** incremental-first auto-battler, current implementation slice 0.4.0.
 
 ## Canonical direction
 - Main genre: incremental / idle creature collection.
 - Booster Pack Heroes: booster pools, automatic auto-battler defense, wave scaling, Mastery upgrades and chapter bosses.
 - Bakugan Dimensions: avatar, hub, creature archive, three-creature squad and RPG framing.
-- Core play: auto combat → Credits/Mastery → boosters/upgrades → new creatures/protocols → stronger squad/automation → chapter boss → new pack pool.
-- Offline progression uses the same simulator, initially capped at eight hours.
+- Core loop: automatic combat → Credits/Mastery → boosters/upgrades → creature/protocol discoveries → improved squad/automation → chapter boss → new chapter.
+- Offline progression uses the same deterministic battle simulator, initially capped at eight hours.
 - Prestige is optional and deferred until after multiple chapters.
-- No mandatory walking, twitch battle control or click-to-collect chores in the first slice.
+- No mandatory walking, twitch battle control or click-to-collect chores.
 
 ## Verified implementation
-- `site/js/incremental-core.js`: authoritative Credits/Mastery/wave/upgrades state and deterministic active/offline simulation.
-- `site/js/save-service.js`: schema v2, validation and v1 migration.
-- `site/js/game-core.js`: unified wallet; duplicate rewards grant fragments and Credits; active/offline calls share the same simulator.
-- `site/app.js`: active progression ticks, header displays Credits/Mastery, and the hub has three working upgrade purchase controls. Affordability refreshes as passive resources accumulate.
-- v1 migration preserves profile, level/XP, owned species, fragments, team/style, pending pack, gems; legacy coins become Credits.
-- No duplicate `coins` field exists in v2.
-- `tests/game-core.test.js` now checks migration and shared active/offline simulation.
-- `tests/incremental-core.test.js` retains the 11 progression tests.
+- `site/js/incremental-core.js`: progression state, Credits/Mastery, wave reward rates and exponential upgrade transactions.
+- `site/js/battle-core.js`: deterministic squad stats, enemy/elite/boss scaling, survival checks, wave rewards and chapter gates.
+- `site/js/save-service.js`: schema v2 creation, validation, v1 migration and compatibility upgrade for earlier v2 saves missing battle metadata.
+- `site/js/game-core.js`: active/offline progression both route through `simulateBattleProgress`; one Credits wallet.
+- `site/app.js`: automatic battle dashboard, live wave/chapter/progress display and three research purchase controls.
+- `site/index.html`: old manual expedition button removed; battle screen is now an automatic status view.
+- `tests/battle-core.test.js`: role stats, automatic wave rewards, first boss, second boss wall, empty squad and Combat Power scaling.
+- `tests/game-core.test.js`: v1 and earlier-v2 save compatibility.
+- `scripts/balance-lab.js`: deterministic 5/15/30/60-minute active and 1/4/8-hour offline cohorts, plus two 60-minute upgrade orders. Run with `npm run balance`.
+
+## Current battle rules (prototype values)
+- Starter team: Aetherfox (scout), Mossling (support), Basaltide (guardian).
+- Enemy HP grows 6.5% per wave; enemy damage grows 3.5%.
+- Every fifth non-boss wave is elite; boss gates are waves 10, 25 and 45.
+- Elite rewards ×1.35; boss rewards ×2.
+- A squad that cannot survive a full encounter stops at that wave. Completed-wave rewards are retained.
+- First boss unlocks chapter 2; wave 25 unlocks chapter 3; wave 45 unlocks chapter 4.
+- See `docs/AUTO_BATTLE_SPEC.md` for formulas and limitations.
 
 ## Known incomplete work
-- The legacy expedition presentation still exists and is not yet a real enemy/team/boss simulator.
-- Upgrade controls exist for Combat Power, Credit Yield and Mastery Yield; balance and costs remain prototype values.
-- Packs are still legacy creature-only pools and use the old random source.
-- No chapter/boss gate, Combat Protocols, offline summary screen or automation policy yet.
-- No browser integration, Playwright, Android or low-end PC QA has been performed for this slice.
+- Battle resolution uses aggregate deterministic squad stats, not individual persistent HP or a turn-by-turn combat log.
+- Enemy art is a shared placeholder; boss-specific models/arenas/abilities are not implemented.
+- Combat Protocol packs, seeded pulls, creature rank-ups, automation policies and chapter-specific pack pools remain unimplemented.
+- Balance values are scaffolding, not approved final tuning.
+- Browser, Android and low-end PC QA have not been performed for this slice.
 
 ## Next tasks
-1. Implement deterministic team/enemy/boss auto-battle simulation and chapter milestones.
-2. Build the balance lab for active 5/15/30/60-minute and offline 1/4/8-hour cohorts.
-3. Add upgrade controls and an offline return summary.
-4. Add seeded creature/Protocol packs and transparent fragment conversion.
-5. Replace the legacy expedition UI with an auto-battle visualization.
-6. Update handoff/tests and commit each coherent slice.
+1. Run and inspect the balance lab; tune the first 45 waves so early bosses are achievable with sensible upgrade choices.
+2. Add boss-specific enemy identities and a lightweight readable battle animation without moving economy logic into rendering.
+3. Add Combat Protocol rewards and seeded pack results.
+4. Add a proper offline return summary and automation policies.
+5. Add browser/mobile smoke tests and inspect on the target low-end hardware.
 
 ## Local preview
 ```bash
+npm install
+npm run verify
+npm run balance
 python -m http.server 8000 --directory site
 ```
 Open `http://localhost:8000`; do not use `file://`.
