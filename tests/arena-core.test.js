@@ -31,7 +31,9 @@ test("semi-automatic encounter advances attacks and the enemy responds", () => {
   const {arena}=readyEncounter();
   assert.equal(startArenaEncounter(arena),true);
   const initialEnemyHp=arena.enemy.hp;
-  stepArenaEncounter(arena,2.5);
+  stepArenaEncounter(arena,1);
+  stepArenaEncounter(arena,1);
+  stepArenaEncounter(arena,0.5);
   assert.ok(arena.enemy.hp<initialEnemyHp);
   assert.ok(arena.team.some(x=>x.hp<x.maxHp));
   assert.ok(arena.elapsedSeconds>0);
