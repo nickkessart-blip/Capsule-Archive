@@ -23,6 +23,7 @@ Bakugan Dimensions: collection, creature identity, transformation, team-building
 - [x] Build one short training encounter using the same CreatureInstance records as Expedition.
 - [x] Add first rank-gated role abilities and one-time Credits/Mastery victory reward.
 - [x] Replace the idle-style landing dashboard with an Arena-first game interface.
+- [x] Persist Arena encounter state across reloads with squad compatibility validation.
 - [ ] Playtest on phone and desktop; validate engagement, timing, legibility and performance.
 - [ ] Tune enemy HP, attack timing, commands, abilities and reward values from playtest observations.
 - [ ] Add enemy telegraph/variety and stronger encounter presentation.
