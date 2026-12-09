@@ -8,7 +8,7 @@ README.md, MASTER_PROMPT_RU.md, docs/GAMEPLAY_VISION.md, docs/GAME_BIBLE.md, doc
 - Существа, трансформация, коллекция, команда и прямые сражения — эмоциональный центр.
 - Boosters, Credits/Mastery, auto-waves, боссы, главы, automation и offline progress поддерживают долгую прогрессию.
 - Arena и Expedition — два режима одной игры на общей CreatureDefinition/CreatureInstance и одном Squad.
-- Runtime 0.6.0 содержит первый semi-auto Arena combat pilot; финальная модель управления ещё требует плейтеста.
+- Runtime 0.6.1 содержит semi-auto Arena combat pilot и первичную creature-first визуальную постановку; финальная модель управления ещё требует плейтеста.
 - Первый экран должен быть Arena-first. Не возвращать idle-дашборд с доходом/исследованиями в качестве главного экрана.
 - Не превращать Arena в сложный action-platformer без проверки мобильного управления.
 - Prestige не входит в ближайший MVP.
@@ -28,11 +28,11 @@ README.md, MASTER_PROMPT_RU.md, docs/GAMEPLAY_VISION.md, docs/GAME_BIBLE.md, doc
 - Контроль 0.6.0: semi-auto. Basic attacks происходят автоматически; игрок управляет Focus/Guard и доступными способностями бойцов.
 - Guardian принимает фронтальный урон и усиливает защитные решения; Support лечит; offensive roles наносят урон/контроль.
 - Навыки остаются закрыты до соответствующего ранга экземпляра.
-- Arena session сохраняется отдельно в localStorage и восстанавливается после reload только при совпадении instance IDs и валидной структуре. Бой не симулируется офлайн и ставится на паузу вне экрана Arena.
+- Arena session сохраняется отдельно в localStorage и восстанавливается после reload только при совпадении instance IDs и валидной структуре. Бой не симулируется офлайн и ставится на паузу вне экрана Arena.\n- Арена обязана показывать существ отряда непосредственно на поле и давать простую визуальную реакцию на атаки/попадания. Не заменять бой одной полосой HP и карточками.
 - При изменении состава новая сессия создаётся заново; повреждённый/несовместимый snapshot отбрасывается. Не выдавать награду за defeat/incomplete fight; victory reward должна оставаться однократной.
 - Новые враги/способности/эффекты не добавлять ради количества до playtest первого боя.
 
-## Economy/collection
+- Экспедиция показывает Архивную башню и текущую волну в лёгкой 2D-сцене; маркеры врагов только отображают агрегированный simulator, не выдаваясь за независимый AI.\n\n## Economy/collection
 Credits — boosters/base upgrades. Mastery — постоянные исследования. Species Fragments — развитие CreatureInstance. Бустер открывается через startPackOpening: единое списание Credits, seed и конкретный результат сохраняются в pending до reveal. Никаких paid random packs.
 
 ## UI/art/IP
