@@ -7,7 +7,7 @@ import {
   startPackOpening
 } from "./js/game-core.js";
 import {
-  claimArenaReward, createArenaEncounter, startArenaEncounter, stepArenaEncounter,
+  claimArenaReward, createArenaEncounter, isArenaSessionCompatible, startArenaEncounter, stepArenaEncounter,
   useArenaAbility, useArenaCommand
 } from "./js/arena-core.js";
 
@@ -15,9 +15,10 @@ let state = load();
 let currentFilter = "Все";
 let selected = "emberhorn";
 let currentScreen = "arena";
-let arenaSession = createArenaEncounter(state.collection, state.squad, "training", state.style);
+let arenaSession = restoreArenaSession() || createArenaEncounter(state.collection, state.squad, "training", state.style);
 let lastArenaTick = Date.now();
 let lastArenaRender = 0;
+let lastArenaPersist = Date.now();
 
 function load() {
   try {
@@ -31,6 +32,22 @@ function save() {
   state.lastSeen = Math.max(state.incremental.lastSeenAt, Date.now());
   state.incremental.lastSeenAt = state.lastSeen;
   localStorage.setItem("ca-save", JSON.stringify(state));
+}
+function restoreArenaSession() {
+  try {
+    const raw = JSON.parse(localStorage.getItem("ca-arena-session") || "null");
+    return isArenaSessionCompatible(raw, state.collection, state.squad) ? raw : null;
+  } catch {
+    return null;
+  }
+}
+function persistArenaSession() {
+  try {
+    localStorage.setItem("ca-arena-session", JSON.stringify(arenaSession));
+    lastArenaPersist = Date.now();
+  } catch {
+    // The main collection save remains usable if browser storage is full or blocked.
+  }
 }
 function get(id) { return species.find((creature) => creature.id === id) || null; }
 function instanceById(id) { return state.collection.instances.find((instance) => instance.instanceId === id) || null; }
@@ -238,6 +255,7 @@ function go(screen) {
 }
 function resetArena() {
   arenaSession = createArenaEncounter(state.collection, state.squad, "training", state.style);
+  persistArenaSession();
   renderArena();
 }
 
@@ -302,6 +320,7 @@ document.getElementById("arena-result").addEventListener("click", (event) => {
   if (event.target.closest("[data-arena-start]")) {
     if (!startArenaEncounter(arenaSession)) showToast("Не удалось начать бой");
     lastArenaTick = Date.now();
+    persistArenaSession();
     renderArena();
   } else if (event.target.closest("[data-arena-retry]")) {
     resetArena();
@@ -309,6 +328,7 @@ document.getElementById("arena-result").addEventListener("click", (event) => {
     const reward = claimArenaReward(state, arenaSession);
     if (reward.claimed) {
       save();
+      persistArenaSession();
       renderHeader();
       renderArena();
       showToast("Награда получена: +" + reward.credits + " Credits · +" + reward.mastery + " Mastery");
@@ -320,6 +340,7 @@ document.getElementById("arena-commands").addEventListener("click", (event) => {
   if (!button) return;
   const result = useArenaCommand(arenaSession, button.dataset.arenaCommand);
   if (!result.used) showToast(result.reason === "cooldown" ? "Команда перезаряжается" : "Команда недоступна");
+  else persistArenaSession();
   renderArena();
 });
 document.getElementById("arena-abilities").addEventListener("click", (event) => {
@@ -328,6 +349,7 @@ document.getElementById("arena-abilities").addEventListener("click", (event) => 
   const [instanceId, abilityId] = button.dataset.arenaAbility.split("|");
   const result = useArenaAbility(arenaSession, instanceId, abilityId);
   if (!result.used) showToast(result.reason === "cooldown" ? "Способность перезаряжается" : "Способность пока закрыта");
+  else persistArenaSession();
   renderArena();
 });
 
@@ -440,6 +462,7 @@ if (offline.credits || offline.waves || offline.bosses) {
   showToast("Экспедиция: +" + Math.floor(offline.credits) + " Credits · +" + Math.floor(offline.mastery) + " Mastery · " + offline.waves + " волн");
 }
 save();
+persistArenaSession();
 refresh();
 history.replaceState(null, "", "#arena");
 let activeCheckpoint = Date.now();
@@ -465,7 +488,9 @@ window.setInterval(() => {
   const delta = Math.min(0.25, Math.max(0, (now - lastArenaTick) / 1000));
   lastArenaTick = now;
   if (delta <= 0) return;
+  const previousStatus = arenaSession.status;
   stepArenaEncounter(arenaSession, delta);
+  if (arenaSession.status !== previousStatus || now - lastArenaPersist >= 1000) persistArenaSession();
   if (now - lastArenaRender >= 180) {
     renderArena();
     lastArenaRender = now;
