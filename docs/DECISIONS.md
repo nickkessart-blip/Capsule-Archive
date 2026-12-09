@@ -54,3 +54,7 @@
 
 ## Rejected for MVP
 PvP, real-time multiplayer, trading, backend accounts, paid random packs, ads, clans/chat, live operations, full 3D world, twitch combat and huge content campaigns.
+
+- **D-050 — Deterministic battle resolution.** Squad roles, enemy scaling, elites and boss gates are resolved in a renderer-independent simulator. Completed-wave rewards are paid once; the UI is only a projection of that state.
+- **D-051 — Boss-only hard progression gates.** A squad that cannot survive a boss stops at that gate and keeps completed rewards. Ordinary/elite pressure increases fight duration rather than permanently stopping idle progress, preventing non-boss softlocks.
+- **D-052 — Chapter milestone prototype.** Boss waves 10, 25 and 45 unlock chapters 2, 3 and 4 respectively. These numbers are provisional and must be retuned from balance lab and playtest evidence.
