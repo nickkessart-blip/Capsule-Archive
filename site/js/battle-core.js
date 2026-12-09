@@ -141,7 +141,7 @@ export function simulateBattleProgress(incremental, battle, team, style, elapsed
     const wave = next.wave;
     const enemy = getEnemy(wave, config);
     const rates = calculateIncrementalRates(next);
-    const squadMultiplier = config.baseSquadDps / squad.dps;
+    const squadMultiplier = config.baseSquadDps / squad.baseDps;
     const fightSeconds = rates.waveDurationSeconds * squadMultiplier * (enemy.hp / (config.baseEnemyHp * Math.pow(config.enemyHpGrowth, wave - 1)));
     const adjustedEnemyDps = enemy.dps * (1 - squad.control);
     const incomingDamage = Math.max(0, adjustedEnemyDps * fightSeconds * (1 - squad.mitigation));
