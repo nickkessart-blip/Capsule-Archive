@@ -96,12 +96,37 @@ function getEnemy(wave, config) {
   };
 }
 
+function getFightMetrics(incremental, enemy, squad, config) {
+  const rates = calculateIncrementalRates(incremental);
+  const hpMultiplier = enemy.hp / (config.baseEnemyHp * Math.pow(config.enemyHpGrowth, incremental.wave - 1));
+  let fightSeconds = rates.waveDurationSeconds * (config.baseSquadDps / squad.baseDps) * hpMultiplier;
+  const getDamage = (seconds) => Math.max(0, enemy.dps * (1 - squad.control) * seconds * (1 - squad.mitigation));
+  const getDurability = (seconds) => squad.durability + squad.healing * seconds;
+  let incomingDamage = getDamage(fightSeconds);
+  let effectiveDurability = getDurability(fightSeconds);
+
+  // Regular/elite setbacks slow the squad instead of creating a permanent softlock.
+  if (enemy.kind !== "boss" && incomingDamage > effectiveDurability) {
+    const pressure = incomingDamage / Math.max(1, effectiveDurability);
+    fightSeconds *= 1 + Math.min(2, pressure - 1) * 0.5;
+    incomingDamage = getDamage(fightSeconds);
+    effectiveDurability = getDurability(fightSeconds);
+  }
+  return { rates, fightSeconds, incomingDamage, effectiveDurability };
+}
+
 export function getBattlePreview(incremental, battle, team, style, config = BATTLE_CONFIG) {
   const squad = getSquadStats(team, style, incremental.upgrades);
   const enemy = getEnemy(incremental.wave, config);
-  const rates = calculateIncrementalRates(incremental);
-  const duration = squad.dps > 0 ? rates.waveDurationSeconds * (config.baseSquadDps / squad.baseDps) * (enemy.hp / (config.baseEnemyHp * Math.pow(config.enemyHpGrowth, incremental.wave - 1))) : 0;
-  return { wave: incremental.wave, chapter: battle.chapter, enemy, squad, fightSeconds: duration, progress: duration > 0 ? Math.min(1, incremental.waveProgressSeconds / duration) : 0 };
+  const metrics = squad.baseDps > 0 ? getFightMetrics(incremental, enemy, squad, config) : { fightSeconds: 0 };
+  return {
+    wave: incremental.wave,
+    chapter: battle.chapter,
+    enemy,
+    squad,
+    fightSeconds: metrics.fightSeconds,
+    progress: metrics.fightSeconds > 0 ? Math.min(1, incremental.waveProgressSeconds / metrics.fightSeconds) : 0
+  };
 }
 
 function copyBattle(value) {
@@ -140,12 +165,8 @@ export function simulateBattleProgress(incremental, battle, team, style, elapsed
     if (events > config.maxEventsPerCall) throw new RangeError("Battle event limit reached");
     const wave = next.wave;
     const enemy = getEnemy(wave, config);
-    const rates = calculateIncrementalRates(next);
-    const squadMultiplier = config.baseSquadDps / squad.baseDps;
-    const fightSeconds = rates.waveDurationSeconds * squadMultiplier * (enemy.hp / (config.baseEnemyHp * Math.pow(config.enemyHpGrowth, wave - 1)));
-    const adjustedEnemyDps = enemy.dps * (1 - squad.control);
-    const incomingDamage = Math.max(0, adjustedEnemyDps * fightSeconds * (1 - squad.mitigation));
-    const effectiveDurability = squad.durability + squad.healing * fightSeconds;
+    const metrics = getFightMetrics(next, enemy, squad, config);
+    const { rates, fightSeconds, incomingDamage, effectiveDurability } = metrics;
 
     nextBattle.lastEnemy = enemy.name;
     nextBattle.lastFightSeconds = fightSeconds;
@@ -153,9 +174,9 @@ export function simulateBattleProgress(incremental, battle, team, style, elapsed
     nextBattle.lastSquadDurability = effectiveDurability;
     nextBattle.lastIncomingDamage = incomingDamage;
 
-    if (incomingDamage > effectiveDurability) {
+    if (enemy.kind === "boss" && incomingDamage > effectiveDurability) {
       nextBattle.lastOutcome = "defeat";
-      stoppedBy = enemy.kind === "boss" ? "boss-wall" : "squad-defeated";
+      stoppedBy = "boss-wall";
       break;
     }
 
