@@ -29,3 +29,11 @@
 - Added responsive browser shell, profile, collection, boosters, team and expedition screens.
 - Added CSS capsule-opening animation, local save, export/import, duplicate fragments and coin-only eight-hour offline bonus.
 - Added PWA shell, game-data/core modules and ten legacy unit tests.
+
+
+## 0.3.0 — Incremental runtime integration
+- Added schema v2 save creation, validation and v1 migration.
+- Preserved profile, collection, team, fragments and pending booster state; converted legacy coins into Credits.
+- Connected active and offline progress to the same incremental simulator.
+- Removed the duplicate coin wallet from schema v2 and exposed Credits/Mastery in the header.
+- Added migration and active/offline parity tests.
