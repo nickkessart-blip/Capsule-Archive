@@ -14,7 +14,7 @@ import {
 
 let state=load();let currentFilter="Все",selected="emberhorn";
 function load(){try{const raw=JSON.parse(localStorage.getItem("ca-save")||"null");const migrated=migrateSave(raw);return migrated||createInitialSave()}catch{return createInitialSave()}}
-function save(){state.lastSeen=Date.now();state.incremental.lastSeenAt=state.lastSeen;localStorage.setItem("ca-save",JSON.stringify(state));}
+function save(){state.lastSeen=Math.max(state.incremental.lastSeenAt,Date.now());state.incremental.lastSeenAt=state.lastSeen;localStorage.setItem("ca-save",JSON.stringify(state));}
 function art(s){const p={aetherfox:[0,0],mossling:[50,0],emberhorn:[100,0],noctyra:[0,100],solwyrm:[50,100],basaltide:[100,100]}[s.id]||[0,0];return '<div class="atlas-art" role="img" aria-label="'+s.name+'" style="--cx:'+p[0]+'%;--cy:'+p[1]+'%"></div>'}
 function showToast(t){let x=document.getElementById("toast");x.textContent=t;x.classList.add("show");setTimeout(()=>x.classList.remove("show"),2300)}
 function raritySort(r){return rarities.indexOf(r)}
