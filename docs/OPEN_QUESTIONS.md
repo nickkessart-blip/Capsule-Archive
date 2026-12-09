@@ -1,34 +1,20 @@
-# Open Questions and validation plan
+# OPEN QUESTIONS — validation plan
 
-The user has clarified the product hierarchy: Capsule Archive is an incremental game first. The broad direction is settled. Remaining questions are validation tasks, not reasons to stall development.
+## Settled direction
+Capsule Archive combines Bakugan Dimensions and Booster Pack Heroes. Collection, transforming creatures, team-building and direct battles are central; boosters, incremental economy, auto-waves, Mastery, bosses, chapters and automation support them. Preferred structure: Arena + Expedition on shared creature definitions.
 
-## Economy and pacing
-- Run balance simulations at 5, 15, 30 and 60 minutes.
-- Run offline simulations at 1, 4 and 8 hours.
-- Compare Combat Power, Credit Yield and Mastery Research purchase orders.
-- Find the first boss wall and determine whether collection/upgrade choices solve it.
-- Ensure offline returns are useful but do not make active play pointless.
-- Check exponential cost/reward curves and Number precision at late waves.
+## Critical validations
+1. Which Arena control model is fun/feasible: tactical commands, semi-auto active abilities or direct control?
+2. What 3–5 creature roles create meaningful team-building?
+3. How do Arena and Expedition rewards complement each other without either becoming mandatory grind or optimal-only?
+4. Which stats/abilities are shared and which rules are mode-specific?
+5. How should repeat/batch pack opening work after the first reveal?
 
-## Combat and collection
-- Replace abstract wave timing with a team/enemy/boss-aware deterministic simulator.
-- Validate that three creature roles produce genuinely different progression outcomes.
-- Tune chapter pack odds and Protocol frequency.
-- Define duplicate thresholds and the first species rank-up choices.
-- Decide exactly when batch-open, auto-buy and chapter auto-advance unlock.
+## Balance
+Re-run 5/15/30/60-minute active and 1/4/8-hour offline cohorts; compare upgrade orders, weak/strong squads, lucky/unlucky pulls, time to first pack/discovery/boss/chapter.
 
-## Save and offline integrity
-- Create schema v2 and v1 migration.
-- Preserve valid owned creatures, fragments, currencies and player progress.
-- Test interrupted saves, repeated offline claims, clock rollback and export/import.
-- Report why offline simulation stopped at a boss or decision boundary.
+## UX/technical
+One hub, shared specimen model, save migration, touch-friendly controls, browser/mobile smoke tests and low-end profiling.
 
-## UX and presentation
-- Keep the hub one tap away from packs, collection and upgrades.
-- Show Credits/s, next-wave time, upgrade cost and estimated payback.
-- Make the reveal satisfying once and efficient for repeat openings.
-- Check touch targets, reduced motion and portrait layout.
-
-## Prestige
-- Do not add prestige before multiple chapters exist.
-- Later, test whether Archive Recalibration adds new mechanics and meaningful decisions rather than resetting progress for a trivial multiplier.
+## Deferred
+Prestige, PvP, multiplayer, trading, backend accounts, MMO hub, large open world.
