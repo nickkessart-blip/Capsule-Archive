@@ -83,10 +83,11 @@ The first deterministic run used the starter squad Aetherfox / Mossling / Basalt
 | Active 30 min, no purchases | 25 | 1 | Stops at wave-25 boss |
 | Offline 1 / 4 / 8 hours, no purchases | 25 | 1 | All stop at the same boss decision boundary |
 | Active 60 min, combat-first upgrades | 45 | 2 | Reaches wave-45 boss |
+| Active 60 min, balanced upgrades (one purchase per branch per minute) | 45 | 2 | Reaches wave-45 boss |
 | Active 60 min, economy-first upgrades | 25 | 1 | Combat investment is insufficient to pass wave 25 |
 
 Interpretation:
 - The first boss arrives early enough to make chapter 2 visible in a short session.
 - The second boss is a real decision boundary; offline time does not silently bypass it.
-- Upgrade order currently has a large effect. Combat-first is substantially stronger than economy-first, so the next balance pass must test a mixed strategy and reduce the penalty for investing in economy.
+- Upgrade order currently has a large effect. Combat-first and balanced reach the wave-45 boss; economy-first remains at wave 25. Combat investment is currently a key progression requirement, but a pure economy path is too weak. The next balance pass should reduce the penalty for early economy investment without removing combat choices.
 - These are engine outputs, not player-tested pacing or approved final values.
