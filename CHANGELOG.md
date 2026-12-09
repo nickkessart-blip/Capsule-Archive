@@ -1,4 +1,4 @@
-# Changelog
+# Changelog\n\n## 0.6.1 — Creature battle staging and Expedition defence field — 2026-12-10\n- Arena battlefield now stages all three saved squad creatures opposite the Rift opponent.\n- Added low-cost attack, ability and hit feedback pulses for creatures and enemy.\n- Expedition now visualizes the defending squad, Archive Tower and current wave threat (regular, elite or boss) while continuing to use the deterministic aggregate simulator.\n- Capsule reveal labels the sealed and active creature forms and uses its species color palette.\n- Updated battle specs to distinguish visual enemy markers from independently simulated enemies.\n- Added regression checks for combat feedback state and visual UI contracts.\n
 
 ## 0.6.0 — Arena-first interface and semi-auto combat pilot — 2026-12-10
 - Replaced the legacy idle-style hub as the landing screen with an Arena-first game layout.
