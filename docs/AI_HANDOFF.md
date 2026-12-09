@@ -34,7 +34,7 @@
 - First boss unlocks chapter 2; wave 25 unlocks chapter 3; wave 45 unlocks chapter 4.
 - See `docs/AUTO_BATTLE_SPEC.md` for formulas and limitations.
 
-## Known incomplete work
+## Balance lab baseline\n- No-purchase starter squad: wave 11 at 5m, wave 22 at 15m, wave-25 boss wall by 30m. Offline 1/4/8h all stop at wave 25.\n- Combat-first upgrades reach wave 45 and two bosses in 60m; economy-first remains at wave 25. This is a strong strategy-order gap and is the first target for balance tuning.\n- Full table and interpretation: `docs/AUTO_BATTLE_SPEC.md`.\n\n## Known incomplete work
 - Battle resolution uses aggregate deterministic squad stats, not individual persistent HP or a turn-by-turn combat log.
 - Enemy art is a shared placeholder; boss-specific models/arenas/abilities are not implemented.
 - Combat Protocol packs, seeded pulls, creature rank-ups, automation policies and chapter-specific pack pools remain unimplemented.
