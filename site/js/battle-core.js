@@ -118,6 +118,7 @@ export function simulateBattleProgress(incremental, battle, team, style, elapsed
   if (!isValidBattleState(battle)) throw new TypeError("Invalid battle state");
   const next = { ...incremental, upgrades: { ...incremental.upgrades } };
   const nextBattle = copyBattle(battle);
+  nextBattle.lastOutcome = "ready";
   const squad = getSquadStats(team, style, next.upgrades);
   let remaining = elapsedMs / 1000;
   let creditsEarned = 0;
