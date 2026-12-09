@@ -1,43 +1,47 @@
 # AI HANDOFF — Capsule Archive
-**Repository:** nickkessart-blip/Capsule-Archive  
-**Branch:** main  
-**Last reviewed:** 2026-12-09  
-**Runtime:** 0.4.1  
-**Previous known HEAD:** 34b2ddb590f5e8c9d8f1d5dcbfa75d60cc690e09
+Repository: nickkessart-blip/Capsule-Archive
+Branch: main
+Last reviewed: 2026-12-10
+Runtime: 0.5.0
+Last code milestone: e98d79effd5ebd471be3e39ecf52da7453833601
 
 ## Read first
-README → MASTER_PROMPT_RU → GAMEPLAY_VISION → GAME_BIBLE → BATTLE_MODES_SPEC → ROADMAP. Then inspect source/tests.
+README → AGENTS → MASTER_PROMPT_RU → GAMEPLAY_VISION → GAME_BIBLE → BATTLE_MODES_SPEC → COLLECTION_AND_PACKS → CORE_LOOP → INCREMENTAL_SYSTEMS → AUTO_BATTLE_SPEC → TECHNICAL_ARCHITECTURE → MVP_SCOPE → DECISIONS → OPEN_QUESTIONS → ROADMAP. Then inspect current source, tests, HEAD and Actions.
 
 ## Product direction
-Bakugan Dimensions for creature collection, transformations, team-building and direct battles. Booster Pack Heroes for boosters, incremental economy, automatic waves, Mastery, upgrades, bosses, chapters, automation and offline progress.
-Recommended: two modes, one game:
-- Arena / Direct Battles — active tactical/direct battle; control model not yet selected.
+Bakugan Dimensions for creature collection, transformations, team-building and direct battles. Booster Pack Heroes for boosters, incremental economy, automatic waves, Mastery, bosses, chapters, automation and offline progress. One game:
+- Arena / Direct Battles — control model open until prototype.
 - Expedition / Auto Defense — automated waves and offline progression.
-Shared collection, CreatureDefinition/Instance, abilities, ranks, protocols and meta progression. Idle must not replace battles.
+Both modes must use the exact same CreatureDefinition/CreatureInstance and squad.
 
-## Verified implementation 0.4.1
-Credits/Mastery, three research purchases, deterministic aggregate auto-battle, elites/bosses at 10/25/45, schema v2 and v1/earlier-v2 migration, active/offline same simulator, 8h cap, automatic battle dashboard, balance lab. Recorded Actions run 48195196278 passed syntax, 31 tests and balance lab; predates this documentation update.
+## Implemented in 0.5.0
+- creature-data.js: existing species in a canonical catalog; roles, base stats, three ability slots per species, transformation text stages and atlas references.
+- collection-core.js: stable specimen instance IDs, one bonded instance per discovered species for MVP, duplicate feeding (+5 fragments), rank-up costs (10/25) and ability unlock metadata.
+- Save schema v3; migrates old v1/v2 browser saves while preserving Credits, Mastery, battle/Expedition progress, squad, pending reveal and fragments.
+- Squad stores instance IDs; game-core resolves them to species IDs for the current Expedition engine.
+- battle-core reads combat profiles from the canonical creature catalog.
+- Service-worker cache includes runtime domain modules and is versioned v03.
+- Album and Team UI now display/select specimen instance records. Rank UI and ability execution are not implemented.
 
 ## Not implemented
-Arena, integrated booster reveal/pulls, full specimen ranks/abilities, Combat Protocol inventory, shared dual-mode combat model, full offline summary, browser/mobile/low-end QA.
+Arena encounter/controls/active ability execution, functional rank-up/XP UI, persistent seeded booster service, finished reveal sequence, multiple copies of the same species, Combat Protocol inventory, full offline summary, phone/low-end QA.
 
-## Balance baseline
-No-purchase starter squad: wave 11 at 5m, wave 22 at 15m, wave-25 boss wall by 30m. Offline 1/4/8h stop at wave 25. Combat-first and balanced reach wave 45 in 60m; economy-first remains at 25. Engine results, not playtests.
-
-## Next tasks
-1. Shared creature/specimen data model preserving schema v2 saves.
-2. Design 3–5 distinctive creatures/abilities/transformation.
-3. Seeded booster pool and reveal.
-4. Prototype Arena controls and one encounter.
-5. Connect shared creature data to Expedition.
-6. Offline summary, browser/mobile smoke tests and low-end profiling.
-7. Tune active/idle reward relationship.
+## Technical constraints
+Static web, ES modules, no backend/runtime CDN. Keep battle and collection rules out of renderer. Do not fork creature stats between modes. Preserve schema migration. Mobile/weak PC: lightweight DOM/CSS, no heavy 3D or expensive effects.
 
 ## Commands
-```bash
+\`\`\`bash
 npm install
 npm run verify
 npm run balance
 python -m http.server 8000 --directory site
-```
+\`\`\`
 Open http://localhost:8000, not file://.
+
+## Current next tasks
+1. Review the schema v3 commit and keep the new CI checks green.
+2. Build the first deterministic seeded pack pool and persistent reveal flow around CreatureInstance claims.
+3. Add a compact specimen detail/training UI for rank fragments.
+4. Prototype Arena control variants with the three starter creatures.
+5. Connect Arena encounter outcomes and rewards to the shared collection without bypassing Expedition balance.
+6. Build a full offline summary, then mobile/low-end smoke tests.

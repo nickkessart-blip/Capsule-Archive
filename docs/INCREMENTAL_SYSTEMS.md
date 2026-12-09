@@ -1,16 +1,16 @@
 # INCREMENTAL SYSTEMS — Capsule Archive
 
-**Назначение:** мета-прогрессия Booster Pack Heroes, поддерживающая коллекцию и бои, но не заменяющая их.
+Назначение: мета-прогрессия Booster Pack Heroes, поддерживающая коллекцию и бои, но не заменяющая их.
 
 ## Роль режимов
-Arena — активные цели, проверка сборок и награды за победы/испытания. Expedition — повторяемый автоматический ресурсный поток и offline progress. Оба режима используют общие определения и экземпляры существ.
+Arena — активные цели, проверка сборок и награды за победы/испытания. Expedition — повторяемый автоматический ресурсный поток и offline progress. Оба режима используют общие CreatureDefinition и CreatureInstance.
 
 ## Прототипные ресурсы
 | Ресурс | Источник | Назначение |
 |---|---|---|
 | Credits | Expedition, Arena rewards, milestones | бустеры и базовые улучшения |
 | Mastery | боссы, milestones, достижения | постоянные исследования и автоматизация |
-| Species Fragments | дубликаты и species milestones | развитие конкретного существа |
+| Species Fragments | дубликаты и species milestones | развитие конкретного CreatureInstance |
 | Protocol Fragments | дубликаты протоколов | возможное развитие протоколов, требует проверки |
 
 Не добавлять premium currency и paid random packs.

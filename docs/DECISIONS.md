@@ -1,5 +1,8 @@
 # DECISIONS — Capsule Archive
 
+## D-065 — Shared creature catalog and specimen identity (2026-12-10)
+Runtime schema v3 uses one canonical CreatureDefinition catalog (site/js/creature-data.js) and one collection domain (site/js/collection-core.js). Squad slots store stable specimen instance IDs; Expedition derives species combat profiles from the shared catalog. A duplicate feeds the bonded specimen 5 fragments. This replaces parallel owned counters and species-ID squad storage. Rank 1/2 unlock active/ultimate ability metadata. MVP deliberately bonds one specimen per species until multiple copies prove useful. This is a data foundation, not a claim that Arena abilities are implemented.
+
 ## D-060 — Corrected product identity (2026-12-09)
 Capsule Archive combines Bakugan Dimensions and Booster Pack Heroes. Bakugan Dimensions defines creature collection, transformation, team-building and direct battles. Booster Pack Heroes defines boosters, incremental economy, automatic waves, Mastery, bosses, chapters and automation. Supersedes older incremental-first descriptions.
 

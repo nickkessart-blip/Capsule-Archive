@@ -1,23 +1,35 @@
 # CAPSULE ARCHIVE
-**Статус:** ранний web-прототип 0.4.1. **Актуализация:** 2026-12-09.
+**Статус:** ранний web-прототип 0.5.0. **Актуализация:** 2026-12-10.
 **Превью:** https://nickkessart-blip.github.io/Capsule-Archive/
 
 ## Идея
-Capsule Archive — гибрид **Bakugan Dimensions + Booster Pack Heroes**. Bakugan Dimensions задаёт коллекционирование трансформирующихся существ, сбор команды и сражения. Booster Pack Heroes задаёт бустеры, экономику, incremental progression, автоматические волны, Mastery, боссы, главы и автоматизацию. Существа и сражения — эмоциональный центр игры; idle-системы поддерживают коллекцию, но не заменяют бои.
+Capsule Archive — гибрид Bakugan Dimensions + Booster Pack Heroes. Bakugan Dimensions задаёт коллекционирование трансформирующихся существ, сбор команды и сражения. Booster Pack Heroes задаёт бустеры, экономику, incremental progression, автоматические волны, Mastery, боссы, главы и автоматизацию. Существа и сражения — эмоциональный центр игры; idle-системы поддерживают коллекцию, но не заменяют бои.
 
 ## Два связанных режима
-- **Arena / Direct Battles:** активные короткие битвы, выбор команды и тактические решения. Точная модель управления должна быть проверена прототипом.
-- **Expedition / Auto Defense:** автоматические волны, ресурсы, боссы, offline progress и автоматизация.
-Одна коллекция, общие существа, характеристики, способности, ранги и протоколы. Не создавать две независимые игры.
+- Arena / Direct Battles: активные короткие битвы, выбор команды и тактические решения. Точная модель управления должна быть проверена прототипом.
+- Expedition / Auto Defense: автоматические волны, ресурсы, боссы, offline progress и автоматизация.
+Одна коллекция, единый каталог видов и единые экземпляры бойцов. Режимы не имеют отдельных roster/power-моделей.
 
-## Реализовано в 0.4.1
-Credits/Mastery, три исследовательских улучшения, агрегированный deterministic auto-battle, элиты/боссы на волнах 10/25/45, schema v2, миграция, активная/офлайн симуляция с лимитом 8 часов, balance lab.
+## Реализовано в 0.5.0
+- Канонический каталог шести уже существующих видов: роли, базовые боевые характеристики, три слота способностей, стадии трансформации и координаты атласа.
+- Постоянные CreatureInstance: ID, вид, уровень, XP, ранг, фрагменты, история дубликатов, источник и дата получения.
+- Команда хранит ID экземпляров, Expedition разрешает их в виды через общий collection service.
+- Дубликаты развивают привязанный экземпляр фрагментами; ранги открывают active/ultimate способности в модели данных.
+- Save schema v3 с миграцией v1/v2, сохраняющей старую коллекцию и incremental progress.
+- Сохранены Credits/Mastery, три исследования, deterministic Expedition, боссы, главы и offline cap 8 часов.
 
-## Пока не реализовано
-Полноценные Arena-битвы, полноценный pack reveal loop, seeded pack pools, Combat Protocol inventory, ранги/способности экземпляров, интегрированные два режима, полный offline summary, мобильный и слабый ПК QA.
+## Не реализовано
+Полноценная Arena, исполнение активных способностей в бою, законченная seeded booster/reveal-система, функциональная тренировка/ранги в UI, несколько экземпляров одного вида, Combat Protocol inventory, offline summary и мобильный/слабый ПК QA. Текущие анимации открытия и автосимуляция остаются прототипом.
 
 ## Обязательно читать
-AGENTS.md → MASTER_PROMPT_RU.md → docs/GAMEPLAY_VISION.md → docs/GAME_BIBLE.md → docs/BATTLE_MODES_SPEC.md → docs/COLLECTION_AND_PACKS.md → docs/CORE_LOOP.md → docs/INCREMENTAL_SYSTEMS.md → docs/AI_HANDOFF.md.
+README.md → AGENTS.md → MASTER_PROMPT_RU.md → docs/GAMEPLAY_VISION.md → docs/GAME_BIBLE.md → docs/BATTLE_MODES_SPEC.md → docs/COLLECTION_AND_PACKS.md → docs/CORE_LOOP.md → docs/INCREMENTAL_SYSTEMS.md → docs/AI_HANDOFF.md → docs/ROADMAP.md. Также читать документы, перечисленные в AGENTS.md.
 
-## Техника
-Static web, JavaScript ES modules, доменная логика отдельно от рендерера, без backend/runtime CDN в MVP. Целевые устройства слабые: не добавлять тяжёлое 3D/шейдеры/текстуры без профилирования.
+## Техника и запуск
+Static web, JavaScript ES modules, доменная логика отдельно от рендерера, без backend/runtime CDN в MVP. Shared creature model находится в site/js/creature-data.js и site/js/collection-core.js; бой и UI не должны дублировать определения.
+
+\`\`\`bash
+npm install
+npm run verify
+python -m http.server 8000 --directory site
+\`\`\`
+Открыть http://localhost:8000, не file://.

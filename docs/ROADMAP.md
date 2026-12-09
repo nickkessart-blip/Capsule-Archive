@@ -4,22 +4,36 @@
 Bakugan Dimensions: collection, creature identity, team building and direct battles. Booster Pack Heroes: boosters, incremental economy, auto waves, Mastery, bosses, chapters and automation. One collection, two connected battle modes.
 
 ## Phase 0 — stabilize
-Keep schema v2 and 0.4.1 Expedition simulator stable. Preserve migrations/offline parity. Fix docs drift.
+- [x] Preserve deterministic Expedition simulator and offline parity.
+- [x] Correct product documentation and define Arena/Expedition split.
+- [x] Establish shared species definitions, specimen instances and schema v3 migration.
+- [ ] Browser/mobile smoke tests and low-end profiling.
 
 ## Phase 1 — collection
-Define 3–5 distinctive creatures, shared species/specimen model, seeded booster pools, visible odds, first discoveries, duplicate fragments and one polished transformation reveal.
+- [x] Establish the existing prototype species in one canonical catalog; do not expand roster.
+- [x] Define roles, shared combat stats, passive/active/ultimate ability metadata and transformation stages.
+- [x] Add stable CreatureInstance IDs, squad instance references and duplicate fragments.
+- [x] Add rank thresholds and ability unlock metadata.
+- [ ] Add functional training/rank UI and XP progression.
+- [ ] Finish seeded pack-pool service, visible odds and persistent reveal result.
+- [ ] Refine first 3–5 creatures and one complete transformation presentation.
 
 ## Phase 2 — Arena proof
-Prototype tactical command, semi-auto active abilities and direct control. Select the simplest fun/readable option. Build one short battle with three creatures, enemy variety and one boss. Validate phone and weak PC.
+- [ ] Prototype tactical commands, semi-auto active abilities and direct control.
+- [ ] Select the simplest fun/readable control model.
+- [ ] Build one short Arena battle using the exact same specimens as Expedition.
+- [ ] Validate on phone and weak PC.
 
 ## Phase 3 — Expedition integration
-Reuse current simulator, connect shared creature data, add readable battle feedback/boss identity and offline summary.
+- [x] Resolve squad specimen IDs through shared definitions in the existing auto simulator.
+- [ ] Add readable per-creature feedback and boss identity.
+- [ ] Add complete offline return summary.
 
 ## Phase 4 — vertical slice
-Booster → reveal → collection → squad → Arena → rewards → upgrades → Expedition → offline return. Tune active/idle rewards, browser/mobile QA and low-end profiling.
+Booster → reveal → collection → squad → Arena → rewards → upgrades → Expedition → offline return.
 
 ## Phase 5 — expansion
-More chapters, creatures, pack pools, Combat Protocols, enemy traits and automation only after core loop is fun. Prestige is late optional experiment.
+More chapters, creatures, pack pools, Combat Protocols, enemy traits and automation only after core loop is fun. Prestige is a late optional experiment.
 
-## Current implementation 0.4.1
-Expedition simulator, incremental economy, schema v2, migration, 8h offline progress, balance lab. No Arena or integrated booster loop.
+## Current implementation 0.5.0
+Shared data/collection model, schema v3 and Expedition foundation. Not a complete pack/Arena/vertical slice.
