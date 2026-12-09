@@ -1,5 +1,5 @@
 
-import { species, packs, rarities } from "./js/game-data.js";
+import { species, rarities } from "./js/game-data.js";
 import { getBattlePreview } from "./js/battle-core.js";
 import {
   advanceActiveProgress,
@@ -11,7 +11,7 @@ import {
   isValidSave,
   migrateSave,
   purchaseIncrementalUpgrade,
-  rollPack,
+  startPackOpening,
   simulateExpedition
 } from "./js/game-core.js";
 
@@ -34,7 +34,7 @@ document.addEventListener("click",e=>{let b=e.target.closest("[data-go]");if(b)g
 document.getElementById("album-filters").addEventListener("click",e=>{let b=e.target.closest("[data-filter]");if(!b)return;currentFilter=b.dataset.filter;document.querySelectorAll("[data-filter]").forEach(x=>x.classList.toggle("on",x===b));renderAlbum()});
 document.getElementById("team-grid").addEventListener("change",e=>{let el=e.target.closest("[data-slot]");if(!el)return;let v=el.value;if(v&&state.squad.some((id,i)=>id===v&&i!==Number(el.dataset.slot))){showToast("Одно существо не может занимать два слота");renderTeam();return}state.squad[Number(el.dataset.slot)]=v||null;save();refresh()});
 document.getElementById("style-row").addEventListener("click",e=>{let b=e.target.closest("[data-style]");if(!b)return;state.style=b.dataset.style;save();renderTeam();renderHeader();renderBattle()});
-function createPack(kind){let p=packs[kind];if(!p)return;if(state.pending){openReveal();return}if(state.incremental.credits<p.cost){showToast("Недостаточно Credits");return}state.incremental.credits-=p.cost;let result=rollPack(kind);state.pending={id:result.id,kind,duplicate:!!instanceForSpecies(result.id)};save();refresh();openReveal()}
+function createPack(kind){if(state.pending){openReveal();return}const result=startPackOpening(state,kind);if(!result.started){if(result.reason==="insufficient-credits")showToast("Недостаточно Credits");return}save();refresh();openReveal()}
 document.querySelectorAll("[data-pack]").forEach(b=>b.addEventListener("click",()=>createPack(b.dataset.pack)));
 function openReveal(){let p=state.pending;if(!p)return;let s=get(p.id);if(!s)return;document.getElementById("reveal-modal").classList.add("open");document.getElementById("reveal-heading").textContent="Капсула обнаружена";document.getElementById("reveal-name").textContent=s.name;document.getElementById("reveal-rarity").textContent=s.rarity.toUpperCase();document.getElementById("reveal-rarity").className="rarity "+s.rarity;document.getElementById("reveal-copy").textContent=p.duplicate?"Повторный экземпляр. После получения он превратится в фрагменты вида.":s.desc;document.getElementById("reveal-creature").innerHTML=art(s);["shell-left","shell-right","reveal-core","reveal-creature"].forEach(id=>{let el=document.getElementById(id);el.className=el.className.replace(" open","").replace(" show","")});void document.getElementById("reveal-core").offsetWidth;setTimeout(()=>{document.getElementById("shell-left").classList.add("open");document.getElementById("shell-right").classList.add("open");document.getElementById("reveal-core").classList.add("show")},650);setTimeout(()=>document.getElementById("reveal-creature").classList.add("show"),950)}
 document.getElementById("close-reveal").onclick=()=>document.getElementById("reveal-modal").classList.remove("open");

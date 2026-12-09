@@ -1,5 +1,5 @@
 import {packs,rarities,species} from "./game-data.js";
-import {addCreatureToCollection,getSquadSpeciesIds} from "./collection-core.js";
+import {addCreatureToCollection,getPrimaryInstanceForSpecies,getSquadSpeciesIds} from "./collection-core.js";
 import {simulateBattleProgress} from "./battle-core.js";
 import {createInitialSave,isValidSave,migrateSave} from "./save-service.js";
 const STYLE_MULTIPLIERS={Rush:1.12,Guard:1.05,Control:1.08,Combo:1.1},RARITY_POWER={Common:18,Uncommon:22,Rare:25,Epic:30,Legendary:36};
@@ -14,6 +14,37 @@ export function rollPack(kind,random=Math.random){
  const pool=species.filter((x)=>x.rarity===rarity);if(!pool.length)throw new Error("No species configured for rarity: "+rarity);
  const index=Math.min(pool.length-1,Math.floor(Math.max(0,random())*pool.length));return {id:pool[index].id,rarity,kind};
 }
+
+export function createPackSeed(random=Math.random){
+ const sample=Number(random());
+ if(!Number.isFinite(sample))throw new TypeError("Pack seed source must return a finite number");
+ return Math.floor(Math.min(1-Number.EPSILON,Math.max(0,sample))*0x100000000)>>>0;
+}
+export function createSeededRandom(seed){
+ if(!Number.isInteger(seed)||seed<0||seed>0xffffffff)throw new RangeError("Pack seed must be an unsigned 32-bit integer");
+ let state=seed>>>0;
+ if(state===0)state=0x6d2b79f5;
+ return ()=>{
+  state=(state+0x6d2b79f5)>>>0;
+  let value=state;
+  value=Math.imul(value^(value>>>15),value|1);
+  value^=value+Math.imul(value^(value>>>7),value|61);
+  return ((value^(value>>>14))>>>0)/0x100000000;
+ };
+}
+export function startPackOpening(save,kind,seed=createPackSeed()){
+ const pack=packs[kind];
+ if(!pack)throw new RangeError("Unknown pack type: "+kind);
+ if(save.pending)return {started:false,reason:"pending-reveal"};
+ if(!Number.isInteger(seed)||seed<0||seed>0xffffffff)throw new RangeError("Pack seed must be an unsigned 32-bit integer");
+ if(save.incremental.credits<pack.cost)return {started:false,reason:"insufficient-credits",cost:pack.cost};
+ const result=rollPack(kind,createSeededRandom(seed));
+ const duplicate=Boolean(getPrimaryInstanceForSpecies(save.collection,result.id));
+ save.incremental.credits-=pack.cost;
+ save.pending={id:result.id,kind,duplicate,seed};
+ return {started:true,...result,duplicate,seed,cost:pack.cost};
+}
+
 export function getTeamPower(save){const base=teamSpecies(save).reduce((n,id)=>n+(id?(RARITY_POWER[species.find((x)=>x.id===id)?.rarity]||0):0),0);return Math.round(base*(STYLE_MULTIPLIERS[save.style]||1))}
 export function claimPendingReward(save){
  const p=save.pending;if(!p||!SPECIES_IDS.has(p.id))return {claimed:false,reason:"no-pending"};

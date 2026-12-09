@@ -10,7 +10,7 @@ function validLegacy(v){
  const team=v.team.filter(Boolean);if(new Set(team).size!==team.length||team.some((id)=>!SPECIES_IDS.has(id)||!v.owned[id]))return false;
  if(!v.fragments||typeof v.fragments!=="object"||Array.isArray(v.fragments))return false;
  for(const [id,n] of Object.entries(v.fragments))if(!SPECIES_IDS.has(id)||!Number.isInteger(n)||n<0)return false;
- if(v.pending!==null&&(!v.pending||!SPECIES_IDS.has(v.pending.id)||!Object.hasOwn(packs,v.pending.kind)||typeof v.pending.duplicate!=="boolean"))return false;
+ if(v.pending!==null&&(!v.pending||!SPECIES_IDS.has(v.pending.id)||!Object.hasOwn(packs,v.pending.kind)||typeof v.pending.duplicate!=="boolean"||(v.pending.seed!==undefined&&(!Number.isInteger(v.pending.seed)||v.pending.seed<0||v.pending.seed>0xffffffff))))return false;
  return true;
 }
 function validV2(v){return v?.version===2&&validLegacy(v)&&isValidBattleState(v.battle)&&isValidIncrementalState(v.incremental)&&v.lastSeen===v.incremental.lastSeenAt}
@@ -44,7 +44,7 @@ export function isValidSave(v){
  if(!isValidBattleState(v.battle)||!isValidIncrementalState(v.incremental)||!isValidCollection(v.collection)||!Array.isArray(v.squad)||v.squad.length!==3)return false;
  const squad=v.squad.filter(Boolean),ids=new Set(v.collection.instances.map((x)=>x.instanceId));
  if(new Set(squad).size!==squad.length||squad.some((id)=>!ids.has(id)))return false;
- if(v.pending!==null&&(!v.pending||!SPECIES_IDS.has(v.pending.id)||!Object.hasOwn(packs,v.pending.kind)||typeof v.pending.duplicate!=="boolean"))return false;
+ if(v.pending!==null&&(!v.pending||!SPECIES_IDS.has(v.pending.id)||!Object.hasOwn(packs,v.pending.kind)||typeof v.pending.duplicate!=="boolean"||(v.pending.seed!==undefined&&(!Number.isInteger(v.pending.seed)||v.pending.seed<0||v.pending.seed>0xffffffff))))return false;
  return v.lastSeen===v.incremental.lastSeenAt;
 }
 export function migrateSave(v,now=Date.now()){
