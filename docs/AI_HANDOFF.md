@@ -30,7 +30,7 @@
 - Enemy HP grows 6.5% per wave; enemy damage grows 3.5%.
 - Every fifth non-boss wave is elite; boss gates are waves 10, 25 and 45.
 - Elite rewards ×1.35; boss rewards ×2.
-- A squad that cannot survive a full encounter stops at that wave. Completed-wave rewards are retained.
+- A boss the squad cannot survive stops progression at that gate; regular/elite setbacks slow the fight instead of permanently softlocking idle progress. Completed-wave rewards are retained.
 - First boss unlocks chapter 2; wave 25 unlocks chapter 3; wave 45 unlocks chapter 4.
 - See `docs/AUTO_BATTLE_SPEC.md` for formulas and limitations.
 
