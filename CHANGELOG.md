@@ -1,11 +1,20 @@
 # Changelog
 
+## 0.6.0 — Arena-first interface and semi-auto combat pilot — 2026-12-10
+- Replaced the legacy idle-style hub as the landing screen with an Arena-first game layout.
+- Added separate Archive, Collection, Capsules, Squad and Expedition screens with responsive desktop/mobile navigation.
+- Added arena-core.js: shared CreatureInstance squad, automatic basic attacks, enemy counterattacks, Guardian frontline, Support healing, Focus/Guard tactical commands and rank-gated role abilities.
+- Added a one-enemy training encounter and one-time 75 Credits + 8 Mastery victory reward.
+- Connected existing squad styles to Arena combat modifiers.
+- Added Arena domain tests and CI checks; bumped service-worker cache to v04.
+- This is a combat/UI proof. There is one training enemy, no movement/target selection/multi-enemy formations, no saved in-progress Arena session and no mobile device playtest yet.
+
 ## 0.5.2 — Functional specimen rank-up — 2026-12-10
 - Added a working rank-up action to the Archive specimen detail using the shared collection domain.
 - The detail card shows instance level/XP/fragments/duplicate history and each ability's unlock state.
 - Rank 1 spends 10 fragments and unlocks active metadata; rank 2 spends 25 and unlocks ultimate metadata.
 - Added regression coverage for the second rank and ultimate unlock.
-- XP gain/level progression and Arena ability execution remain unimplemented.
+- XP gain/level progression remained unimplemented at that milestone.
 
 ## 0.5.1 — Seeded capsule opening — 2026-12-10
 - Added a reproducible 32-bit seeded random stream for pack rarity and species selection.
@@ -21,17 +30,6 @@
 - Squad slots now reference specimen instance IDs; Expedition resolves those IDs via the shared creature catalog.
 - Duplicate pulls feed fragments into the bonded specimen; rank-up unlocks active and ultimate ability metadata.
 - Migrated save schema v1/v2 to v3 while preserving Credits, Mastery, wave progress, battle state, team membership, pending pulls and legacy fragments.
-- Updated mobile/offline service-worker cache and CI syntax checks for the new domain modules.
-- This is a data/collection milestone, not a finished booster reveal or Arena implementation.
 
-## 0.5.0-design-correction — 2026-12-09
-- Corrected product direction to explicit Bakugan Dimensions + Booster Pack Heroes hybrid.
-- Bakugan Dimensions defines creature collection, transformations, team-building and direct battles, not only hub/RPG framing.
-- Booster Pack Heroes defines boosters, incremental economy, auto-waves, Mastery, bosses, chapters and automation.
-- Recommended two linked modes: Arena/Direct Battles and Expedition/Auto Defense, sharing creature data and progression.
-- Added GAMEPLAY_VISION.md and BATTLE_MODES_SPEC.md.
-- No runtime code changed in this documentation milestone.
-
-## 0.4.1 — existing runtime milestone
+## 0.4.1 — Expedition foundation
 - Schema v2, deterministic aggregate auto-battle, boss gates, active/offline parity, 8-hour cap and balance lab.
-- Historical successful Actions run 48195196278 predates the 0.5.0 runtime commit.
