@@ -1,27 +1,19 @@
 # Legacy Prototype 0.1.1 — implementation reference
 
-> **Important:** this is the previous tab-based prototype, not the canonical game design. The accepted game is now defined in `GAME_BIBLE.md`, `CORE_LOOP.md`, `DEFENSE_BATTLE_SPEC.md` and `MVP_SCOPE.md`.
+> **Important:** this document describes the previous tab-based prototype, not the canonical game. Current product direction is defined by `GAMEPLAY_VISION.md`, `GAME_BIBLE.md`, `BATTLE_MODES_SPEC.md`, `CORE_LOOP.md`, `MVP_SCOPE.md` and `MASTER_PROMPT_RU.md`.
 
-The current app is a static HTML/CSS/JavaScript interaction prototype with:
-- archive/profile screen;
-- six temporary test species;
-- Field and Relic creature-only packs;
-- CSS capsule opening;
-- three-member roster and four simple Fighting Style multipliers;
-- one timer-driven expedition that checks team power and prints a result;
-- LocalStorage, JSON export/import, reset and eight-hour offline coin accrual;
-- PWA manifest and Service Worker;
-- domain rules in `site/js/game-core.js` and test coverage in `tests/game-core.test.js`.
+The 0.1.1 app was a static HTML/CSS/JavaScript interaction prototype with profile/archive, temporary species, creature-only packs, CSS capsule opening, a three-member roster, simple fighting styles, a timer-driven expedition, LocalStorage, JSON export/import and a PWA shell.
 
-It does **not** contain the future gameplay systems:
-- no player-controlled avatar or navigable world hub;
-- no wave-based defense battlefield, enemy movement or Beacon health;
-- no meaningful player battle inputs;
-- no in-run pack purchasing or Combat Protocols;
-- no Mastery upgrades or chapter boss progression;
-- no save schema v2 or v1 migration.
+It is historical scaffolding only. The current runtime 0.4.1 has since added schema v2, Credits/Mastery, deterministic aggregate automatic battle, boss gates, active/offline progression and balance simulation.
 
-The six current species and two packs are placeholders. Their structure can inform later data migration, but they are not final content.
+The 0.4.1 runtime still does **not** contain the intended complete game:
+- no full Arena/Direct Battles mode;
+- no integrated booster reveal/pull loop;
+- no final shared creature/specimen progression model;
+- no full Expedition battlefield visualization or offline return summary;
+- no end-to-end dual-mode UX.
 
-## Verification status
-GitHub Actions run 48187843967 completed successfully for the legacy prototype. Ten domain unit tests passed. Browser-level interaction tests and physical Android tests have not been completed.
+Use old code/data only when it can be migrated safely. Do not treat 0.1.1 screens or timer expedition as canonical design.
+
+## Historical verification
+The legacy prototype passed its historical unit tests at the time. This is not a statement about current browser/mobile QA.
