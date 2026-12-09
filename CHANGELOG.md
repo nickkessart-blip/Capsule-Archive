@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.2 — Functional specimen rank-up — 2026-12-10
+- Added a working rank-up action to the Archive specimen detail using the shared collection domain.
+- The detail card shows instance level/XP/fragments/duplicate history and each ability's unlock state.
+- Rank 1 spends 10 fragments and unlocks active metadata; rank 2 spends 25 and unlocks ultimate metadata.
+- Added regression coverage for the second rank and ultimate unlock.
+- XP gain/level progression and Arena ability execution remain unimplemented.
+
 ## 0.5.1 — Seeded capsule opening — 2026-12-10
 - Added a reproducible 32-bit seeded random stream for pack rarity and species selection.
 - Centralized pack opening into one domain transaction: validate pool, preserve pending pull, charge Credits once and save the seed/result before reveal.

@@ -10,7 +10,7 @@ README.md, MASTER_PROMPT_RU.md, docs/GAMEPLAY_VISION.md, docs/GAME_BIBLE.md, doc
 - Существа и битвы — эмоциональный центр; idle — мета-прогрессия и удобство.
 - Предпочтительная архитектура: Arena/Direct Battles + Expedition/Auto Defense на общей коллекции.
 - Модель управления Arena требует прототипа.
-- Runtime 0.5.1 содержит общую модель CreatureDefinition/CreatureInstance, сохраняемый seeded pack opening и Expedition prototype, но не полноценную Arena.
+- Runtime 0.5.2 содержит общую модель CreatureDefinition/CreatureInstance, сохраняемый seeded pack opening и Expedition prototype, но не полноценную Arena.
 - Prestige не входит в ближайший MVP.
 
 ## Shared creature model
@@ -20,7 +20,7 @@ README.md, MASTER_PROMPT_RU.md, docs/GAMEPLAY_VISION.md, docs/GAME_BIBLE.md, doc
 - Squad хранит только instanceId; боевые движки получают speciesId через общий адаптер коллекции.
 - На MVP действует один связанный экземпляр на вид; дубликаты кормят его фрагментами. Не возвращать параллельные owned counters и species-ID squad.
 - Базовые статы, роли, способности и трансформация определяются один раз. Arena/Expedition добавляют только режимные правила.
-- Ранг 1 открывает active, ранг 2 — ultimate; исполнение способностей и UI рангов ещё предстоит реализовать.
+- Ранг 1 открывает active, ранг 2 — ultimate; Archive содержит рабочее повышение ранга за Species Fragments. XP gain/level progression и исполнение способностей в бою ещё предстоят.
 - Миграция schema v1/v2 → v3 обязательна; никогда не сбрасывать существующие сохранения. Незакреплённые старые фрагменты должны сохраняться до обнаружения вида.
 
 ## Economy/collection
