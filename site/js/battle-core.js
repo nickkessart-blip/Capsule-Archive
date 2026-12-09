@@ -95,7 +95,15 @@ function getEnemy(wave, config) {
   };
 }
 
-export function getBattlePreview(incremental, battle, team, style, config = BATTLE_CONFIG) {\n  const squad = getSquadStats(team, style, incremental.upgrades);\n  const enemy = getEnemy(incremental.wave, config);\n  const rates = calculateIncrementalRates(incremental);\n  const duration = squad.dps > 0 ? rates.waveDurationSeconds * (config.baseSquadDps / squad.dps) * (enemy.hp / (config.baseEnemyHp * Math.pow(config.enemyHpGrowth, incremental.wave - 1))) : 0;\n  return { wave: incremental.wave, chapter: battle.chapter, enemy, squad, fightSeconds: duration, progress: duration > 0 ? Math.min(1, incremental.waveProgressSeconds / duration) : 0 };\n}\n\nfunction copyBattle(value) {
+export function getBattlePreview(incremental, battle, team, style, config = BATTLE_CONFIG) {
+  const squad = getSquadStats(team, style, incremental.upgrades);
+  const enemy = getEnemy(incremental.wave, config);
+  const rates = calculateIncrementalRates(incremental);
+  const duration = squad.dps > 0 ? rates.waveDurationSeconds * (config.baseSquadDps / squad.dps) * (enemy.hp / (config.baseEnemyHp * Math.pow(config.enemyHpGrowth, incremental.wave - 1))) : 0;
+  return { wave: incremental.wave, chapter: battle.chapter, enemy, squad, fightSeconds: duration, progress: duration > 0 ? Math.min(1, incremental.waveProgressSeconds / duration) : 0 };
+}
+
+function copyBattle(value) {
   return { ...value };
 }
 
