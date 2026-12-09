@@ -40,3 +40,13 @@
 
 - Added hub upgrade cards wired to the tested incremental purchase transaction.
 - Imported v1 saves now migrate through the same safe schema converter.
+
+## 0.4.0 — Deterministic automatic battle
+- Added role-based squad stats for the six current creatures.
+- Added deterministic standard, elite and boss encounters with wave scaling and survival checks.
+- Added boss gates at waves 10, 25 and 45; victories unlock chapters, defeat stops progress without removing prior rewards.
+- Routed active and offline progression through the same battle simulator.
+- Replaced the manual expedition screen with an automatic battle dashboard.
+- Added battle-state persistence and compatibility migration for existing v2 saves.
+- Added battle simulation tests and a deterministic active/offline balance lab.
+- Balance values remain prototypes; browser/mobile and low-end device QA remain outstanding.
