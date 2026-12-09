@@ -1,7 +1,7 @@
 # AGENTS.md — permanent rules for AI agents
 
 ## Start every task by reading
-Read `README.md`, `MASTER_PROMPT_RU.md`, `docs/GAME_BIBLE.md`, `docs/INCREMENTAL_SYSTEMS.md`, both foundation documents, `docs/CORE_LOOP.md`, `docs/COLLECTION_AND_PACKS.md`, `docs/DEFENSE_BATTLE_SPEC.md`, `docs/MVP_SCOPE.md`, `docs/ROADMAP.md`, `docs/TECHNICAL_ARCHITECTURE.md`, `docs/DEVKIT_INTEGRATION.md`, `docs/DECISIONS.md`, `docs/OPEN_QUESTIONS.md` and `docs/AI_HANDOFF.md`. Then inspect the actual source tree and tests.
+Read `README.md`, `MASTER_PROMPT_RU.md`, `docs/GAME_BIBLE.md`, `docs/INCREMENTAL_SYSTEMS.md`, both foundation documents, `docs/CORE_LOOP.md`, `docs/COLLECTION_AND_PACKS.md`, `docs/DEFENSE_BATTLE_SPEC.md`, `docs/AUTO_BATTLE_SPEC.md`, `docs/MVP_SCOPE.md`, `docs/ROADMAP.md`, `docs/TECHNICAL_ARCHITECTURE.md`, `docs/DEVKIT_INTEGRATION.md`, `docs/DECISIONS.md`, `docs/OPEN_QUESTIONS.md` and `docs/AI_HANDOFF.md`. Then inspect the actual source tree and tests.
 
 ## Product canon
 - Capsule Archive is an **incremental creature-collection game first**. It must progress without constant clicks or manual battle babysitting.
