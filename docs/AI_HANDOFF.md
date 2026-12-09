@@ -3,7 +3,9 @@ Repository: nickkessart-blip/Capsule-Archive
 Branch: main
 Last reviewed: 2026-12-10
 Runtime: 0.5.0
-Last code milestone: e98d79effd5ebd471be3e39ecf52da7453833601
+Last gameplay milestone: e98d79effd5ebd471be3e39ecf52da7453833601
+Last workflow fix: 81768ed9f2b43e55ed3e0d20365eac7161d7e63e
+Last successful CI + Pages deployment: run 48414503271
 
 ## Read first
 README → AGENTS → MASTER_PROMPT_RU → GAMEPLAY_VISION → GAME_BIBLE → BATTLE_MODES_SPEC → COLLECTION_AND_PACKS → CORE_LOOP → INCREMENTAL_SYSTEMS → AUTO_BATTLE_SPEC → TECHNICAL_ARCHITECTURE → MVP_SCOPE → DECISIONS → OPEN_QUESTIONS → ROADMAP. Then inspect current source, tests, HEAD and Actions.
@@ -21,6 +23,7 @@ Both modes must use the exact same CreatureDefinition/CreatureInstance and squad
 - Squad stores instance IDs; game-core resolves them to species IDs for the current Expedition engine.
 - battle-core reads combat profiles from the canonical creature catalog.
 - Service-worker cache includes runtime domain modules and is versioned v03.
+- GitHub Pages artifact names include the workflow attempt number so reruns do not collide.
 - Album and Team UI now display/select specimen instance records. Rank UI and ability execution are not implemented.
 
 ## Not implemented
