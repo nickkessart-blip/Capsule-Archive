@@ -2,9 +2,11 @@
 Repository: nickkessart-blip/Capsule-Archive
 Branch: main
 Last reviewed: 2026-12-10
-Runtime: 0.5.1
+Runtime: 0.5.2
 Last collection milestone: e98d79effd5ebd471be3e39ecf52da7453833601
 Last pack milestone: ee4ab582cd4e2cac95d43650c8aa769e617b5474
+Last rank-up UI milestone: b68ca9bd622469d8cade3ea7213af190e66cb022
+Last successful 0.5.2 CI + Pages deployment: run 48415679404 (43/43 tests)
 Last workflow fix: 81768ed9f2b43e55ed3e0d20365eac7161d7e63e
 Last successful CI + Pages deployment: run 48415118666
 
@@ -26,10 +28,10 @@ Both modes must use the exact same CreatureDefinition/CreatureInstance and squad
 - battle-core reads combat profiles from the canonical creature catalog.
 - Service-worker cache includes runtime domain modules and is versioned v03.
 - GitHub Pages artifact names include the workflow attempt number so reruns do not collide.
-- Album and Team UI now display/select specimen instance records. Rank UI and ability execution are not implemented.
+- Album and Team UI display/select specimen instance records. Archive supports fragment-funded rank-up and shows passive/active/ultimate unlock state. XP gain/level progression and ability execution are not implemented.
 
 ## Not implemented
-Arena encounter/controls/active ability execution, functional rank-up/XP UI, fully polished reveal sequence, per-rarity odds UX review, multiple copies of the same species, Combat Protocol inventory, full offline summary, phone/low-end QA.
+Arena encounter/controls/active ability execution, functional rank-up/XP UI, fully polished reveal sequence, per-rarity odds UX review, XP gain/level progression, multiple copies of the same species, Combat Protocol inventory, full offline summary, phone/low-end QA.
 
 ## Technical constraints
 Static web, ES modules, no backend/runtime CDN. Keep battle and collection rules out of renderer. Do not fork creature stats between modes. Preserve schema migration. Mobile/weak PC: lightweight DOM/CSS, no heavy 3D or expensive effects.
@@ -44,7 +46,7 @@ python -m http.server 8000 --directory site
 Open http://localhost:8000, not file://.
 
 ## Current next tasks
-1. Add a compact specimen detail/training UI for rank fragments and XP.
-2. Prototype Arena control variants with the three starter creatures.
-3. Connect Arena encounter outcomes and rewards to the shared collection without bypassing Expedition balance.
+1. Prototype Arena control variants with the three starter creatures and compare tactical-command, semi-auto and direct-control approaches.
+2. Build one short Arena encounter using the same CreatureInstance records as Expedition.
+3. Connect Arena rewards to the shared collection; add XP/level progression only after defining how it improves combat.
 4. Build a full offline summary, then mobile/low-end smoke tests.

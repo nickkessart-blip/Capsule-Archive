@@ -1,5 +1,8 @@
 # DECISIONS — Capsule Archive
 
+## D-066 — Functional specimen rank advancement (2026-12-10)
+Archive now provides a working rank-up action backed by collection-core. Rank 1 costs 10 Species Fragments and unlocks active ability metadata; rank 2 costs 25 and unlocks ultimate metadata. The UI displays lock state and fragment cost. Ability effects are not yet executed in combat, and XP/level progression remains a separate future task.
+
 ## D-065 — Shared creature catalog and specimen identity (2026-12-10)
 Runtime schema v3 uses one canonical CreatureDefinition catalog (site/js/creature-data.js) and one collection domain (site/js/collection-core.js). Squad slots store stable specimen instance IDs; Expedition derives species combat profiles from the shared catalog. A duplicate feeds the bonded specimen 5 fragments. This replaces parallel owned counters and species-ID squad storage. Rank 1/2 unlock active/ultimate ability metadata. MVP deliberately bonds one specimen per species until multiple copies prove useful. This is a data foundation, not a claim that Arena abilities are implemented.
 

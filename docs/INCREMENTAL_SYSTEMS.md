@@ -15,6 +15,9 @@ Arena — активные цели, проверка сборок и награ
 
 Не добавлять premium currency и paid random packs.
 
+## Specimen rank advancement (runtime 0.5.2)
+Archive can spend Species Fragments directly on a specimen: rank 1 costs 10 and unlocks active ability metadata; rank 2 costs 25 and unlocks ultimate metadata. The cost and ability lock state are shown in the specimen detail card. This is a working collection action, but it does not yet execute abilities in battle. Creature XP gain and level-up rewards are not implemented.
+
 ## Временные петли
 Секунды: бой, способности, reveal. Минуты: бустеры, состав, бои, покупки. Часы/дни: ранги, главы, серии существ, протоколы и автоматизация. Offline: только Expedition, bounded cap и честные decision boundaries.
 
