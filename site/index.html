@@ -1,54 +1,148 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#090f19"><link rel="manifest" href="./manifest.webmanifest"><meta name="description" content="Capsule Archive — собирай существ, раскрывай капсулы, собирай команду.">
-<title>Capsule Archive · Архив коллекционера</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080d16">
+<meta name="description" content="Capsule Archive — собирай существ, раскрывай капсулы и сражайся своей командой.">
+<link rel="manifest" href="./manifest.webmanifest">
 <link rel="stylesheet" href="./styles.css">
+<title>Capsule Archive · Арена</title>
 </head>
 <body>
 <div class="app">
-<header class="top">
-<div class="brand"><div class="logo">◇</div><div>CAPSULE ARCHIVE<small>ARCHIVE NETWORK · BROWSER PROTOTYPE</small></div></div>
-<div class="wallet"><div class="currency">✧ <b id="mastery">0</b> <small>MASTERY</small></div><div class="currency">◉ <b id="coins">1400</b> <small>CREDITS</small></div></div>
-<div class="profile"><div class="avatar">🧑‍🚀</div><div><strong id="brawler">Броулер · Новичок</strong><div class="small muted">УР. <b id="level">1</b> · <span id="xp">0 / 100 XP</span></div></div><button data-go="settings" aria-label="Настройки" style="margin-left:8px;padding:7px 10px">⚙</button></div>
-</header>
-<nav class="nav" id="nav">
-<button data-screen="hub" class="on"><b>⌂</b>Архив</button><button data-screen="album"><b>▦</b>Альбом</button><button data-screen="boosters"><b>◈</b>Бустеры</button><button data-screen="team"><b>♧</b>Команда</button><button data-screen="expedition"><b>⚔</b>Автобой</button>
-</nav>
-<main>
-<section class="screen active" id="screen-hub">
-<div class="title-row"><div><div class="eyebrow">Личный архив коллекционера</div><div class="title">Твоя коллекция начинается здесь</div><div class="sub">Собирай существ. Раскрывай капсулы. Создай отряд.</div></div><span class="pill" id="collection-count">3 / 6 найдено</span></div>
-<div class="grid hero-grid">
-<article class="card hero"><div class="hero-top"><span class="pill">✦ СУЩЕСТВО ДНЯ</span><span class="pill">WILD NATURE</span></div><div class="hero-creature" id="hero-art"></div><div class="hero-bottom"><div><div class="eyebrow" id="hero-rarity">RARE · GUARDIAN</div><div class="hero-name" id="hero-name">Эмберхорн</div><div class="sub">Кристальный хранитель диких земель</div></div><button class="button-blue" data-go="album">Открыть альбом ↗</button></div></article>
-<div class="side-stack">
-<article class="card"><div class="eyebrow">ПРОФИЛЬ БРОУЛЕРА</div><h3 style="margin:5px 0 2px">Путь коллекционера</h3><div class="statline"><span class="muted">Уровень</span><b id="stat-level">1</b></div><div class="statline"><span class="muted">Опыт</span><b id="stat-xp">0 / 100</b></div><div class="progress"><span id="xp-bar" style="width:0%"></span></div><div class="statline"><span class="muted">Открыто видов</span><b id="stat-species">3 / 6</b></div></article>
-<article class="card"><div class="eyebrow">АВТОМАТИЧЕСКИЙ БОЙ</div><h3 style="margin:5px 0">Глава <span id="hub-chapter">1</span> · Забытый бастион</h3><p class="tagline">Отряд сражается сам. Усиливай его и открывай следующие главы.</p><div class="statline"><span class="muted">Текущая волна</span><b id="team-power">1</b></div><button class="button-main" style="width:100%;margin-top:12px" data-go="expedition">Смотреть бой</button></article>
-</div></div>
-<div class="station-row"><button class="station" data-go="boosters"><span class="ico">◈</span><strong>Бустеры</strong><span class="small muted">Найди новую фигурку</span></button><button class="station" data-go="album"><span class="ico">▦</span><strong>Альбом видов</strong><span class="small muted">Изучай находки</span></button><button class="station" data-go="team"><span class="ico">♧</span><strong>Отряд</strong><span class="small muted">Три боевых слота</span></button></div>
-<section class="card" style="margin-top:13px"><div class="eyebrow">ПОСТОЯННОЕ РАЗВИТИЕ</div><h3 style="margin:5px 0">Исследования архива</h3><p class="small muted">Усиливай автоматический цикл. Улучшения действуют и во время офлайн-прогресса.</p><div class="grid two" id="upgrade-grid"></div></section>
-</section>
-<section class="screen" id="screen-album"><div class="title-row"><div><div class="eyebrow">Коллекционная серия · 001–006</div><div class="title">Альбом существ</div><div class="sub">Каждый вид имеет закрытую форму и собственное раскрытие.</div></div><span class="pill" id="album-progress">3 / 6</span></div><div class="filters" id="album-filters"><button class="filter on" data-filter="Все">Все виды</button><button class="filter" data-filter="Дикая природа">Дикая природа</button><button class="filter" data-filter="Древние силы">Древние силы</button><button class="filter" data-filter="Редкие">Редкие</button></div><div class="grid album" id="album-grid"></div><div class="card" id="species-detail" style="margin-top:13px"><div class="muted small">Выбери найденное существо, чтобы увидеть его характеристики.</div></div></section>
-<section class="screen" id="screen-boosters"><div class="title-row"><div><div class="eyebrow">Архивный сканер</div><div class="title">Бустеры и находки</div><div class="sub">Каждый бустер гарантирует одно существо. Шансы указаны до открытия.</div></div></div><div class="grid pack-grid">
-<article class="card pack-card"><div><span class="pill">БАЗОВЫЙ · FIELD</span><h2 style="margin:10px 0 0">Полевой набор</h2><p class="sub">Широкий пул видов. Первый шаг в коллекцию.</p></div><div class="pack-art"><div class="capsule"></div></div><div><div class="statline small"><span>Common / Uncommon</span><b>70%</b></div><div class="statline small"><span>Rare / Epic / Legendary</span><b>30%</b></div><button class="button-main" style="width:100%;margin-top:12px" data-pack="field">ОТКРЫТЬ · 250 ◉</button></div></article>
-<article class="card pack-card"><div><span class="pill" style="color:var(--purple)">РЕЛИКТ · RELIC</span><h2 style="margin:10px 0 0">Реликтовый набор</h2><p class="sub">Сфокусированный пул с повышенным шансом редких находок.</p></div><div class="pack-art"><div class="capsule" style="border-color:#c5a1ff;background:linear-gradient(115deg,#f0e2ff,#8263b5 45%,#17233b 52%,#d1b3ff)"></div></div><div><div class="statline small"><span>Common / Uncommon</span><b>35%</b></div><div class="statline small"><span>Rare / Epic / Legendary</span><b>65%</b></div><button class="button-blue" style="width:100%;margin-top:12px" data-pack="relic">ОТКРЫТЬ · 600 ◉</button></div></article>
-</div><article class="card" style="margin-top:13px"><div class="eyebrow">ПРАВИЛА ВЫПАДЕНИЯ</div><p class="small muted" style="margin-bottom:0">Common 42% · Uncommon 28% · Rare 20% · Epic 8% · Legendary 2% в Полевом наборе. Реликтовый набор повышает вес редкостей. Дубликат превращается в фрагменты вида. Вероятности фиксированы для прототипа, все покупки только за игровую валюту.</p></article><div id="pending-card"></div></section>
-<section class="screen" id="screen-team"><div class="title-row"><div><div class="eyebrow">Командная подготовка</div><div class="title">Отряд броулера</div><div class="sub">До трёх существ. Подбери стиль под свою тактику.</div></div><span class="pill">3 БОЕВЫХ СЛОТА</span></div><div class="grid team-grid" id="team-grid"></div><article class="card" style="margin-top:13px"><div class="eyebrow">БОЕВОЙ СТИЛЬ</div><h3 style="margin:5px 0 12px">Тактический пресет</h3><div class="style-row" id="style-row"><button class="style-choice on" data-style="Rush">⚡ Натиск</button><button class="style-choice" data-style="Guard">⬡ Защита</button><button class="style-choice" data-style="Control">✧ Контроль</button><button class="style-choice" data-style="Combo">◇ Комбо</button></div><p class="small muted" id="style-desc">Натиск: команда получает бонус к атаке, но теряет часть защиты.</p></article></section>
-<section class="screen" id="screen-expedition">
-<div class="title-row"><div><div class="eyebrow">ИНКРЕМЕНТАЛЬНЫЙ АВТОБАТТЛЕР</div><div class="title">Рубеж · Забытый бастион</div><div class="sub">Отряд сражается автоматически. Волны и награды рассчитываются симулятором.</div></div><span class="pill" id="battle-chapter">ГЛАВА 1</span></div>
-<div class="grid two" style="margin-bottom:13px">
-<article class="card"><div class="eyebrow">ТЕКУЩАЯ ВОЛНА</div><h2 id="battle-wave" style="margin:5px 0">1</h2><div class="small muted" id="battle-wave-kind">Обычный противник</div></article>
-<article class="card"><div class="eyebrow">СЛЕДУЮЩИЙ РУБЕЖ</div><h2 id="battle-next-boss" style="margin:5px 0">Босс · волна 10</h2><div class="small muted" id="battle-boss-state">Победи стража, чтобы открыть главу 2.</div></article>
+  <header class="topbar">
+    <button class="brand" data-go="hub" aria-label="Открыть архив">
+      <span class="brand-mark">CA</span>
+      <span class="brand-copy">CAPSULE ARCHIVE<small>CREATURE COMBAT NETWORK</small></span>
+    </button>
+    <div class="topbar-right">
+      <div class="wallet">
+        <div class="wallet-item"><span class="wallet-icon credits-icon">◈</span><b id="coins">1400</b><small>CREDITS</small></div>
+        <div class="wallet-item"><span class="wallet-icon mastery-icon">✧</span><b id="mastery">0</b><small>MASTERY</small></div>
+      </div>
+      <button class="profile-button" data-go="settings" aria-label="Профиль и настройки">
+        <span class="profile-avatar">◉</span><span class="profile-level">LV <b id="level">1</b></span><span class="profile-cog">⚙</span>
+      </button>
+    </div>
+  </header>
+
+  <nav class="nav" id="nav" aria-label="Основная навигация">
+    <button data-screen="arena" class="on"><span class="nav-symbol">⚔</span><span>АРЕНА</span></button>
+    <button data-screen="hub"><span class="nav-symbol">⌂</span><span>АРХИВ</span></button>
+    <button data-screen="album"><span class="nav-symbol">▦</span><span>КОЛЛЕКЦИЯ</span></button>
+    <button data-screen="boosters"><span class="nav-symbol">◈</span><span>КАПСУЛЫ</span></button>
+    <button data-screen="team"><span class="nav-symbol">♧</span><span>ОТРЯД</span></button>
+    <button data-screen="expedition"><span class="nav-symbol">⟶</span><span>ЭКСПЕДИЦИЯ</span></button>
+  </nav>
+
+  <main>
+    <section class="screen active" id="screen-arena">
+      <div class="screen-heading arena-heading">
+        <div><div class="eyebrow">COMBAT SECTOR · 01</div><h1>Арена вызова</h1><p>Твой отряд противостоит существам Разлома. Атаки автоматические. Тактические решения за тобой.</p></div>
+        <div class="arena-heading-status"><span class="live-dot"></span><span id="arena-status">ГОТОВ К ВЫЗОВУ</span></div>
+      </div>
+
+      <div class="arena-layout">
+        <section class="arena-stage">
+          <div class="arena-stage-top">
+            <div class="stage-label"><span class="stage-mark">01</span><div><b>ПОЛЕ СРАЖЕНИЯ</b><small>TRAINING ENCOUNTER</small></div></div>
+            <div class="arena-clock"><span>ВРЕМЯ БОЯ</span><b id="arena-clock">00:00</b></div>
+          </div>
+
+          <div class="battle-scene" id="arena-scene">
+            <div class="scene-grid"></div>
+            <div class="scene-rings"></div>
+            <div class="enemy-presentation">
+              <div class="enemy-crest"><i></i><b>RIFT ENTITY</b></div>
+              <div class="rift-creature" aria-hidden="true"><span class="rift-core">◈</span><i class="rift-horn left"></i><i class="rift-horn right"></i></div>
+              <div class="enemy-copy"><div class="eyebrow">ПРОТИВНИК · РАЗЛОМ</div><h2 id="arena-enemy-name">Разоритель</h2><p id="arena-enemy-title">Нарушитель границы</p></div>
+              <div class="enemy-health">
+                <div class="health-caption"><span>ЦЕЛОСТНОСТЬ</span><b id="arena-enemy-hp-text">360 / 360</b></div>
+                <div class="health-track enemy-health-track"><span id="arena-enemy-hp" style="width:100%"></span></div>
+              </div>
+              <div class="enemy-intent"><span class="intent-icon">!</span><span id="arena-intent">Ожидает начала боя</span></div>
+            </div>
+            <div class="scene-floor"></div>
+            <div class="scene-caption"><span>ARCHIVE ARENA</span><span>SIMULATION BUILD · 0.6</span></div>
+          </div>
+
+          <div class="arena-team-header"><div><div class="eyebrow">ТВОИ БОЙЦЫ</div><h2>Боевой отряд</h2></div><button class="text-link" data-go="team">ИЗМЕНИТЬ СОСТАВ ↗</button></div>
+          <div class="arena-team" id="arena-team"></div>
+          <div class="arena-event" id="arena-event" aria-live="polite">Отряд ждёт сигнала. Вызови противника, чтобы начать.</div>
+          <div class="arena-result" id="arena-result"></div>
+        </section>
+
+        <aside class="arena-sidebar">
+          <section class="side-panel">
+            <div class="panel-kicker">TACTICAL COMMAND</div>
+            <h2>Команды</h2>
+            <p class="side-copy">Отдай приказ в нужный момент. Команда действует на весь отряд.</p>
+            <div class="command-list" id="arena-commands"></div>
+          </section>
+          <section class="side-panel abilities-panel">
+            <div class="panel-kicker">SPECIMEN SKILLS</div>
+            <h2>Способности</h2>
+            <p class="side-copy">Активные умения открываются с рангом бойца.</p>
+            <div id="arena-abilities" class="arena-abilities"></div>
+          </section>
+          <section class="side-panel objective-panel">
+            <div class="panel-kicker">УСЛОВИЕ ПОБЕДЫ</div>
+            <div class="objective-row"><span class="objective-icon">✦</span><div><b>Одержи победу</b><small>Не дай противнику вывести отряд из строя.</small></div></div>
+            <div class="objective-reward"><span>НАГРАДА</span><b>75 ◈</b><b>8 ✧</b></div>
+          </section>
+        </aside>
+      </div>
+    </section>
+
+    <section class="screen" id="screen-hub">
+      <div class="screen-heading"><div><div class="eyebrow">ARCHIVE ATRIUM</div><h1>Центральный архив</h1><p>Место, где хранятся твои находки и начинается путь каждого бойца.</p></div><span class="collection-counter" id="collection-count">3 / 6 ВИДОВ</span></div>
+      <div class="archive-feature">
+        <div class="archive-feature-art" id="hero-art"></div>
+        <div class="archive-feature-copy"><div class="eyebrow" id="hero-rarity">WILD NATURE · RARE</div><h2 id="hero-name">Эмберхорн</h2><p>Каждая капсула хранит живое существо. Открой новые формы, развивай найденных бойцов и собери команду, которой доверишь арену.</p><div class="archive-actions"><button class="button-primary" data-go="album">ОТКРЫТЬ КОЛЛЕКЦИЮ</button><button class="button-secondary" data-go="boosters">НАЙТИ КАПСУЛЫ</button></div></div>
+      </div>
+      <div class="archive-lower"><section class="archive-panel"><div class="panel-title"><div><div class="eyebrow">ACTIVE SQUAD</div><h2>Твой отряд</h2></div><button class="text-link" data-go="team">УПРАВЛЕНИЕ ↗</button></div><div id="archive-team" class="archive-team"></div></section><section class="archive-panel archive-notice"><div class="eyebrow">ДАЛЬШЕ ПО ПУТИ</div><h2>Вызов открыт</h2><p>Проверь свою команду в Арена-бою. После победы отправь тех же бойцов в Expedition за ресурсами и новыми рубежами.</p><button class="button-primary" data-go="arena">ВЫЙТИ НА АРЕНУ ↗</button></section></div>
+    </section>
+
+    <section class="screen" id="screen-album">
+      <div class="screen-heading"><div><div class="eyebrow">SPECIMEN DATABASE</div><h1>Коллекция существ</h1><p>Каждый найденный экземпляр сохраняет собственную историю и развитие.</p></div><span class="collection-counter" id="album-progress">3 / 6 НАЙДЕНО</span></div>
+      <div class="filters" id="album-filters"><button class="filter on" data-filter="Все">Все виды</button><button class="filter" data-filter="Дикая природа">Дикая природа</button><button class="filter" data-filter="Древние силы">Древние силы</button><button class="filter" data-filter="Редкие">Редкие</button></div>
+      <div class="collection-layout"><div class="grid album" id="album-grid"></div><div class="specimen-detail card" id="species-detail"><div class="muted small">Выбери найденное существо, чтобы увидеть его характеристики.</div></div></div>
+    </section>
+
+    <section class="screen" id="screen-boosters">
+      <div class="screen-heading"><div><div class="eyebrow">CAPSULE TERMINAL</div><h1>Запечатанные капсулы</h1><p>Каждый набор открывает одну находку. Вероятности видны до покупки.</p></div></div>
+      <div class="grid pack-grid">
+        <article class="pack-card pack-field"><div class="pack-card-copy"><span class="pack-type">FIELD CAPSULE · 01</span><h2>Полевой набор</h2><p>Основная серия существ для расширения коллекции.</p></div><div class="pack-object"><div class="capsule-orb"><span>✦</span></div></div><div class="pack-card-bottom"><div class="odds-row"><span>Common</span><b>42%</b><span>Uncommon</span><b>28%</b></div><div class="odds-row"><span>Rare</span><b>20%</b><span>Epic / Legendary</span><b>10%</b></div><button class="button-primary" data-pack="field">ОТКРЫТЬ · <span id="field-cost">250</span> ◈</button></div></article>
+        <article class="pack-card pack-relic"><div class="pack-card-copy"><span class="pack-type">RELIC CAPSULE · 02</span><h2>Реликтовый набор</h2><p>Пул с повышенным шансом редких и древних существ.</p></div><div class="pack-object"><div class="capsule-orb"><span>◇</span></div></div><div class="pack-card-bottom"><div class="odds-row"><span>Common</span><b>15%</b><span>Uncommon</span><b>20%</b></div><div class="odds-row"><span>Rare</span><b>32%</b><span>Epic / Legendary</span><b>33%</b></div><button class="button-primary" data-pack="relic">ОТКРЫТЬ · <span id="relic-cost">600</span> ◈</button></div></article>
+      </div>
+      <div class="pending-card" id="pending-card"></div>
+    </section>
+
+    <section class="screen" id="screen-team">
+      <div class="screen-heading"><div><div class="eyebrow">TEAM ASSEMBLY</div><h1>Подготовка отряда</h1><p>Три существа. Разные роли. Одна команда для Arena и Expedition.</p></div><span class="collection-counter">3 БОЕВЫХ СЛОТА</span></div>
+      <div class="team-grid" id="team-grid"></div>
+      <section class="style-panel"><div><div class="eyebrow">БОЕВОЙ ПРОТОКОЛ</div><h2>Стиль команды</h2><p class="side-copy" id="style-desc">Натиск усиливает атаки, но снижает защиту.</p></div><div class="style-row" id="style-row"><button class="style-choice on" data-style="Rush">⚡ Натиск</button><button class="style-choice" data-style="Guard">⬡ Защита</button><button class="style-choice" data-style="Control">✧ Контроль</button><button class="style-choice" data-style="Combo">◇ Комбо</button></div></section>
+      <div class="team-footer"><button class="button-primary" data-go="arena">ВЫЙТИ НА АРЕНУ ↗</button><span>Состав команды общий для всех боевых режимов.</span></div>
+    </section>
+
+    <section class="screen" id="screen-expedition">
+      <div class="screen-heading"><div><div class="eyebrow">EXPEDITION · AUTO DEFENSE</div><h1>Экспедиция</h1><p>Пока ты занимаешься коллекцией, отряд автоматически удерживает рубеж и добывает ресурсы.</p></div><span class="collection-counter" id="battle-chapter">ГЛАВА 1</span></div>
+      <div class="expedition-stats"><article class="expedition-stat"><span>ТЕКУЩАЯ ВОЛНА</span><b id="battle-wave">1</b><small id="battle-wave-kind">Обычный противник</small></article><article class="expedition-stat"><span>СЛЕДУЮЩИЙ РУБЕЖ</span><b id="battle-next-boss">Волна 10</b><small id="battle-boss-state">Страж ждёт вызова</small></article></div>
+      <div class="expedition-field" id="battlefield"><div class="expedition-fighter" id="ally-fighter"></div><div class="expedition-vs">VS</div><div class="expedition-fighter enemy" id="enemy-fighter"></div></div>
+      <section class="expedition-panel"><div class="health-caption"><span>ПРОГРЕСС СТОЛКНОВЕНИЯ</span><b id="battle-progress-label">0%</b></div><div class="health-track"><span id="battle-progress" style="width:0%"></span></div><div class="expedition-metrics"><div><small>УРОН ОТРЯДА</small><b id="battle-dps">0</b></div><div><small>ЖИВУЧЕСТЬ</small><b id="battle-durability">0</b></div></div><div class="expedition-log" id="battle-log">Экспедиция готовится…</div></section>
+      <section class="upgrade-section"><div class="panel-title"><div><div class="eyebrow">ARCHIVE RESEARCH</div><h2>Постоянные исследования</h2></div></div><div class="upgrade-grid" id="upgrade-grid"></div></section>
+    </section>
+
+    <section class="screen" id="screen-settings">
+      <div class="screen-heading"><div><div class="eyebrow">LOCAL PROFILE</div><h1>Профиль и сохранение</h1><p>Прогресс хранится локально на этом устройстве.</p></div></div>
+      <div class="settings-card"><h2>Данные коллекции</h2><p>Экспортируй резервную копию или восстанови профиль из файла.</p><div class="settings-actions"><button id="export-save" class="button-secondary">ЭКСПОРТ СОХРАНЕНИЯ</button><button id="import-save" class="button-secondary">ИМПОРТ СОХРАНЕНИЯ</button><input id="import-file" type="file" accept="application/json" hidden></div><button id="reset-save" class="button-danger">СБРОСИТЬ ПРОГРЕСС</button><p class="small muted">Офлайн-награды Expedition начисляются при следующем запуске, максимум за 8 часов. Сброс необратим.</p></div>
+    </section>
+  </main>
 </div>
-<div class="battlefield" id="battlefield"><div class="fighter" id="ally-fighter"></div><div class="vs">VS</div><div class="fighter enemy" id="enemy-fighter"></div></div>
-<article class="card" style="margin-top:13px"><div class="statline small"><span>Прогресс столкновения</span><b id="battle-progress-label">0%</b></div><div class="progress"><span id="battle-progress" style="width:0%"></span></div><div class="grid two" style="margin-top:10px"><div><div class="eyebrow">УРОН ОТРЯДА</div><strong id="battle-dps">0</strong><div class="small muted">условных единиц в секунду</div></div><div><div class="eyebrow">ЖИВУЧЕСТЬ</div><strong id="battle-durability">0</strong><div class="small muted">здоровье и поддержка</div></div></div></article>
-<div class="log" id="battle-log">Автобой готовится…</div>
-<p class="small muted">Бой продолжается без нажатий. Если отряд остановится у босса, поменяй состав или купи улучшения. Награды за уже пройденные волны сохраняются.</p>
-</section>
-<section class="screen" id="screen-settings"><div class="title-row"><div><div class="eyebrow">Локальный профиль</div><div class="title">Настройки и сохранение</div><div class="sub">Весь прогресс хранится на этом устройстве.</div></div></div><div class="card"><h3>Данные коллекции</h3><p class="small muted">Экспортируй резервную копию или восстанови профиль из файла.</p><div class="grid two"><button id="export-save">Экспорт сохранения</button><button id="import-save">Импорт сохранения</button><input id="import-file" type="file" accept="application/json" hidden></div><button id="reset-save" class="danger" style="margin-top:14px;background:#3a1c27;border-color:#824655">Сбросить прогресс</button><p class="small muted" style="margin-bottom:0">Офлайн-награды начисляются при следующем запуске, максимум за 8 часов. Сброс необратим.</p></div></section>
-</main>
-</div>
-<div class="modal" id="reveal-modal"><div class="modal-box"><button class="close-x" id="close-reveal" aria-label="Закрыть">×</button><div class="eyebrow">СКАНЕР АРХИВА · РЕЗУЛЬТАТ</div><h2 style="margin:7px 0" id="reveal-heading">Капсула обнаружена</h2><div class="reveal-stage"><div class="reveal-core" id="reveal-core"></div><div class="shell left" id="shell-left"></div><div class="shell right" id="shell-right"></div><div class="reveal-creature" id="reveal-creature"></div></div><div class="rarity" id="reveal-rarity">RARE</div><h2 id="reveal-name" style="margin:4px 0">Эмберхорн</h2><p class="sub" id="reveal-copy">Фигурка раскрылась и присоединилась к архиву.</p><button class="button-main" id="claim-reveal" style="width:100%;margin-top:12px">ЗАБРАТЬ В КОЛЛЕКЦИЮ</button></div></div>
-<div class="toast" id="toast"></div>
+
+<div class="modal" id="reveal-modal"><div class="modal-box"><button class="close-x" id="close-reveal" aria-label="Закрыть">×</button><div class="eyebrow">CAPSULE TERMINAL · REVEAL</div><h2 id="reveal-heading">Капсула обнаружена</h2><div class="reveal-stage"><div class="reveal-core" id="reveal-core"></div><div class="shell left" id="shell-left"></div><div class="shell right" id="shell-right"></div><div class="reveal-creature" id="reveal-creature"></div></div><div class="rarity" id="reveal-rarity">RARE</div><h2 id="reveal-name">Эмберхорн</h2><p class="sub" id="reveal-copy">Капсула раскрывается…</p><button class="button-primary reveal-claim" id="claim-reveal">ЗАБРАТЬ В КОЛЛЕКЦИЮ</button></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script type="module" src="./app.js"></script>
-</body></html>
+</body>
+</html>
