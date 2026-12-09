@@ -6,7 +6,7 @@ The battle is an **automatic incremental defense simulation**. The squad attacks
 
 This is not a reflex-based tower-defense game.
 
-## Battlefield presentation
+## Current prototype implementation\n\nThe first deterministic slice uses aggregate squad stats and a lightweight battlefield dashboard. The domain model is implemented in `site/js/battle-core.js`; it does not yet simulate individual lane movement, Beacon HP or per-creature turn events. Current formulas and wave/boss values are documented in `AUTO_BATTLE_SPEC.md`.\n\n## Battlefield presentation
 
 - The Archive Beacon is the central objective and visual anchor.
 - Up to three approach lanes make enemy escalation and creature roles easy to read.
