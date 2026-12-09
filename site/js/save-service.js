@@ -56,7 +56,7 @@ export function isValidSave(value) {
 
 export function migrateSave(value, now = Date.now()) {
   if (!value || typeof value !== "object" || Array.isArray(value)) return null;
-  if (value.version === 2) return isValidSave(value) ? structuredClone(value) : null;
+  if (value.version === 2) {\n    const upgraded = structuredClone(value);\n    if (!upgraded.battle) upgraded.battle = createBattleState();\n    return isValidSave(upgraded) ? upgraded : null;\n  }
   if (value.version !== 1 || !validLegacyFields(value) || !Number.isFinite(value.coins) || value.coins < 0) return null;
 
   const migrated = {
