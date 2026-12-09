@@ -2,38 +2,33 @@
 Repository: nickkessart-blip/Capsule-Archive
 Branch: main
 Last reviewed: 2026-12-10
-Runtime: 0.5.2
-Last collection milestone: e98d79effd5ebd471be3e39ecf52da7453833601
-Last pack milestone: ee4ab582cd4e2cac95d43650c8aa769e617b5474
-Last rank-up UI milestone: b68ca9bd622469d8cade3ea7213af190e66cb022
-Last successful 0.5.2 CI + Pages deployment: run 48415679404 (43/43 tests)
-Last workflow fix: 81768ed9f2b43e55ed3e0d20365eac7161d7e63e
+Runtime: 0.6.0
+Last UI milestone: Arena-first interface, commit 48477ae37c93b194bf7ebc7dc3421c340618c5ff
+Last Arena core milestone: semi-auto encounter, commit 0e1a4b8c309e235fc9f390e8ec3c4f8bfdb91c0c
+Latest combat-style/CI wiring: b4c2954420c5a35979fcbb6daa577479f808c06c
+Latest Arena tick-test fix: 530cb437eea80fe44988cb22e92dcc53af6411b9
+Latest successful CI + Pages: run 48417805524 (51/51 tests)
 
 ## Read first
-README → AGENTS → MASTER_PROMPT_RU → GAMEPLAY_VISION → GAME_BIBLE → BATTLE_MODES_SPEC → COLLECTION_AND_PACKS → CORE_LOOP → INCREMENTAL_SYSTEMS → AUTO_BATTLE_SPEC → TECHNICAL_ARCHITECTURE → MVP_SCOPE → DECISIONS → OPEN_QUESTIONS → ROADMAP. Then inspect current source, tests, HEAD and Actions.
+README → AGENTS → MASTER_PROMPT_RU → GAMEPLAY_VISION → GAME_BIBLE → BATTLE_MODES_SPEC → ARENA_PROTOTYPE_SPEC → COLLECTION_AND_PACKS → CORE_LOOP → INCREMENTAL_SYSTEMS → AUTO_BATTLE_SPEC → TECHNICAL_ARCHITECTURE → MVP_SCOPE → DECISIONS → OPEN_QUESTIONS → ROADMAP. Then inspect current source, tests, HEAD and Actions.
 
 ## Product direction
-Bakugan Dimensions for creature collection, transformations, team-building and direct battles. Booster Pack Heroes for boosters, incremental economy, automatic waves, Mastery, bosses, chapters, automation and offline progress. One game:
-- Arena / Direct Battles — control model open until prototype.
-- Expedition / Auto Defense — automated waves and offline progression.
-Both modes must use the exact same CreatureDefinition/CreatureInstance and squad.
+Bakugan Dimensions for creature collection, transformations, team-building and direct battles. Booster Pack Heroes for boosters, incremental economy, automatic waves, Mastery, bosses, chapters, automation and offline progress. One game: Arena + Expedition on the same roster/save.
+The first screen is Arena, not an idle dashboard.
 
-## Implemented in 0.5.2
-- creature-data.js: existing species in a canonical catalog; roles, base stats, three ability slots per species, transformation text stages and atlas references.
-- collection-core.js: stable specimen instance IDs, one bonded instance per discovered species for MVP, duplicate feeding (+5 fragments), rank-up costs (10/25) and ability unlock metadata.
-- Save schema v3; migrates old v1/v2 browser saves while preserving Credits, Mastery, battle/Expedition progress, squad, pending reveal and fragments.
-- Squad stores instance IDs; game-core resolves them to species IDs for the current Expedition engine.
-- startPackOpening uses a reproducible seed; Credits and the exact pull are saved before reveal, so pending openings resume without rerolling or double-charging.
-- battle-core reads combat profiles from the canonical creature catalog.
-- Service-worker cache includes runtime domain modules and is versioned v03.
-- GitHub Pages artifact names include the workflow attempt number so reruns do not collide.
-- Album and Team UI display/select specimen instance records. Archive supports fragment-funded rank-up and shows passive/active/ultimate unlock state. XP gain/level progression and ability execution are not implemented.
+## Implemented in 0.6.0
+- Shared species catalog, CreatureInstance collection, squad IDs, v1/v2 → v3 save migration, seeded pack transaction and rank-up UI.
+- Arena-first UI: battlefield landing screen; separate Archive, Collection, Capsules, Squad and Expedition screens. Responsive desktop/mobile layout.
+- arena-core.js: semi-auto encounter using actual squad instance IDs and shared combat profiles; automatic basic attacks, enemy counterattacks, Guardian frontline targeting, Support healing, Focus/Guard commands, rank-gated active/ultimate abilities, style modifiers and one-time 75 Credits + 8 Mastery reward.
+- One training opponent only. Arena session is temporary in memory and pauses when user leaves Arena; reload loses the active encounter. Arena has no offline simulation.
+- Expedition remains the deterministic aggregate wave simulator, economy, bosses and offline progression in its separate secondary screen.
+- GitHub Actions validation includes arena-core.js; 51 domain tests pass on the last code commit; GitHub Pages deployment succeeded.
 
-## Not implemented
-Arena encounter/controls/active ability execution, fully polished reveal sequence, per-rarity odds UX review, XP gain/level progression, multiple copies of the same species, Combat Protocol inventory, full offline summary, phone/low-end QA.
+## Not implemented / limitations
+Arena enemy roster, multi-enemy fights, targeting, movement, animation/VFX, Arena boss encounter, persistent fight resume, ability-specific balance pass, creature XP/level progression, complete transformation presentation, pack batch-opening, Combat Protocols, full offline summary, physical Android/weak-PC QA.
 
 ## Technical constraints
-Static web, ES modules, no backend/runtime CDN. Keep battle and collection rules out of renderer. Do not fork creature stats between modes. Preserve schema migration. Mobile/weak PC: lightweight DOM/CSS, no heavy 3D or expensive effects.
+Static web, ES modules, no backend/runtime CDN. Do not fork creature stats between modes. Preserve schema migration. Mobile/weak PC: lightweight DOM/CSS, no heavy 3D or expensive effects. Keep Arena-first hierarchy; never restore the old idle dashboard as the landing screen.
 
 ## Commands
 \`\`\`bash
@@ -44,8 +39,9 @@ python -m http.server 8000 --directory site
 \`\`\`
 Open http://localhost:8000, not file://.
 
-## Current next tasks
-1. Prototype Arena control variants with the three starter creatures and compare tactical-command, semi-auto and direct-control approaches.
-2. Build one short Arena encounter using the same CreatureInstance records as Expedition.
-3. Connect Arena rewards to the shared collection; add XP/level progression only after defining how it improves combat.
-4. Build a full offline summary, then mobile/low-end smoke tests.
+## Next tasks
+1. Playtest the single Arena fight on desktop and phone; confirm commands, cooldown readability, timer/HP readability and time-to-win.
+2. Adjust encounter HP/attack/reward based on observed result.
+3. Add one enemy telegraph/multiple enemy choice only after the control loop feels satisfying.
+4. Add battle feedback for distinct creature attacks, then prepare Arena reward → development → Expedition vertical slice.
+5. Add XP/level progression only after defining how levels affect shared combat profiles.
