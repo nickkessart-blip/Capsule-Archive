@@ -37,3 +37,6 @@
 - Connected active and offline progress to the same incremental simulator.
 - Removed the duplicate coin wallet from schema v2 and exposed Credits/Mastery in the header.
 - Added migration and active/offline parity tests.
+
+- Added hub upgrade cards wired to the tested incremental purchase transaction.
+- Imported v1 saves now migrate through the same safe schema converter.
