@@ -71,6 +71,16 @@ test("rank-unlocked support and guardian abilities use role-specific effects", (
   assert.ok(session.shield>0);
 });
 
+test("team styles modify Arena damage and defensive pressure", () => {
+  const save=createInitialSave();
+  const rush=createArenaEncounter(save.collection,save.squad,"training","Rush");
+  const guard=createArenaEncounter(save.collection,save.squad,"training","Guard");
+  const combo=createArenaEncounter(save.collection,save.squad,"training","Combo");
+  assert.ok(guard.enemy.attack<rush.enemy.attack);
+  assert.ok(guard.team[0].attack<rush.team[0].attack);
+  assert.ok(combo.team[0].attack>rush.team[0].attack);
+  assert.equal(guard.style,"Guard");
+});
 test("victory grants Arena rewards once and cannot be claimed twice", () => {
   const {save,arena}=readyEncounter();
   startArenaEncounter(arena);

@@ -39,6 +39,7 @@ jobs:
           test -s site/styles.css
           test -s site/app.js
           test -s site/js/game-core.js
+          test -s site/js/arena-core.js
           test -s site/js/game-data.js
           test -s site/js/creature-data.js
           test -s site/js/collection-core.js
@@ -58,7 +59,7 @@ jobs:
           parser.close()
           required = ["styles.css", "app.js"]
           missing = [item for item in required if item not in page]
-          screens = ["screen-hub", "screen-album", "screen-boosters", "screen-team", "screen-expedition", "reveal-modal"]
+          screens = ["screen-arena", "screen-hub", "screen-album", "screen-boosters", "screen-team", "screen-expedition", "reveal-modal"]
           missing += [item for item in screens if item not in page]
           if missing:
               raise SystemExit("Missing app requirements: " + ", ".join(missing))
