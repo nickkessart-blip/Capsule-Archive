@@ -52,5 +52,5 @@
 - Balance values remain prototypes; browser/mobile and low-end device QA remain outstanding.
 
 ## 0.4.1 — Balance lab refinement
-- Added a balanced one-purchase-per-minute strategy alongside combat-first and economy-first comparisons.
+- Added a balanced one-purchase-per-minute strategy alongside combat-first and economy-first comparisons; the starter squad reaches wave 45 with balanced or combat-first investment, while economy-first stalls at wave 25.
 - Added syntax validation for the balance lab script and made its execution part of full verification.
