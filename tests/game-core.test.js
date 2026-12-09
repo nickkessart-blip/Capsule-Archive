@@ -46,6 +46,8 @@ test("v1 migration preserves profile, collection, team, fragments, pending pack 
 test("older v2 saves gain battle defaults without losing incremental progress", () => {
   const save = createInitialSave(1_000);
   save.incremental.credits = 777;
+  save.incremental.wave = 30;
+  save.incremental.wavesCompleted = 29;
   delete save.battle;
   const migrated = migrateSave(save, 2_000);
   assert.ok(migrated);
