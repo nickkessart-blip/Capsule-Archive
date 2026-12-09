@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {createInitialSave} from "../site/js/game-core.js";
 import {
   ARENA_ENCOUNTERS, claimArenaReward, createArenaEncounter, startArenaEncounter,
-  stepArenaEncounter, useArenaAbility, useArenaCommand
+  isArenaSessionCompatible, stepArenaEncounter, useArenaAbility, useArenaCommand
 } from "../site/js/arena-core.js";
 
 function readyEncounter() {
@@ -94,4 +94,14 @@ test("victory grants Arena rewards once and cannot be claimed twice", () => {
   assert.equal(save.incremental.credits,credits+75);
   assert.equal(save.incremental.mastery,mastery+8);
   assert.equal(claimArenaReward(save,arena).reason,"already-claimed");
+});
+
+
+test("Arena session can be restored only for the exact saved squad and valid encounter state", () => {
+  const {save,arena}=readyEncounter();
+  assert.equal(isArenaSessionCompatible(JSON.parse(JSON.stringify(arena)),save.collection,save.squad),true);
+  assert.equal(isArenaSessionCompatible(arena,save.collection,["specimen-0003","specimen-0002","specimen-0001"]),false);
+  const corrupted={...arena,enemy:{...arena.enemy,hp:arena.enemy.maxHp+1}};
+  assert.equal(isArenaSessionCompatible(corrupted,save.collection,save.squad),false);
+  assert.equal(isArenaSessionCompatible(null,save.collection,save.squad),false);
 });
