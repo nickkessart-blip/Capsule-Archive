@@ -73,7 +73,7 @@ function getSquadStats(team, styleName, upgrades) {
   return {
     members: members.length,
     roles: [...roles],
-    dps: rawDps * style.attack * comboBonus * upgradeMultiplier,
+    baseDps: rawDps * style.attack * comboBonus,\n    dps: rawDps * style.attack * comboBonus * upgradeMultiplier,
     hp,
     healing,
     mitigation,
@@ -99,7 +99,7 @@ export function getBattlePreview(incremental, battle, team, style, config = BATT
   const squad = getSquadStats(team, style, incremental.upgrades);
   const enemy = getEnemy(incremental.wave, config);
   const rates = calculateIncrementalRates(incremental);
-  const duration = squad.dps > 0 ? rates.waveDurationSeconds * (config.baseSquadDps / squad.dps) * (enemy.hp / (config.baseEnemyHp * Math.pow(config.enemyHpGrowth, incremental.wave - 1))) : 0;
+  const duration = squad.dps > 0 ? rates.waveDurationSeconds * (config.baseSquadDps / squad.baseDps) * (enemy.hp / (config.baseEnemyHp * Math.pow(config.enemyHpGrowth, incremental.wave - 1))) : 0;
   return { wave: incremental.wave, chapter: battle.chapter, enemy, squad, fightSeconds: duration, progress: duration > 0 ? Math.min(1, incremental.waveProgressSeconds / duration) : 0 };
 }
 
