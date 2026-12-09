@@ -10,4 +10,4 @@
 PvP, trading, coop, MMO, backend accounts, paid packs, ads, huge open world, dozens of creatures, prestige, complex 3D physics.
 
 ## Текущее состояние
-0.4.1 содержит только incremental/auto Expedition prototype. Arena, pack loop и dual-mode UX ещё предстоит реализовать.
+Runtime 0.5.1 содержит shared CreatureDefinition/CreatureInstance, коллекцию, команду на instance IDs, schema v3 migration и seeded pack transaction с сохранённым pending результатом. Expedition остаётся aggregate prototype. Полноценная Arena, исполнение способностей, законченная reveal-анимация, rank/XP UI, offline summary и dual-mode UX ещё предстоят.

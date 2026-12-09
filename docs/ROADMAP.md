@@ -15,7 +15,9 @@ Bakugan Dimensions: collection, creature identity, team building and direct batt
 - [x] Add stable CreatureInstance IDs, squad instance references and duplicate fragments.
 - [x] Add rank thresholds and ability unlock metadata.
 - [ ] Add functional training/rank UI and XP progression.
-- [ ] Finish seeded pack-pool service, visible odds and persistent reveal result.
+- [x] Add reproducible seeded pool selection and persist pending result before reveal.
+- [x] Charge Credits once in the domain transaction and block duplicate pending openings.
+- [ ] Review exact per-rarity odds presentation and refine the reveal experience.
 - [ ] Refine first 3–5 creatures and one complete transformation presentation.
 
 ## Phase 2 — Arena proof
@@ -35,5 +37,5 @@ Booster → reveal → collection → squad → Arena → rewards → upgrades �
 ## Phase 5 — expansion
 More chapters, creatures, pack pools, Combat Protocols, enemy traits and automation only after core loop is fun. Prestige is a late optional experiment.
 
-## Current implementation 0.5.0
+## Current implementation 0.5.1
 Shared data/collection model, schema v3 and Expedition foundation. Not a complete pack/Arena/vertical slice.
