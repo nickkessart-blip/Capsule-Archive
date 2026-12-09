@@ -10,7 +10,7 @@ The domain simulator owns progress. Renderer frames only visualize it. The game 
 - `site/js/incremental-core.js` is the single source of truth for Credits, Mastery, wave progress and upgrade levels.
 - `site/js/save-service.js` owns schema v2 creation, validation and v1 migration.
 - `site/js/game-core.js` routes pack duplicates, active progress and offline progress through the incremental state.
-- `site/app.js` advances the simulation while the page is active and renders Credits/Mastery in the header.
+- `site/app.js` advances the simulation while the page is active, renders Credits/Mastery and exposes three upgrade purchase controls on the hub.
 - Legacy profile, level/XP, species ownership, fragments, team/style and pending pack are preserved by migration.
 - Legacy `coins` is converted to incremental `credits`; no second coin wallet is retained. Legacy `gems` remains as inert compatibility data and is not part of the current economy.
 - Active and offline progression use the same simulator. Offline cap remains eight hours; the timestamp checkpoint is monotonic.
