@@ -6,13 +6,13 @@ Static HTML5, CSS and JavaScript ES modules. No backend for MVP. GitHub Pages co
 ## Source of truth
 The domain simulator owns progress and battle outcomes. The renderer only visualizes state. Active and offline progression call the same deterministic battle function.
 
-## Current implementation (0.4.0)
+## Current implementation (0.4.1)
 - `site/js/incremental-core.js`: authoritative Credits/Mastery state, wave reward rates and exponential upgrade costs/transactions.
 - `site/js/battle-core.js`: role-based squad stats, enemy scaling, elite/boss encounters, survival calculations, wave completion and chapter unlocks.
 - `site/js/save-service.js`: schema v2, v1 migration, validation and compatibility defaults for previously saved v2 profiles.
 - `site/js/game-core.js`: routes both active and offline progress through the battle simulator.
 - `site/app.js`: active progression tick, automatic battle dashboard, Credits/Mastery header and three research purchase controls.
-- `scripts/balance-lab.js`: deterministic progression cohorts and upgrade-order comparisons.
+- `scripts/balance-lab.js`: deterministic progression cohorts and combat-first/economy-first/balanced upgrade-order comparisons.
 - Legacy profile, level/XP, ownership, fragments, team/style, pending pack and gems are preserved. Legacy coins become Credits; gems remain inert compatibility data.
 - Battle metadata stores current/unlocked chapter, boss/enemy counts and the last encounter summary.
 - Offline cap remains eight hours; the timestamp checkpoint is monotonic.
