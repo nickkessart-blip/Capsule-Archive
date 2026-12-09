@@ -1,6 +1,6 @@
 # Roadmap — Capsule Archive incremental-first development
 
-## Completed: 0.4.0 — automatic battle foundation
+## Completed: 0.4.1 — automatic battle and balance lab
 - [x] Incremental-first direction and Booster Pack Heroes / Dimensions reference hierarchy.
 - [x] Schema v2, v1 migration and compatibility migration for earlier v2 saves.
 - [x] One authoritative Credits/Mastery wallet and three research upgrades.
