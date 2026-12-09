@@ -38,7 +38,7 @@ Do not add a premium currency or real-money random packs. A fourth prestige reso
 
 - The squad fights automatically. Basic attacks and default abilities do not require manual input.
 - The player chooses three creatures, their roles/synergies, protocols and upgrade priorities.
-- Wave progress is calculated by the domain simulation. The battlefield scene visualizes that progress; it does not own or invent the economy.
+- Wave progress is calculated by the domain simulation. The battlefield scene visualizes that progress; it does not own or invent the economy. The current deterministic squad/enemy model and boss gates are specified in `AUTO_BATTLE_SPEC.md`.
 - Optional active commands may accelerate or optimize a fight, but the game must remain viable when the player does not touch the battle screen.
 - Chapter bosses are progression gates. A boss may require more power or a better team, but must never become a reflex/twitch skill check.
 - Defeat should preserve earned long-term progress and clearly show what upgrade or team change would help next time.
