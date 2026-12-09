@@ -1,37 +1,61 @@
-# Capsule Archive — core gameplay loop
+# Capsule Archive — incremental core loop
 
-## The complete loop
-1. **Return to the hub.** The Archivist appears in a compact navigable 2D location. The player can visit the Archive, Pack Terminal, Training Station and Chapter Gate.
-2. **Prepare.** Choose the next frontier chapter, select three owned creatures, assign one to each defense lane, and equip available Combat Protocols.
-3. **Enter the defense zone.** The Archive Beacon is the objective. Enemies approach along three readable lanes.
-4. **Defend.** Creatures use autonomous basic attacks according to their role and stats. The player chooses a priority lane, repositions during breaks and triggers equipped protocols.
-5. **Open packs.** Between waves, spend Battle Credits earned during the run on chapter-specific boosters. Each pack reveals a creature or protocol from its own pool.
-6. **Grow the archive.** A first-time creature or protocol discovery is saved permanently. Duplicates become fragments or Mastery. A newly recruited creature can be placed in reserve and swapped into the squad during an intermission.
-7. **Earn Mastery.** Surviving waves, defeating elites and damaging the boss award Mastery. Between runs, spend it on lasting improvements to the Archivist, creatures and protocols.
-8. **Challenge the boss.** The chapter boss is the final gate. Defeating it unlocks the next region and booster pool.
-9. **Return with consequences.** Show the reward breakdown, collection discoveries, squad growth, Mastery spend options and newly unlocked hub route.
-10. **Repeat with a new plan.** New creatures, protocols, upgrades and pack pools change the next attempt.
+## 1. Always-running progression
 
-## The short-session loop
-A single run should be readable and finish in a few minutes during the first prototype. It needs a visible beginning, wave escalation, at least one pack decision, one upgrade decision and a boss/result state. Longer chapters and endless modes are later extensions.
+The player's configured squad automatically fights through waves. Combat produces Credits and advances wave progress. Wave milestones and bosses award Mastery. The player does not have to click enemies, manually collect every reward or keep the battle tab open.
 
-## Sources and sinks
+## 2. Active session loop
 
-| Resource | Main source | Main use |
+1. Return to the archive hub and inspect the offline summary / current wave.
+2. Spend accumulated Credits on the next useful upgrade or chapter booster.
+3. Open the pack and reveal an original creature or Combat Protocol.
+4. Inspect the new result, record it in the permanent collection and convert duplicates into fragments.
+5. Improve the active squad, creature ranks or research priorities.
+6. Let automatic combat continue; optionally use a limited tactical command, but do not require it.
+7. Push toward the next milestone or chapter boss.
+
+## 3. Long-term progression loop
+
+Wave milestones → Mastery → permanent research and automation → improved production/combat → boss clear → next chapter and new pack pool → more creatures/protocols → new team combinations.
+
+A later optional Archive Recalibration may add a prestige layer after multiple chapters. It must unlock new mechanics and preserve meaningful collection value.
+
+## 4. Resource sources and sinks
+
+| Resource | Source | Use |
 |---|---|---|
-| Battle Credits | Enemy defeats, wave clears, chapter events | Purchase packs during the current run |
-| Mastery | Survival, elite enemies, boss damage/clear | Permanent upgrades for Archivist, creatures and protocols |
-| Species fragments | Duplicate creature pulls and repeat challenges | Creature-specific upgrades or later overflow conversion |
-| Protocol fragments | Duplicate protocol pulls | Protocol-specific upgrades |
-| Chapter access | Boss clear and chapter objectives | Unlock next frontier and pack pools |
+| Credits | Automated combat, enemy waves, chapter rewards | Booster packs and early combat/economy upgrades |
+| Mastery | Wave milestones, elites and bosses | Permanent research, advanced upgrades and automation |
+| Species Fragments | Duplicate creature pulls and species goals | Rank/ability investment in the matching creature |
 
-Avoid currencies that have no distinct purpose. Do not make the player choose between five nearly identical upgrade materials.
+Do not create a separate currency for every feature. Keep premium currency and real-money random rewards out of MVP.
 
-## Loss and retention rules
-- First-time discoveries are permanent even when a run ends in defeat.
-- Mastery and Battle Credits must have explicit loss/retention rules before balancing; the vertical slice should retain a predictable fraction of Mastery.
-- A defeated run should provide a meaningful recap and a clear next improvement, not a blank failure screen.
-- Do not use passive offline rewards to replace the core session loop. Offline accrual is an optional later convenience, never the main progression system.
+## 5. Upgrade model
 
-## Non-goals
-No fully automatic expedition timer, no idle battle report masquerading as gameplay, no PvP, no trade, no social MMO and no paid randomized rewards in the MVP.
+Starter upgrade branches:
+- **Combat Power:** improve automatic squad output and shorten wave-clear time.
+- **Credit Yield:** increase Credits earned from successful combat.
+- **Mastery Research:** improve Mastery income or unlock permanent research.
+
+Upgrade costs grow exponentially by level. Enemy difficulty and rewards scale together. Every upgrade needs a visible before/after effect and a testable impact on time-to-next-purchase or time-to-next-wave.
+
+## 6. Automation ladder
+
+- From the start: auto-attacks, automatic wave advancement and reward collection.
+- Early: repeat current chapter and batch-open a chosen pack.
+- Mid: configurable auto-buy for selected upgrades with budget/stop rules.
+- Later: saved team/pack presets and optional chapter auto-advance.
+
+Routine tasks become automated; important choices remain visible and reversible.
+
+## 7. Offline loop
+
+The same simulation is advanced on return using elapsed time, capped initially at eight hours. The result screen reports credits, mastery, waves and any stopping boundary. Clock rollback produces zero elapsed time and never rolls the save timestamp backwards. Offline progress must never use a separate, more generous reward formula than active progress.
+
+## 8. Hub role
+
+The hub is the player's home and the entry point to Archive, Packs, Training and Chapters. All important incremental actions remain one tap away. Walking between stations is optional presentation work, not a progression requirement.
+
+## 9. Loss and pacing
+
+A stalled squad should still preserve earned Credits/Mastery and offer a next-step hint. Do not wipe resources on failure. Use economy simulation to detect hard time walls and dominant purchase orders. Ensure active play is useful without making offline play feel punished.

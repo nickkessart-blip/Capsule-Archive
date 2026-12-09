@@ -1,38 +1,31 @@
 # Changelog
 
+## [0.2.3-incremental-core] - 2026-12-09
+- Corrected product hierarchy: Capsule Archive is incremental-first; Booster Pack Heroes leads the gameplay model and Bakugan Dimensions provides world/RPG/collection framing.
+- Replaced manual real-time defense direction with automatic wave progression as the resource engine.
+- Defined Credits, Mastery and Species Fragments; compounding upgrade curves; automation ladder; first-class offline simulation; and deferred optional prestige.
+- Rewrote Game Bible, core loop, defense, MVP, roadmap and AI instructions around the incremental genre.
+- Added `docs/INCREMENTAL_SYSTEMS.md`.
+- Added renderer-independent `site/js/incremental-core.js` with state validation, rates, exponential upgrade costs, transactions, wave progression and bounded offline progress.
+- Added 11 unit tests for the incremental core. The module is not yet integrated with the legacy UI/save.
+
 ## [0.2.1-devkit-audit] - 2026-12-09
 - Inspected the user's games-workspace and GameDevkit repositories.
 - Recorded the local Phaser 3.80.0 DevKit template, MIT license, scene/input structure, and shared Playwright smoke/capture/play-test plus visual-review tooling.
-- Added exact paths to the Phaser 2D, Playwright QA and visual-review OpenCode skills.
+- Added exact paths to Phaser, Playwright QA and visual-review OpenCode skills.
 - Documented that the survival-shooter sample is only a technical reference, not Capsule Archive gameplay.
-- Added an evidence-based Phaser version check: Phaser 3.90.0 is the latest v3 and Phaser 4.2.1 the latest v4 as of 2026-12-09; no target-hardware benchmark has yet been run.
-- Updated the production roadmap to require a small measured runtime comparison before selecting the shipped renderer.
+- Recorded Phaser version candidates; no target-hardware benchmark has yet been run.
 
 ## [0.2.0-design-pivot] - 2026-12-09
-- Established Bakugan Dimensions and Booster Pack Heroes as equal design foundations.
-- Positioned Dimensions as the avatar, navigable hub, collection, three-creature squad and RPG progression framework.
-- Positioned Booster Pack Heroes as the booster-driven wave-defense, Mastery and boss-gated chapter progression framework.
-- Replaced idle expedition as the target combat mode with active three-lane Archive Beacon defense.
-- Defined the combined core loop, collection/packs, Combat Protocols, Mastery and first chapter vertical slice.
-- Updated the Game Bible, MVP, roadmap, technical architecture, AI rules, master prompt, reference library and handoff.
-- Marked prototype 0.1.1 as legacy scaffolding; no runtime code changed in this documentation milestone.
-- Corrected stale repository visibility and research-file statements based on the live GitHub tree/API.
+- Established Bakugan Dimensions and Booster Pack Heroes as design references.
+- Marked the deployed 0.1.1 tab-based prototype as legacy scaffolding.
+- Corrected stale repository visibility and research-file statements based on GitHub API/tree.
 
 ## [0.1.1] - 2026-12-09
-- Fixed the Settings → Reset Save action to call the real initial-save factory.
+- Fixed the Settings → Reset Save action.
 - Confirmed successful GitHub Pages deployment and recorded the legacy preview URL.
-- Updated deployment and handoff documentation.
 
 ## [0.1.0-playable] - 2026-12-09
 - Added responsive browser shell, profile, collection, boosters, team and expedition screens.
-- Implemented Field and Relic packs with visible odds and one guaranteed creature.
-- Added CSS capsule-opening animation with separate physical shell panels and creature reveal.
-- Added pending reward state, local save, import/export, duplicate fragments and 8-hour offline reward cap.
-- Added PWA manifest, SVG app icon, Service Worker cache and GitHub Pages deploy workflow.
-- Extracted species definitions and pure game rules into modules; added ten deterministic Node unit tests.
-- Real browser and physical Android testing remain outstanding.
-
-## [0.1.0] - 2026-12-08
-- Established the original project foundation and initial documentation.
-- Added Bakugan Dimensions as a functional systems reference and established the original-IP rule.
-- Added research PDFs/DOCX, reference catalog, art direction, technical architecture and MVP planning.
+- Added CSS capsule-opening animation, local save, export/import, duplicate fragments and coin-only eight-hour offline bonus.
+- Added PWA shell, game-data/core modules and ten legacy unit tests.

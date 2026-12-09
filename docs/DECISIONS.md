@@ -1,45 +1,56 @@
 # Architecture & Product Decisions
 
-## Accepted baseline decisions
-- D-001: Original IP only. Bakugan and Booster Pack Heroes are functional design references, not asset sources.
-- D-003: Bakugan Dimensions informs the relationship between player identity, world hub, collection, squad, battles and RPG progression. Expanded by D-034.
-- D-004: Web-first static HTML application; Android and desktop wrappers only after stable Web play.
+## Existing accepted foundations
+- D-001: Original IP only. Bakugan and Booster Pack Heroes are functional references, not asset sources.
+- D-003: Dimensions informs player identity, hub, collection, squad and RPG growth.
+- D-004: Web-first static application; Android/desktop wrappers only after stable Web play.
 - D-005: No backend or multiplayer in MVP.
-- D-006: DOM/CSS for accessible menus and collection UI; lightweight 2D runtime for navigable hub and active defense scenes if validated by performance tests.
+- D-006: DOM/CSS for accessible menus and collection; lightweight 2D runtime for visual scenes only if justified.
 - D-007: Local versioned saves with migrations and export/import.
-- D-008: Long-term content target is 15 species, two series, chapter-based booster pools and a three-creature squad; actual slice content stays deliberately small.
-- D-012 through D-023: Existing approved art direction remains valid: sci-fi collectible × stylized fantasy, physically transforming dormant figures, mixed organic/mechanical/crystal materials, varied creature personalities, 2D pseudo-3D, expressive proportions, deliberate individual views, restrained tech UI, hybrid fantasy-science universe, two shape-language-led starter series and premium collectible miniature treatment.
-- D-024: Common, Uncommon, Rare, Epic and Legendary are provisional prototype rarity tiers.
-- D-025: Duplicates grant species fragments; overflow conversion requires balance validation.
-- D-026: No real-money random pack purchase; reveal probabilities are visible.
-- D-027: The legacy prototype has an eight-hour offline reward cap. This is not a core progression pillar for the new game.
-- D-028: MVP is single-player and offline-first, with local save export/import.
-- D-029: Transformation grammar is anticipation → physical shell release → creature reveal/emergence → identity pose.
+- D-008: Long-term target is 15 species, two series and a three-creature squad; initial slice content remains small.
+- D-012 through D-023: Approved art direction remains: sci-fi collectible × stylized fantasy; physical dormant-to-active transformations; mixed organic/mechanical/crystal materials; varied personalities; 2D pseudo-3D; coherent hybrid fantasy-science world; Wild Nature and Ancient Forces; premium collectible miniature treatment.
+- D-024: Five prototype rarity tiers remain provisional.
+- D-025: Duplicates grant species fragments; overflow requires balance validation.
+- D-026: No real-money random packs; probabilities visible.
+- D-028: Single-player and offline-first, with local save export/import.
+- D-029: Transformation grammar is anticipation → physical release → emergence → identity pose.
 - D-030: Separate species definitions from persistent owned specimens.
-- D-031: Phaser version is not locked; compare available local versions in a measured spike.
-- D-032: Full starter-roster goal remains 15 species (8 Wild Nature, 7 Ancient Forces), only after the new gameplay loop is proven.
-- D-033: The deployed 0.1.1 tab-based HTML/CSS interaction prototype is scaffolding, not an architecture or gameplay lock.
+- D-031: Phaser version is not locked; compare available local versions.
+- D-032: Full starter roster target remains 15 only after the economy is proven.
+- D-033: Deployed 0.1.1 is scaffolding, not a gameplay/renderer lock.
 
-## New accepted direction — 2026-12-09
-- **D-034 — Dual design foundation.** Bakugan Dimensions and Booster Pack Heroes are equal foundations. Dimensions defines player/avatar identity, navigable hub/world, collection, three-creature squad, stats/skills and RPG progression. Booster Pack Heroes defines the active pack-driven wave-defense loop, Mastery upgrades and chapter-boss unlock progression. This supersedes the former D-002 priority that made idle collection the main game and battle only a support loop.
-- **D-035 — Active defense replaces idle expeditions.** The primary battle mode is a real-time, readable wave-defense game around an original Archive Beacon. The first implementation uses three approach lanes, autonomous creature basic attacks and limited player decisions. A timed power-check report is not an acceptable substitute.
-- **D-036 — Navigable 2D hub.** The player controls an original Archivist avatar in a compact 2D hub with functional stations and a route to the frontier. A tab-only dashboard is not the target hub.
-- **D-037 — Three-creature squad.** The player prepares three owned creatures before a chapter attempt and assigns them to three initial defense lanes. Discovered creatures outside the active trio remain in reserve.
-- **D-038 — Packs are integrated into battle.** Chapter-specific packs are bought with Battle Credits during intermissions. One pull reveals either a creature or a Combat Protocol. First discoveries persist in the Archive; duplicates convert to fragments. Exact probabilities are data-driven and tested.
-- **D-039 — Mastery is long-term progression.** Survival and boss actions award Mastery, which is spent between runs on permanent improvements to the Archivist, creatures and protocols. Battle Credits remain a separate in-run pack currency.
-- **D-040 — Boss-gated chapters.** Defeating a chapter boss unlocks the next frontier and a new booster pool. The initial prototype must prove one such unlock.
-- **D-041 — Vertical slice scope.** One compact hub, one three-lane arena, three starter creatures, two regular enemy archetypes, one boss, five short waves, one starter booster pool, a small protocol set and a three-choice Mastery branch.
-- **D-042 — Offline income is secondary.** The current eight-hour offline coin accrual is legacy convenience, not the main game loop. Do not build more passive idle systems until the active hub/defense/pack loop works.
-- **D-043 — Limited but real player agency.** The player influences battle through squad and lane setup, pack choice, lane priority, reserve swaps during intermission and well-timed Protocol use. Avoid both fully idle combat and high-APM action demands.
+## Clarified reference hierarchy
+- **D-034 — Incremental-first product hierarchy.** Booster Pack Heroes is the primary gameplay/genre reference for incremental auto-battler progression. Bakugan Dimensions is the supporting world/avatar/collection/RPG structure. The game is not a 50/50 hybrid of active tower defense and MMO exploration.
+- **D-035 — Automatic combat.** The squad attacks and advances waves without constant manual input. Combat scenes visualize deterministic domain progression; they do not own rewards or offline calculations.
+- **D-036 — Decision-led player agency.** Main player decisions are pack choice, squad composition, upgrade order, research, chapter choice and automation rules. Optional active interventions may accelerate progress but are never required for baseline viability.
+- **D-037 — Booster pools.** Chapter-specific packs contain original creatures and Combat Protocols. First discoveries persist; duplicates become fragments.
+- **D-038 — Mastery.** Wave milestones and bosses award persistent Mastery for permanent research and automation.
+- **D-039 — Chapter bosses.** Boss milestones unlock new chapters, pack pools and mechanics.
+- **D-040 — Collection target.** Fifteen original species is a later content target, not a first-slice requirement.
+- **D-041 — Offline progress.** Offline simulation uses the same deterministic progression rules as active time, initially capped at eight hours.
+- **D-042 — Automation ladder.** Auto-attacks and routine reward collection exist from the start; batch opening, auto-buy and chapter auto-advance unlock later with explicit player rules.
+- **D-043 — Hub friction.** The archive hub provides player identity and direct station access. Mandatory avatar walking is not required for core actions.
 
-## Superseded decisions
-- D-002 (collection/pack opening primary, idle battle secondary) is superseded by D-034 through D-043. Collection remains a major permanent reward, but the world and active defense battle are equally central to the product.
-- Any old roadmap item describing a single idle expedition as the target battle mode is obsolete.
+## Incremental economy decisions — 2026-12-09
+- **D-044 — Three initial progression resources.** Credits pay for boosters and early upgrades; Mastery pays for permanent research/automation; Species Fragments improve the specific creature producing the duplicate. Do not add a premium currency.
+- **D-045 — Compounding upgrade model.** Starter branches are Combat Power, Credit Yield and Mastery Research. Costs grow exponentially; rewards and difficulty scale together. Each upgrade requires a measurable effect and simulation coverage.
+- **D-046 — Offline is not coin-only.** Offline progress advances the broader incremental simulation and produces the same eligible rewards as active play, with a clear summary and idempotent save transaction.
+- **D-047 — Prestige is deferred and optional.** An Archive Recalibration layer may be tested after multiple chapters. It must preserve core collection and unlock new mechanics; no forced reset in the first chapter.
+- **D-048 — Balance lab before content expansion.** Test active 5/15/30/60-minute sessions and 1/4/8-hour offline intervals, plus multiple upgrade paths and random outcomes before tuning the production economy.
+- **D-049 — Incremental-first MVP.** The first vertical slice proves automatic wave progression, resource production, packs, squad optimization, upgrades, offline progress and a boss-gated pack unlock. It is not a manually operated tower-defense mission.
+
+## Superseded direction
+- The previous D-034 statement that Dimensions and Booster Pack Heroes were equal foundations is clarified by this hierarchy: they have different jobs, and incremental progression is the primary genre.
+- The earlier real-time/manual defense plan (old D-035/D-041) is superseded by automatic battle progression.
+- Any requirement to walk the avatar between hub stations before using core systems is superseded by direct one-tap access.
+- Any statement that offline progression is optional or only a coin bonus is obsolete.
+- The former D-043 emphasis on manual lane/ability intervention is superseded by decision-led, low-input play.
 
 ## Deferred / validation decisions
-- Exact runtime version (DevKit Phaser 3.80.0, latest Phaser 3.90.0, Phaser 4.2.1 or a smaller custom Canvas solution) requires a measured spike.
-- Exact pack odds, Battle Credit income, Mastery costs, duplicate thresholds and boss tuning require simulation and playtests.
-- Exact number of creatures and protocol slots deployed during a run may be adjusted after the first working battle prototype, without changing the three-creature pre-run squad foundation.
+- Exact costs, reward growth, wave scaling and offline cap upgrades require balance simulations and playtests.
+- Exact auto-open, auto-buy and chapter auto-advance unlock points require validation.
+- Prestige multiplier/resource and reset scope remain undecided until multi-chapter progression exists.
+- Renderer version requires a measured comparison on target hardware.
 
 ## Rejected for MVP
-PvP, real-time multiplayer, trading, accounts/backend, paid random packs, ads, clans/chat, live operations, full 3D world and huge content campaigns.
+PvP, real-time multiplayer, trading, backend accounts, paid random packs, ads, clans/chat, live operations, full 3D world, twitch combat and huge content campaigns.

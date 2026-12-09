@@ -1,63 +1,63 @@
-# Roadmap — Capsule Archive
+# Roadmap — Capsule Archive incremental-first development
 
 ## Legacy baseline: 0.1.1
 - [x] Static browser prototype, collection, pack buttons, CSS reveal, local save and export/import.
-- [x] Ten domain unit tests and Pages workflow.
+- [x] Ten original domain unit tests and Pages workflow.
 - [x] Save-reset bug fix and successful deployment.
-- [ ] Full browser/Android playtest.
-- [ ] No real wave-defense gameplay exists yet.
+- [ ] Browser/Android playtest.
+- [ ] The legacy expedition is only a timed team-power check, not an auto-battle.
 
-## Design pivot 0.2.0 — completed in documentation
-- [x] Establish Dimensions as the world/avatar/collection/squad/RPG foundation.
-- [x] Establish Booster Pack Heroes as the pack/wave-defense/Mastery/boss progression foundation.
-- [x] Replace the idle-expedition target with active three-lane defense.
-- [x] Define a compact walkable hub and the first gameplay vertical slice.
-- [x] Record the new canon in Game Bible, core loop, battle, packs and AI-agent rules.
+## Design correction 0.2.2 — incremental-first
+- [x] Clarified Booster Pack Heroes as primary incremental gameplay reference.
+- [x] Clarified Dimensions as supporting avatar/hub/collection/RPG reference.
+- [x] Replaced active tower-defense target with automatic incremental defense simulation.
+- [x] Defined Credits, Mastery and Species Fragments.
+- [x] Defined exponential upgrade costs, offline simulation, automation ladder and deferred prestige.
+- [x] Added `docs/INCREMENTAL_SYSTEMS.md`.
+- [x] Added renderer-independent `site/js/incremental-core.js` and 11 unit tests.
 
-## Next: 0.2.1 — technical and data foundation
-1. Inspect available DevKit/runtime templates and read `docs/DEVKIT_INTEGRATION.md`.
-2. Build the same tiny hub movement and lane-defense scene in Phaser 3.80.0 and 3.90.0; include Phaser 4 only if there is a concrete benefit.
-3. Use shared DevKit smoke, capture, play-test and visual scripts; measure startup, local payload, frame time, memory and touch input.
-4. Choose the simplest renderer that passes the target requirements.
-5. Design version-2 save model and migrate v1 data without losing valid collection/currency.
-6. Extract validated definitions for species, specimens, protocols, pack pools, enemies, waves and chapters.
-7. Add deterministic tests for pack pulls, lane assignments, combat, Beacon damage and reward retention.
+## Next milestone: 0.2.3 — integrate and balance
 
-## Slice A — navigable hub
-- [ ] Small 2D hub room/plaza with controllable Archivist avatar.
-- [ ] Archive, Pack Terminal, Training Station and Chapter Gate.
-- [ ] Keyboard/mouse and mobile touch movement.
-- [ ] Interactions, doors/routes, hub-to-arena transition.
-- [ ] Save/reload position only if it improves the experience; do not overbuild world simulation.
+1. Add the new progression state to save schema v2 and write a safe v1 → v2 migration.
+2. Preserve valid 0.1.1 profile, species ownership, fragments and currencies during migration.
+3. Expand the incremental engine from abstract wave timing to the actual automatic squad/enemy/boss progression model.
+4. Add seeded pack pools with both creature and Combat Protocol results.
+5. Build a balance simulation that sweeps 5/15/30/60-minute sessions and 1/4/8-hour offline returns.
+6. Tune upgrade costs, reward growth, wave difficulty and offline/active reward parity.
 
-## Slice B — playable defense
-- [ ] Three approach lanes and Archive Beacon health.
-- [ ] Three distinct starter creatures and roles.
-- [ ] Two regular enemy archetypes and one boss.
-- [ ] Five waves, intermissions, boss phase and victory/loss.
-- [ ] Automated basic attacks plus lane priority and at least one player Protocol.
-- [ ] Deterministic simulation and battle state persistence.
+## Slice A — incremental core integration
+- [ ] Versioned save v2, migration, export/import and recovery.
+- [ ] Credits/Mastery/Fragments and transactional purchase/claim rules.
+- [ ] Automatic wave progression with team/upgrade effects.
+- [ ] Offline summary using the same simulator.
+- [ ] Unit and balance-simulation tests.
 
-## Slice C — Booster Pack Heroes loop adaptation
-- [ ] Battle Credits earned from combat.
-- [ ] Chapter-specific booster pool and between-wave pack purchase.
-- [ ] Creature or Combat Protocol pull and durable reveal/claim.
-- [ ] New discoveries saved permanently, duplicates become fragments.
-- [ ] Reserve swap during intermissions.
-- [ ] Mastery rewards and three meaningful permanent upgrades.
-- [ ] Boss clear unlocks next chapter and pack pool.
+## Slice B — collection and packs
+- [ ] Three starter species and one chapter pack pool.
+- [ ] Creature and Protocol pull schema, visible odds and pending result recovery.
+- [ ] Duplicate fragment conversion and species rank-up.
+- [ ] Reveal presentation and first manual opening.
+- [ ] Optional batch/auto-open unlock with budget and stop rules.
 
-## Slice D — complete vertical slice and QA
-- [ ] Hub → prepare → defend → open pack → upgrade → boss → unlock → return.
-- [ ] v1 → v2 save migration, backup/export/import and invalid-save recovery.
-- [ ] Browser integration tests and console/network checks.
-- [ ] Desktop and mobile visual review.
-- [ ] Performance profiling and reduced-motion behavior.
+## Slice C — presentation
+- [ ] Compact archive hub with avatar and one-tap functional stations.
+- [ ] Automatic battle visualization; same simulation while app is closed.
+- [ ] Collection, pack, training, chapter and result screens.
+- [ ] Small enemy set and one boss presentation.
+- [ ] Responsive DOM UI plus lightweight 2D scenes where justified.
+
+## Slice D — progression and QA
+- [ ] Boss clear unlocks second chapter/pack pool.
+- [ ] Mastery research and first automation unlock.
+- [ ] Browser integration, offline idempotency and save migration tests.
+- [ ] Desktop/mobile visual review and low-end profiling.
+- [ ] Deployment and playtest documentation.
 
 ## Later
-- [ ] Expand to 15 original creatures across Wild Nature and Ancient Forces.
-- [ ] Additional chapters, bosses, enemy archetypes, booster pools and protocols.
-- [ ] Further avatar customization, optional missions and hub NPCs.
-- [ ] Android/desktop wrappers only after stable Web runtime.
+- [ ] Expand toward 15 original creatures and more chapter pools.
+- [ ] Add further automation layers, protocols and meaningful upgrade branches.
+- [ ] Test optional Archive Recalibration/prestige after multiple chapters.
+- [ ] Add avatar movement/world expansion only if it improves the core loop.
+- [ ] Android/desktop wrappers only after stable Web play.
 
-Do not expand art/content volume or add passive idle systems ahead of a proven complete chapter.
+Do not build more art or an elaborate map ahead of validated progression pacing.

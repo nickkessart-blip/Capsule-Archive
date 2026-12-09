@@ -1,61 +1,66 @@
-# MVP Scope — new direction
+# MVP Scope — Incremental-first vertical slice
 
 ## Goal
-Prove one complete, enjoyable loop that visibly combines the Dimensions world/RPG structure with the Booster Pack Heroes pack-and-wave-defense structure.
+
+Prove a complete, enjoyable **incremental creature-collection loop** that combines Booster Pack Heroes' auto-battler progression with Dimensions' player identity, creature archive and RPG team structure.
 
 ## First playable vertical slice
 
-### World
-- One compact navigable 2D hub.
-- A controllable Archivist avatar.
-- Four functional interaction points: Archive, Pack Terminal, Training Station and Chapter Gate.
-- A visible route from hub to the first defense arena.
-- Keyboard/mouse input and basic mobile touch input.
+### Hub and identity
+- One compact archive hub screen with the Archivist identity/avatar and direct stations: Archive, Boosters, Training and Chapters.
+- One-tap access to core actions. No mandatory avatar walking or map traversal in the first slice.
+
+### Automatic progression
+- Automatic squad combat and wave advancement from the beginning.
+- One repeatable chapter wave ladder and one boss milestone.
+- The open battle scene visualizes the same deterministic simulation used for offline calculations.
+- A stalled squad retains rewards and can be improved for another push.
 
 ### Collection and packs
-- Three production-readable starter creatures with dormant, opening and active states.
-- One chapter-specific booster pool containing creature and Combat Protocol rewards.
-- One seeded pull per pack; transparent odds and pending-reward recovery.
-- Permanent collection/specimen records and duplicate fragments.
-- A reserve list for discovered creatures not in the active squad.
+- Three distinct starter creatures with dormant, opening and active states.
+- One chapter-specific booster pool containing creatures and Combat Protocols.
+- Visible odds and one seeded reward per pack.
+- Permanent discovery records, reserve roster and species fragments for duplicates.
+- First reveal is presented as a signature transformation; repeat reveals are quick/skippable.
 
-### Defense battle
-- One arena with three approach lanes and an Archive Beacon health objective.
-- Three active creature slots, one assigned to each lane.
-- Two regular enemy archetypes and one chapter boss.
-- Five short waves followed by the boss.
-- Autonomous basic attacks plus lane-priority commands and at least one player-triggered Combat Protocol.
-- Intermissions where the player can open a pack and swap a reserve defender.
-- Battle Credits to buy packs and persistent Mastery for long-term upgrades.
+### Economy and upgrades
+- Credits earned from automatic combat; spent on boosters and early upgrades.
+- Mastery earned on wave milestones/bosses; spent on permanent research and automation.
+- Three starter upgrade directions: Combat Power, Credit Yield and Mastery Research.
+- Three-creature squad composition affects automatic combat output.
+- One limited protocol set with passive effects or optional manual activation.
 
-### Progression and persistence
-- One Training Station upgrade branch with three meaningful upgrades.
-- One boss-clear reward that unlocks a second pack pool and the next chapter gate.
-- Local save schema v2 with a migration from the current v1 prototype.
-- Export/import and recovery from invalid saves.
-- A complete result screen that distinguishes battle rewards, new discoveries, duplicates, Mastery and unlocks.
+### Offline and automation
+- Offline simulation uses the same rules as active progress.
+- Initial offline cap: eight hours, with an explicit return summary.
+- Automatic attacks and routine reward collection work from the start.
+- At least one later automation unlock is demonstrated in the vertical slice only if it does not delay the core loop (for example, batch-opening the selected pack).
 
-## Deliberately deferred
-- Full 15-species roster until the vertical slice proves the systems.
-- More than one full chapter, extensive world maps, side quests and narrative campaign.
-- PvP, online multiplayer, trading, accounts/backend/cloud saves, paid randomized packs, ads, clans, chat and leaderboards.
-- Endless defense and competitive rankings.
-- Large skill trees, gear inventory complexity and deep crafting.
-- 3D models, 3D runtime, expensive shaders and high-count particle effects.
-- Android/desktop wrappers before the Web version is stable.
+### Chapter progression
+- Defeating the first boss unlocks a second pack pool and the next chapter gate.
+- No forced prestige/reset in the first chapter.
+- Local save, export/import and v1 → v2 migration preserve valid existing progress.
+
+## Deferred
+- Full 15-species roster until the incremental economy is proven.
+- Multiple full chapters, large lore campaign and extensive hub exploration.
+- Full prestige layer until at least two chapters and a meaningful growth wall have been tested.
+- Complex automation policies and large upgrade trees.
+- PvP, multiplayer, trading, backend/cloud accounts, paid randomized packs, ads, clans, chat and leaderboards.
+- 3D runtime, expensive shaders and high-count particle effects.
+- Android/desktop wrappers before stable Web play.
 
 ## Acceptance criteria
-1. The player can move through the hub and reach each required station.
-2. The player can inspect creatures and prepare a three-creature squad.
-3. A run starts with a deterministic seed and displays three readable lanes.
-4. Enemies advance and can damage the Beacon; allied creatures can defeat them.
-5. Player choices (lane priority, protocol use, pack purchase or reserve swap) affect the result.
-6. At least one pack can be opened between waves without losing the run state.
-7. A new creature/protocol is added to the permanent archive exactly once; a duplicate converts correctly.
-8. The player can survive five waves and fight the boss; boss defeat unlocks the next pack pool.
-9. Mastery upgrades persist across reloads.
-10. Save migration from v1, export/import, unit tests and browser smoke tests pass.
-11. Desktop and mobile layouts are visually inspected; no unsupported device-testing claims are made.
+1. The player can earn Credits and advance waves without manually attacking or collecting rewards.
+2. Time away advances the same simulation, within the configured cap.
+3. Combat Power, Credit Yield and Mastery Research have distinct measurable effects.
+4. Upgrade costs rise predictably and do not overflow the chosen number representation.
+5. Booster pools produce deterministic, valid creature/protocol rewards.
+6. New discoveries persist exactly once; duplicates convert to fragments.
+7. Squad composition changes wave progress in a measurable way.
+8. Boss milestones unlock new chapter/pack content.
+9. Save migration, export/import, offline idempotency and recovery tests pass.
+10. Desktop/mobile layouts and low-end performance are tested without unsupported claims.
 
 ## Legacy prototype note
-Version 0.1.1 remains a useful save/collection/reveal reference, but it does not satisfy this new MVP. It should not be expanded with more idle expeditions or cosmetic tabs.
+The deployed 0.1.1 tab-based prototype is scaffolding only. Its eight-hour coin bonus is not an adequate offline system; the new version must simulate the same broader incremental progression as active play.

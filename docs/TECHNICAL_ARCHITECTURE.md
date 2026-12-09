@@ -1,71 +1,51 @@
-# Technical Architecture — new direction
+# Technical Architecture — incremental-first runtime
 
 ## Platform
-Static HTML5, CSS and JavaScript ES modules. No backend for the MVP. GitHub Pages-compatible and offline-capable after the first successful load. No CDN or runtime network dependency.
+Static HTML5, CSS and JavaScript ES modules. No backend for MVP. GitHub Pages compatible. No runtime CDN dependency.
 
-## Runtime and rendering
-- DOM/CSS for profile, collection, pack shop, training, settings, result panels and accessibility-friendly overlays.
-- A lightweight 2D scene runtime for the navigable hub, reveal stage where helpful, and wave-defense battlefield.
-- User-owned shared DevKit provides a working local Phaser 3.80.0 baseline. Compare it with Phaser 3.90.0 before selecting the shipped v3 runtime; Phaser 4.2.1 is optional research, not an assumed upgrade. Version availability and reuse details are in `DEVKIT_INTEGRATION.md`.
-- Benchmark boot time, local payload size, memory, stable frame time, keyboard/touch input and offline operation on target devices. No version is declared faster from release notes alone.
-- Keep all runtime packages local. Do not load scripts from a CDN.
-- No real-time 3D, high-end shaders, large continuous particle systems or unnecessary physics.
+## Source of truth
+The **domain simulator owns progress**. Renderer frames only visualize it. The game must produce the same result whether open, in a background tab or closed for an eligible offline interval.
 
-## Scene boundaries
-- `BootScene`: asset manifest, save load and runtime readiness.
-- `HubScene`: Archivist movement, world collision, stations and transition points.
-- `DefenseScene`: Beacon, lanes, waves, enemies, defenders and battle feedback.
-- `RevealScene` or DOM overlay: physical pack opening and result confirmation.
-- DOM overlays: collection details, squad configuration, pack odds, upgrades, settings and result summary.
+## Runtime/rendering
+- DOM/CSS: archive, creature details, pack store, upgrades, settings, offline summary and results.
+- Lightweight 2D runtime: animated archive hub and automatic battle visualization.
+- Reuse the local Phaser 3.80 DevKit as baseline and benchmark against Phaser 3.90; see `DEVKIT_INTEGRATION.md`. Do not choose a version based on preference alone.
+- No runtime 3D, heavy shaders, excessive particles or external CDN calls.
 
-## Domain layers
-1. **Content:** species, specimens, protocols, enemies, chapters, pack pools and wave data.
-2. **Domain:** seeded RNG, collection, pack purchases, lane assignments, combat rules, Mastery and chapter unlocks.
-3. **Simulation:** deterministic wave/attack timeline and state transitions.
-4. **Presentation:** Phaser or Canvas scene rendering plus DOM interface.
-5. **Persistence:** schema-versioned local save, migration, validation and backup.
-6. **Platform adapter:** clock, storage, safe-area, vibration and input abstraction.
+## Domain modules
+- `incremental-core.js`: progression state, wave timing, Credits/Mastery rates, exponential upgrade costs and bounded offline simulation. Added as a prototype module; not yet integrated into the legacy save/UI.
+- `content-registry.js`: validated species, specimens, protocols, enemies, pack pools and chapters.
+- `pack-service.js`: seeded draws, costs, pending results and auto-open policies.
+- `collection-service.js`: specimens, first discoveries and duplicate fragments.
+- `roster-service.js`: three-creature squad, roles and synergies.
+- `battle-simulator.js`: automatic squad/enemy/boss simulation and milestone rewards.
+- `mastery-service.js`: permanent research and automation unlocks.
+- `chapter-service.js`: boss gates and new pack pools.
+- `save-service.js`: schema v2, v1 migration, validation and export/import.
 
-## Proposed domain modules
-- `content-registry.js`: validate and expose all game definitions.
-- `pack-service.js`: seeded draws, costs, chapter pools, pending pulls.
-- `collection-service.js`: species and specimen ownership, discovery history.
-- `duplicate-service.js`: fragment conversion and overflow rules.
-- `roster-service.js`: three-creature squad, lane assignment, reserve.
-- `defense-simulator.js`: fixed-step deterministic wave/combat state.
-- `wave-director.js`: authored wave schedule and boss phases.
-- `mastery-service.js`: rewards, permanent upgrades and unlock requirements.
-- `chapter-service.js`: boss-clear gates and next pack/region unlock.
-- `save-service.js`: schema v2, migrations and validation.
-- `platform-adapter.js`: storage, clock, touch, safe-area and vibration.
+Do not create all modules immediately; extract them when each has a tested responsibility.
 
-Create modules only when there is a real responsibility and a test for it. Avoid a monolithic `app.js` and avoid service proliferation for naming's sake.
+## Incremental/offline simulation
+- Active and offline progression call the same pure domain functions.
+- Use event-based wave completion or a bounded fixed-step simulation. Do not run every missed animation frame for offline time.
+- Initial offline cap: eight hours, configurable/upgradable later.
+- Return summary reports elapsed time, Credits, Mastery, waves and stopping boundaries.
+- Clock rollback yields zero negative time and does not move lastSeen backwards.
+- Persist the new checkpoint and reward transaction atomically to prevent repeated claims.
+- Stop at unconfigured choice boundaries; later explicit automation policies may cross them.
 
 ## Save and migration
-The deployed prototype uses schema version 1. New gameplay data requires schema version 2. A migration must preserve currencies, discovered species, fragments, owned instances, squad choices and profile progress where valid. Invalid or unknown fields must not crash the game; offer recoverable backup/export behavior.
+The deployed prototype uses schema v1. The next integrated game requires schema v2. Preserve valid profile, collection discoveries, fragments and currencies. Unknown/malformed values must be recoverable and must not corrupt the source save. Maintain a backup before migration.
 
-Persist at stable transaction boundaries:
-- after a pack pull is claimed;
-- after an intermission purchase/choice;
-- after a wave ends;
-- after Mastery/upgrade spend;
-- after boss clear or final loss result.
+## Numeric model
+The current progression prototype uses JavaScript Number with finite/overflow validation. Use compact display notation for large values. Balance simulations must determine whether the first chapters stay within useful precision. Introduce a decimal/big-number library only before the economy exceeds safe numeric precision, not as an unnecessary early dependency.
 
-Pending pack pulls must prevent duplicate purchase and duplicate claim after reload.
+## Testing
+Unit tests: rate calculation, exponential cost curves, purchase transactions, wave completion, Mastery rewards, offline cap, clock rollback, determinism and save migration.
 
-## Determinism and testing
-Use seeded RNG and stable simulation time steps. Unit tests cover:
-- pack pool boundaries and invalid pools;
-- duplicate draws and unique specimen IDs;
-- lane assignment and team constraints;
-- enemy pathing and Beacon damage;
-- allied attack ranges and cooldowns;
-- wave escalation and boss phases;
-- run win/loss and reward retention;
-- Mastery spend and chapter unlock;
-- save migration v1 → v2 and invalid-save recovery.
+Balance simulation: active and offline cohorts, alternate purchase orders, lucky/unlucky pack outcomes, early and late waves, boss wall detection, offline/active parity and precision bounds.
 
-Browser integration tests cover hub movement, station interaction, run start, intermission pack opening, reveal recovery, battle completion and save reload. Use the shared DevKit smoke/capture/play-test and visual-review scripts when available; exact tool paths are in `DEVKIT_INTEGRATION.md`.
+Browser integration: first run → auto-battle → pack → collection → upgrade → offline return → boss → next chapter. Include console, network, mobile viewport and screenshot checks.
 
 ## Performance
-Target low-end laptops and Android browsers. Keep sprites and scene counts small, cap simultaneous enemies/effects, avoid full-screen blur and continuous particles, and profile real frame time. Never claim low-end support without a measured test or clearly labeled approximation.
+Target low-end laptops and mobile browsers. Keep runtime entities low; simulation cost should depend on wave events, not rendering frame rate or elapsed animation frames.

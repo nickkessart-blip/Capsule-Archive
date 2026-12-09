@@ -1,31 +1,34 @@
 # Open Questions and validation plan
 
-The user has accepted the dual-foundation direction. No broad concept question blocks the next production step. Remaining work should be solved by testing, not by sending long questionnaires.
+The user has clarified the product hierarchy: Capsule Archive is an incremental game first. The broad direction is settled. Remaining questions are validation tasks, not reasons to stall development.
 
-## Technical validation
-- Compare local renderer options using the same tiny hub and defense scene.
-- Decide whether the 2D hub and battlefield share one runtime.
-- Measure boot time, bundle size, frame time, memory and touch input.
+## Economy and pacing
+- Run balance simulations at 5, 15, 30 and 60 minutes.
+- Run offline simulations at 1, 4 and 8 hours.
+- Compare Combat Power, Credit Yield and Mastery Research purchase orders.
+- Find the first boss wall and determine whether collection/upgrade choices solve it.
+- Ensure offline returns are useful but do not make active play pointless.
+- Check exponential cost/reward curves and Number precision at late waves.
 
-## Battle validation
-- Test readability of three lanes on desktop and portrait mobile.
-- Tune Beacon health, enemy speed, spawn intervals and attack cooldowns.
-- Verify that Guardian, Striker and Controller roles produce different team decisions.
-- Tune the cost and frequency of pack purchases.
-- Validate the player's control load: lane priority, Protocol timing and between-wave swaps.
-- Tune Mastery retention after a failed run and boss difficulty.
+## Combat and collection
+- Replace abstract wave timing with a team/enemy/boss-aware deterministic simulator.
+- Validate that three creature roles produce genuinely different progression outcomes.
+- Tune chapter pack odds and Protocol frequency.
+- Define duplicate thresholds and the first species rank-up choices.
+- Decide exactly when batch-open, auto-buy and chapter auto-advance unlock.
 
-## Collection and economy
-- Balance creature/protocol chances per chapter pool.
-- Choose fragment thresholds and duplicate overflow behavior.
-- Confirm that every protocol has a distinct tactical purpose.
-- Tune permanent Mastery upgrade costs and chapter unlock requirements.
-- Validate save v1 → v2 migration and recovery from malformed saves.
+## Save and offline integrity
+- Create schema v2 and v1 migration.
+- Preserve valid owned creatures, fragments, currencies and player progress.
+- Test interrupted saves, repeated offline claims, clock rollback and export/import.
+- Report why offline simulation stopped at a boss or decision boundary.
 
-## UX and art
-- Validate the size and navigation of the first hub.
-- Establish a visual identity for the Archive Beacon and three lane paths.
-- Ensure all creature transformations read on small screens.
-- Test touch targets, reduced motion and color-independent rarity markers.
+## UX and presentation
+- Keep the hub one tap away from packs, collection and upgrades.
+- Show Credits/s, next-wave time, upgrade cost and estimated payback.
+- Make the reveal satisfying once and efficient for repeat openings.
+- Check touch targets, reduced motion and portrait layout.
 
-The assistant should choose sensible defaults and resolve reversible details autonomously. Ask the user only when a decision is irreversible or materially changes the product.
+## Prestige
+- Do not add prestige before multiple chapters exist.
+- Later, test whether Archive Recalibration adds new mechanics and meaningful decisions rather than resetting progress for a trivial multiplier.

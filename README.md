@@ -1,59 +1,54 @@
 # CAPSULE ARCHIVE
 
-**Status:** legacy browser prototype 0.1.1 is published; the project direction has been re-founded around two equal design foundations. The next production target is a small, playable hub-to-defense vertical slice.  
+**Status:** legacy browser prototype 0.1.1 remains deployed. The canonical design is now an incremental-first creature-collection game; a separate incremental progression core has been added and unit-tested.  
 **Working title:** Capsule Archive. **Date:** 2026-12-09.
 
 ## Product identity
-An original, lightweight 2D browser creature-collection strategy RPG with incremental progression and real-time wave defense. The player explores a compact world hub, collects transforming creature figures, forms a three-creature squad, opens boosters, defends an Archive Beacon from enemy waves, improves the roster, and unlocks new chapters.
 
-This is **not** a passive idle collector with a decorative battle button. Combat, the hub, the collection, and pack progression must feed one another.
+An original browser incremental game about collecting transforming creature figures, opening boosters, building an auto-battler squad and compounding long-term growth. A compact archive hub gives the player identity and direct access to collection, packs, training and chapter progression.
 
-## Two equal design foundations
+**Incremental is the primary genre.** Combat runs automatically and produces resources. The player's main decisions are pack selection, squad optimization, upgrade order, chapter progression and automation. Offline progress uses the same simulation within a bounded cap.
 
-### Bakugan Dimensions — world and RPG structure
-Use as the reference for player identity and avatar, a navigable hub/world, distinct locations and functional stations, permanent creature collection, a prepared three-creature roster, fighting styles, creature statistics/skills, and progression after battles. Translate the useful structure into a compact original 2D single-player game; do not reproduce the MMO.
+## Reference hierarchy
 
-### Booster Pack Heroes — core game and progression loop
-Use as the reference for packs with different hero/spell pools, opening packs as an active decision, defending a central structure against escalating waves, earning progression currency, upgrading heroes and abilities, and defeating chapter bosses to unlock new packs and challenges. Our version uses original transforming figures, original tactical protocols, an Archive Beacon, and an original world.
+- **Booster Pack Heroes** — primary gameplay reference: incremental auto-battler progression, booster pools, escalating waves, Mastery upgrades and chapter-boss unlocks.
+- **Bakugan Dimensions** — world/RPG reference: avatar identity, hub, creature collection, three-member squad, creature stats/roles and progression.
+- All names, creatures, capsules, lore, UI, code, sounds and art in Capsule Archive remain original.
 
 ## Core loop
-Explore the hub → choose a frontier chapter and three-creature squad → enter a defense arena → hold the Archive Beacon against waves → spend battle credits on chapter-specific boosters between waves → reveal a creature or tactical protocol → earn Mastery and upgrade the roster → defeat the chapter boss → unlock a new region and pack pool → return to the hub.
+
+Automatic squad combat → Credits and wave milestones → boosters and upgrades → creature/protocol discoveries → improved squad and production → chapter boss → new chapter and pack pool → more automation. Returning from offline time produces a summary of the same simulated progress.
 
 ## Mandatory reading order
-1. `AGENTS.md` — AI-agent rules.
-2. `MASTER_PROMPT_RU.md` — production prompt.
-3. `docs/GAME_BIBLE.md` — canonical product definition.
-4. `docs/DIMENSIONS_FOUNDATION.md` — world, avatar, collection and squad adaptation.
-5. `docs/BOOSTER_PACK_HEROES_FOUNDATION.md` — pack, wave-defense and boss-progression adaptation.
-6. `docs/CORE_LOOP.md`, `docs/COLLECTION_AND_PACKS.md`, `docs/DEFENSE_BATTLE_SPEC.md` — playable systems.
-7. `docs/MVP_SCOPE.md`, `docs/ROADMAP.md` — production scope and milestones.
-8. `docs/TECHNICAL_ARCHITECTURE.md`, `docs/DEVKIT_INTEGRATION.md` — renderer, tooling and test requirements.
-9. `docs/DECISIONS.md`, `docs/OPEN_QUESTIONS.md` — accepted decisions and remaining validation.
-10. `docs/ART_BIBLE.md`, `docs/VISUAL_REFERENCE_GUIDE.md`, `docs/ASSET_CATALOG.md` — art and asset rules.
-11. `docs/AI_HANDOFF.md`, `research/REFERENCE_CATALOG.md` — current state and source index.
+1. `AGENTS.md` and `MASTER_PROMPT_RU.md`.
+2. `docs/GAME_BIBLE.md`.
+3. `docs/INCREMENTAL_SYSTEMS.md` — genre contract and progression architecture.
+4. `docs/BOOSTER_PACK_HEROES_FOUNDATION.md` and `docs/DIMENSIONS_FOUNDATION.md`.
+5. `docs/CORE_LOOP.md`, `docs/COLLECTION_AND_PACKS.md`, `docs/DEFENSE_BATTLE_SPEC.md`.
+6. `docs/MVP_SCOPE.md`, `docs/ROADMAP.md`, `docs/TECHNICAL_ARCHITECTURE.md`.
+7. `docs/DEVKIT_INTEGRATION.md`, `docs/DECISIONS.md`, `docs/OPEN_QUESTIONS.md`.
+8. `docs/AI_HANDOFF.md`, art/asset documents and `research/REFERENCE_CATALOG.md`.
 
-## Current implementation
-The deployed 0.1.1 prototype is a **legacy interaction test**, not the intended game:
-- static HTML/CSS/JavaScript screens;
-- a six-species placeholder collection;
-- Field and Relic pack buttons;
-- a CSS capsule reveal;
-- a three-slot squad;
-- a timed expedition report that only checks total squad power;
-- LocalStorage, JSON export/import, and an eight-hour offline coin cap;
-- pure domain functions and ten Node unit tests.
+## Current implementation state
 
-Useful foundations may be retained: save/export code, collection records, pack data, reveal choreography and deterministic tests. The tab-based interface and power-check expedition are not the target experience and must be replaced rather than polished into the final game.
+### Deployed legacy 0.1.1
+- Static HTML/CSS/JavaScript tabbed screens.
+- Six placeholder species, Field/Relic creature-only packs and a CSS capsule reveal.
+- Three-member roster and a timed power-check expedition.
+- LocalStorage, JSON export/import and a coin-only eight-hour offline bonus.
+- Ten existing unit tests.
+
+This is not yet the new incremental-first game. Its old expedition is not a real auto-battle simulation.
+
+### New incremental foundation
+- `site/js/incremental-core.js` — renderer-independent progression state, exponentially priced upgrades, wave-time progression, Credits/Mastery rates and bounded offline simulation.
+- `tests/incremental-core.test.js` — eleven deterministic unit tests.
+- This module is a tested foundation and is **not yet integrated** into the legacy UI/save schema. V1 → V2 migration remains required.
 
 **Legacy preview:** https://nickkessart-blip.github.io/Capsule-Archive/
 
 ## Repository and publication
-GitHub API reports this repository as **public** as of 2026-12-09. The Pages preview is also public. This task did not change repository visibility. Do not describe the source repository as private unless a fresh GitHub check confirms that it has changed.
+GitHub API reports this repository as public as of 2026-12-09. The Pages preview is also public. Do not rely on old documentation that says otherwise; verify live repository state before making claims.
 
 ## Technical direction
-Web-first, offline-capable, static hosting. Keep rules and progression in plain JavaScript modules; use a lightweight 2D scene runtime for the navigable hub and defense battlefield, with DOM/CSS for menus and collection details where suitable. The user's existing `games-workspace/_devkit` contains an offline Phaser 3.80.0 baseline and Playwright QA scripts. Read `docs/DEVKIT_INTEGRATION.md` before selecting or copying a runtime. No CDN, backend, multiplayer, real-time 3D, or heavy effects in the MVP.
-
-The full target is 15 original creatures across two starter series, but do not mass-produce content until the new hub → pack → defense → boss loop is fun and technically stable.
-
-## Research files
-The `research/` directory contains the project research PDF/DOCX files and the reference catalog. Treat research as analysis only, not permission to reuse copyrighted assets or designs.
+Web-first, offline-capable, static hosting. Plain JavaScript domain simulation owns all progression; Phaser/Canvas only visualizes hub and battle when justified. DOM/CSS handles archive, boosters, upgrades, settings and results. No CDN, backend, multiplayer, runtime 3D or heavy effects in MVP.
