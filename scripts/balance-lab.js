@@ -23,16 +23,18 @@ function runCohort(label, elapsedMs, strategy = null) {
     state = result.state;
     battle = result.battle;
     remaining -= duration;
+    let purchasedAny = false;
     if (strategy) {
       for (const id of strategy) {
         let purchase = purchaseIncrementalUpgrade(state, id);
         while (purchase.purchased) {
           state = purchase.state;
+          purchasedAny = true;
           purchase = purchaseIncrementalUpgrade(state, id);
         }
       }
     }
-    if (result.stoppedBy === "boss-wall" || result.stoppedBy === "squad-defeated" || result.stoppedBy === "empty-squad") break;
+    if ((result.stoppedBy === "boss-wall" || result.stoppedBy === "squad-defeated" || result.stoppedBy === "empty-squad") && !purchasedAny) break;
   }
   return {
     cohort: label,
