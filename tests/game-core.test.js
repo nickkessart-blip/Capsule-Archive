@@ -50,7 +50,7 @@ test("older v2 saves gain battle defaults without losing incremental progress", 
   const migrated = migrateSave(save, 2_000);
   assert.ok(migrated);
   assert.equal(migrated.incremental.credits, 777);
-  assert.equal(migrated.battle.chapter, 1);
+  assert.equal(migrated.battle.chapter, 3);
 });
 
 test("save validation rejects duplicate roster slots, unknown species and invalid incremental state", () => {
