@@ -1,6 +1,6 @@
 # CAPSULE ARCHIVE
 
-**Status:** legacy browser prototype 0.1.1 remains deployed. The canonical design is now an incremental-first creature-collection game; a separate incremental progression core has been added and unit-tested.  
+**Status:** incremental-first prototype 0.4.0. Schema v2, automatic battle simulation, chapter boss gates and research upgrades are connected; balance and presentation remain in progress.  
 **Working title:** Capsule Archive. **Date:** 2026-12-09.
 
 ## Product identity
@@ -31,21 +31,20 @@ Automatic squad combat → Credits and wave milestones → boosters and upgrades
 
 ## Current implementation state
 
-### Deployed legacy 0.1.1
-- Static HTML/CSS/JavaScript tabbed screens.
-- Six placeholder species, Field/Relic creature-only packs and a CSS capsule reveal.
-- Three-member roster and a timed power-check expedition.
-- LocalStorage, JSON export/import and a coin-only eight-hour offline bonus.
-- Ten existing unit tests.
+### Incremental runtime 0.4.0
+- Schema v2 save creation and v1/earlier-v2 migration.
+- Credits/Mastery progression with one authoritative wallet.
+- Deterministic automatic squad combat with role stats, elites and boss gates.
+- First boss unlocks chapter 2; second boss gate is at wave 25.
+- Automatic battle dashboard replaces the manual expedition button.
+- Three incremental research upgrades and eight-hour offline simulation.
+- Deterministic balance lab: `npm run balance`.
 
-This is not yet the new incremental-first game. Its old expedition is not a real auto-battle simulation.
+### Still in development
+- Balance tuning, enemy-specific art/animations, Combat Protocols, seeded packs and automation policies.
+- Browser/mobile and low-end hardware QA have not yet been completed.
 
-### New incremental foundation
-- `site/js/incremental-core.js` — renderer-independent progression state, exponentially priced upgrades, wave-time progression, Credits/Mastery rates and bounded offline simulation.
-- `tests/incremental-core.test.js` — eleven deterministic unit tests.
-- This module is a tested foundation and is **not yet integrated** into the legacy UI/save schema. V1 → V2 migration remains required.
-
-**Legacy preview:** https://nickkessart-blip.github.io/Capsule-Archive/
+**Preview:** https://nickkessart-blip.github.io/Capsule-Archive/
 
 ## Repository and publication
 GitHub API reports this repository as public as of 2026-12-09. The Pages preview is also public. Do not rely on old documentation that says otherwise; verify live repository state before making claims.
@@ -55,4 +54,4 @@ Web-first, offline-capable, static hosting. Plain JavaScript domain simulation o
 
 ## Current status
 
-The 0.3.0 foundation connects schema v2 saves to the incremental progression simulator. Existing v1 collections migrate forward; old coins become Credits. The live UI is still a partial prototype: automatic resource progression is active, while enemy/boss combat, upgrade controls and protocol packs remain in development.
+Version 0.4.0 connects schema v2 saves, automatic team combat, elite/boss gates, the battle dashboard and three incremental research controls. Economy values are prototypes; browser/mobile QA and Combat Protocol packs remain outstanding.
