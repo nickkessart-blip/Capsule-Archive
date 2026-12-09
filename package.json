@@ -1,12 +1,7 @@
 {
-  "name": "capsule-archive-prototype",
-  "private": true,
-  "version": "0.4.1",
-  "type": "module",
-  "scripts": {
-    "test": "node --test tests/*.test.js",
-    "check": "node --check site/app.js && node --check site/js/game-data.js && node --check site/js/game-core.js && node --check site/js/incremental-core.js && node --check site/js/battle-core.js && node --check site/js/save-service.js && node --check site/sw.js && node --check scripts/balance-lab.js",
-    "verify": "npm run check && npm test && npm run balance",
-    "balance": "node scripts/balance-lab.js"
-  }
-}
+"name":"capsule-archive-prototype","private":true,"version":"0.5.0","type":"module",
+"scripts":{
+"test":"node --test tests/*.test.js",
+"check":"node --check site/app.js && node --check site/js/game-data.js && node --check site/js/creature-data.js && node --check site/js/collection-core.js && node --check site/js/game-core.js && node --check site/js/incremental-core.js && node --check site/js/battle-core.js && node --check site/js/save-service.js && node --check site/sw.js && node --check scripts/balance-lab.js",
+"verify":"npm run check && npm test && npm run balance","balance":"node scripts/balance-lab.js"
+}}

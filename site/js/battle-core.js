@@ -1,4 +1,5 @@
 import { calculateIncrementalRates } from "./incremental-core.js";
+import { getCreatureCombatProfile } from "./creature-data.js";
 
 export const BATTLE_CONFIG = Object.freeze({
   baseEnemyHp: 620,
@@ -13,15 +14,6 @@ export const BATTLE_CONFIG = Object.freeze({
   eliteDpsMultiplier: 1.18,
   baseSquadDps: 31,
   maxEventsPerCall: 10000
-});
-
-const CREATURE_STATS = Object.freeze({
-  aetherfox: { attack: 14, speed: 1.25, hp: 90, role: "scout" },
-  mossling: { attack: 8, speed: 0.85, hp: 115, heal: 2.8, role: "support" },
-  basaltide: { attack: 9, speed: 0.72, hp: 190, mitigation: 0.18, role: "guardian" },
-  emberhorn: { attack: 17, speed: 0.9, hp: 150, role: "bruiser" },
-  noctyra: { attack: 12, speed: 1.05, hp: 120, control: 0.12, role: "controller" },
-  solwyrm: { attack: 24, speed: 1.1, hp: 135, role: "striker" }
 });
 
 const STYLE = Object.freeze({
@@ -59,7 +51,7 @@ export function isValidBattleState(value) {
 }
 
 function getSquadStats(team, styleName, upgrades) {
-  const members = team.filter((id) => CREATURE_STATS[id]).map((id) => CREATURE_STATS[id]);
+  const members = team.map((speciesId) => getCreatureCombatProfile(speciesId)).filter(Boolean);
   const style = STYLE[styleName] || STYLE.Rush;
   const roles = new Set(members.map((member) => member.role));
   const comboBonus = styleName === "Combo" && roles.size === members.length && members.length === 3 ? 1.12 : 1;

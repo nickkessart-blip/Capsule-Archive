@@ -1,134 +1,17 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { initialSave } from "../site/js/game-data.js";
-import {
-  advanceActiveProgress,
-  applyOfflineRewards,
-  claimPendingReward,
-  createInitialSave,
-  getTeamPower,
-  isValidSave,
-  migrateSave,
-  rollPack,
-  simulateExpedition
-} from "../site/js/game-core.js";
-
-test("new profile uses schema v2 and owns one authoritative incremental wallet", () => {
-  const first = createInitialSave(1_000);
-  const second = createInitialSave(1_000);
-  assert.equal(isValidSave(first), true);
-  assert.equal(first.version, 2);
-  assert.equal(first.incremental.credits, 1400);
-  assert.equal(first.coins, undefined);
-  first.owned.aetherfox = 99;
-  assert.equal(second.owned.aetherfox, 1);
-  assert.equal(initialSave.owned.aetherfox, 1);
-});
-
-test("v1 migration preserves profile, collection, team, fragments, pending pack and coins", () => {
-  const legacy = structuredClone(initialSave);
-  legacy.coins = 987;
-  legacy.fragments = { aetherfox: 12 };
-  legacy.pending = { id: "emberhorn", kind: "field", duplicate: false };
-  const migrated = migrateSave(legacy, 2_000);
-  assert.ok(migrated);
-  assert.equal(migrated.version, 2);
-  assert.equal(migrated.incremental.credits, 987);
-  assert.equal(migrated.incremental.mastery, 0);
-  assert.deepEqual(migrated.team, legacy.team);
-  assert.deepEqual(migrated.owned, legacy.owned);
-  assert.deepEqual(migrated.fragments, legacy.fragments);
-  assert.deepEqual(migrated.pending, legacy.pending);
-  assert.equal(migrated.coins, undefined);
-  assert.equal(isValidSave(migrated), true);
-});
-
-test("older v2 saves gain battle defaults without losing incremental progress", () => {
-  const save = createInitialSave(1_000);
-  save.incremental.credits = 777;
-  save.incremental.wave = 30;
-  save.incremental.wavesCompleted = 29;
-  delete save.battle;
-  const migrated = migrateSave(save, 2_000);
-  assert.ok(migrated);
-  assert.equal(migrated.incremental.credits, 777);
-  assert.equal(migrated.battle.chapter, 3);
-});
-
-test("save validation rejects duplicate roster slots, unknown species and invalid incremental state", () => {
-  const save = createInitialSave();
-  save.team[1] = save.team[0];
-  assert.equal(isValidSave(save), false);
-  save.team = ["aetherfox", "mossling", "basaltide"];
-  save.incremental.wave = 0;
-  assert.equal(isValidSave(save), false);
-});
-
-test("pack rolls are deterministic at rarity boundaries and reject unknown pools", () => {
-  const rolls = [0, 0];
-  assert.deepEqual(rollPack("field", () => rolls.shift() ?? 0), { id: "mossling", rarity: "Common", kind: "field" });
-  assert.equal(rollPack("relic", (() => { const values = [0.999, 0]; return () => values.shift() ?? 0; })()).rarity, "Legendary");
-  assert.throws(() => rollPack("secret"), RangeError);
-});
-
-test("duplicate claim grants fragments and Credits, not a second wallet", () => {
-  const save = createInitialSave();
-  save.pending = { id: "aetherfox", kind: "field", duplicate: true };
-  const result = claimPendingReward(save);
-  assert.equal(result.duplicate, true);
-  assert.equal(save.fragments.aetherfox, 5);
-  assert.equal(save.incremental.credits, 1445);
-  assert.equal(save.coins, undefined);
-  assert.equal(save.pending, null);
-});
-
-test("new claim adds the creature to an empty roster slot only once", () => {
-  const save = createInitialSave();
-  save.team[2] = null;
-  save.pending = { id: "emberhorn", kind: "field", duplicate: false };
-  const result = claimPendingReward(save);
-  assert.equal(result.duplicate, false);
-  assert.equal(save.owned.emberhorn, 1);
-  assert.equal(save.team[2], "emberhorn");
-});
-
-test("active and offline progress use the same incremental simulation", () => {
-  const active = createInitialSave(1_000);
-  const offline = createInitialSave(1_000);
-  const activeResult = advanceActiveProgress(active, 60_000);
-  const offlineResult = applyOfflineRewards(offline, 61_000);
-  assert.equal(activeResult.wavesCompleted, offlineResult.waves);
-  assert.ok(Math.abs(active.incremental.credits - offline.incremental.credits) < 1e-8);
-  assert.ok(Math.abs(active.incremental.mastery - offline.incremental.mastery) < 1e-8);
-});
-
-test("offline progress is capped at eight hours and ignores clock rollback", () => {
-  const save = createInitialSave(1_000_000);
-  const capped = applyOfflineRewards(save, save.lastSeen + 20 * 3600000);
-  assert.equal(capped.elapsedMs, 8 * 3600000);
-  assert.equal(capped.capped, true);
-  const timestamp = save.lastSeen;
-  const rollback = applyOfflineRewards(save, timestamp - 3600000);
-  assert.equal(rollback.elapsedMs, 0);
-  assert.equal(rollback.clockMovedBackwards, true);
-  assert.equal(save.lastSeen, timestamp);
-});
-
-test("legacy expedition awards Credits and converts XP to levels", () => {
-  const save = createInitialSave();
-  save.xp = 94;
-  const result = simulateExpedition(save, () => 0.5);
-  assert.equal(result.won, true);
-  assert.equal(result.xp, 14);
-  assert.equal(save.level, 2);
-  assert.equal(save.xp, 8);
-  assert.equal(result.credits, 335);
-  assert.equal(save.incremental.credits, 1735);
-});
-
-test("team styles continue to affect the legacy squad power stat", () => {
-  const save = createInitialSave();
-  const rush = getTeamPower(save);
-  save.style = "Guard";
-  assert.ok(rush > getTeamPower(save));
-});
+import {initialSave} from "../site/js/game-data.js";
+import {getCreatureInstance,getPrimaryInstanceForSpecies} from "../site/js/collection-core.js";
+import {advanceActiveProgress,applyOfflineRewards,claimPendingReward,createInitialSave,getTeamPower,isValidSave,migrateSave,rollPack,simulateExpedition} from "../site/js/game-core.js";
+function makeLegacyV2(s,{includeBattle=true}={}){const owned={},fragments={};for(const x of s.collection.instances){owned[x.speciesId]=1;if(x.fragments)fragments[x.speciesId]=x.fragments}const v={version:2,gems:s.gems,level:s.level,xp:s.xp,owned,fragments,team:s.squad.map(id=>getCreatureInstance(s.collection,id)?.speciesId||null),style:s.style,lastSeen:s.lastSeen,pending:s.pending,incremental:structuredClone(s.incremental)};if(includeBattle)v.battle=structuredClone(s.battle);return v}
+test("new profile uses schema v3, specimen instances and one wallet",()=>{const a=createInitialSave(1000),b=createInitialSave(1000);assert.equal(isValidSave(a),true);assert.equal(a.version,3);assert.equal(a.incremental.credits,1400);assert.equal(a.owned,undefined);assert.equal(a.team,undefined);assert.equal(a.collection.instances.length,3);assert.equal(a.squad.length,3);a.collection.instances[0].level=9;assert.equal(b.collection.instances[0].level,1);assert.equal(initialSave.owned.aetherfox,1)});
+test("v1 migration preserves profile, squad, fragments, pending pack and credits",()=>{const v=structuredClone(initialSave);v.coins=987;v.fragments={aetherfox:12};v.pending={id:"emberhorn",kind:"field",duplicate:false};const m=migrateSave(v,2000);assert.ok(m);assert.equal(m.version,3);assert.equal(m.incremental.credits,987);assert.equal(m.incremental.mastery,0);assert.deepEqual(m.squad.map(id=>getCreatureInstance(m.collection,id)?.speciesId||null),v.team);assert.equal(getPrimaryInstanceForSpecies(m.collection,"aetherfox").fragments,12);assert.deepEqual(m.pending,v.pending);assert.equal(isValidSave(m),true)});
+test("older v2 save infers missing battle state and migrates to specimen IDs",()=>{const s=createInitialSave(1000);s.incremental.credits=777;s.incremental.wave=30;s.incremental.wavesCompleted=29;const m=migrateSave(makeLegacyV2(s,{includeBattle:false}),2000);assert.ok(m);assert.equal(m.version,3);assert.equal(m.incremental.credits,777);assert.equal(m.battle.chapter,3);assert.equal(m.squad.length,3)});
+test("save validation rejects duplicate squad IDs, unknown instances and invalid incremental state",()=>{const s=createInitialSave();s.squad[1]=s.squad[0];assert.equal(isValidSave(s),false);s.squad=s.collection.instances.map(x=>x.instanceId);s.squad[2]="specimen-9999";assert.equal(isValidSave(s),false);s.squad[2]=s.collection.instances[2].instanceId;s.incremental.wave=0;assert.equal(isValidSave(s),false)});
+test("pack rolls are deterministic at rarity boundaries and reject unknown pools",()=>{const r=[0,0];assert.deepEqual(rollPack("field",()=>r.shift()??0),{id:"mossling",rarity:"Common",kind:"field"});assert.equal(rollPack("relic",(()=>{const a=[.999,0];return()=>a.shift()??0})()).rarity,"Legendary");assert.throws(()=>rollPack("secret"),RangeError)});
+test("duplicate claim feeds specimen fragments and Credits",()=>{const s=createInitialSave();s.pending={id:"aetherfox",kind:"field",duplicate:true};const r=claimPendingReward(s),x=getPrimaryInstanceForSpecies(s.collection,"aetherfox");assert.equal(r.duplicate,true);assert.equal(x.fragments,5);assert.equal(x.duplicatesAbsorbed,1);assert.equal(s.incremental.credits,1445);assert.equal(s.pending,null)});
+test("new claim creates an instance and assigns first empty squad slot",()=>{const s=createInitialSave();s.squad[2]=null;s.pending={id:"emberhorn",kind:"field",duplicate:false};const r=claimPendingReward(s),x=getPrimaryInstanceForSpecies(s.collection,"emberhorn");assert.equal(r.duplicate,false);assert.ok(x);assert.equal(s.squad[2],x.instanceId);assert.equal(r.instanceId,x.instanceId)});
+test("active and offline progress use the same specimen squad projection",()=>{const a=createInitialSave(1000),b=createInitialSave(1000);const ar=advanceActiveProgress(a,60000),br=applyOfflineRewards(b,61000);assert.equal(ar.wavesCompleted,br.waves);assert.ok(Math.abs(a.incremental.credits-b.incremental.credits)<1e-8);assert.ok(Math.abs(a.incremental.mastery-b.incremental.mastery)<1e-8)});
+test("offline progress remains capped at eight hours and ignores clock rollback",()=>{const s=createInitialSave(1000000),r=applyOfflineRewards(s,s.lastSeen+20*3600000);assert.equal(r.elapsedMs,8*3600000);assert.equal(r.capped,true);const t=s.lastSeen,b=applyOfflineRewards(s,t-3600000);assert.equal(b.elapsedMs,0);assert.equal(b.clockMovedBackwards,true);assert.equal(s.lastSeen,t)});
+test("legacy Expedition awards Credits and converts XP to levels",()=>{const s=createInitialSave();s.xp=94;const r=simulateExpedition(s,()=>.5);assert.equal(r.won,true);assert.equal(r.xp,14);assert.equal(s.level,2);assert.equal(s.xp,8);assert.equal(r.credits,335);assert.equal(s.incremental.credits,1735)});
+test("team styles continue to affect shared specimen squad power",()=>{const s=createInitialSave(),p=getTeamPower(s);s.style="Guard";assert.ok(p>getTeamPower(s))});

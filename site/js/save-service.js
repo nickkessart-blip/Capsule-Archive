@@ -1,84 +1,58 @@
-import { initialSave, packs, species } from "./game-data.js";
-import { createBattleState, isValidBattleState } from "./battle-core.js";
-import {
-  createIncrementalState,
-  isValidIncrementalState
-} from "./incremental-core.js";
-
-const SPECIES_IDS = new Set(species.map((item) => item.id));
-const STYLES = new Set(["Rush", "Guard", "Control", "Combo"]);
-
-function validLegacyFields(value) {
-  if (!Number.isFinite(value.gems) || value.gems < 0) return false;
-  if (!Number.isInteger(value.level) || value.level < 1) return false;
-  if (!Number.isFinite(value.xp) || value.xp < 0 || value.xp >= 100) return false;
-  if (!value.owned || typeof value.owned !== "object" || Array.isArray(value.owned)) return false;
-  if (!Array.isArray(value.team) || value.team.length !== 3) return false;
-  if (!STYLES.has(value.style)) return false;
-  if (!Number.isFinite(value.lastSeen) || value.lastSeen < 0) return false;
-  for (const [id, quantity] of Object.entries(value.owned)) {
-    if (!SPECIES_IDS.has(id) || !Number.isInteger(quantity) || quantity < 1) return false;
-  }
-  const occupied = value.team.filter(Boolean);
-  if (new Set(occupied).size !== occupied.length) return false;
-  if (occupied.some((id) => !SPECIES_IDS.has(id) || !value.owned[id])) return false;
-  if (!value.fragments || typeof value.fragments !== "object" || Array.isArray(value.fragments)) return false;
-  for (const [id, amount] of Object.entries(value.fragments)) {
-    if (!SPECIES_IDS.has(id) || !Number.isInteger(amount) || amount < 0) return false;
-  }
-  if (value.pending !== null) {
-    if (!value.pending || !SPECIES_IDS.has(value.pending.id) || !Object.hasOwn(packs, value.pending.kind)) return false;
-    if (typeof value.pending.duplicate !== "boolean") return false;
-  }
-  return true;
+import {initialSave,packs,species} from "./game-data.js";
+import {createBattleState,isValidBattleState} from "./battle-core.js";
+import {createCollection,addCreatureToCollection,isValidCollection} from "./collection-core.js";
+import {createIncrementalState,isValidIncrementalState} from "./incremental-core.js";
+const SPECIES_IDS=new Set(species.map((x)=>x.id)),STYLES=new Set(["Rush","Guard","Control","Combo"]),SAVE_VERSION=3;
+function validProfile(v){return Number.isFinite(v.gems)&&v.gems>=0&&Number.isInteger(v.level)&&v.level>=1&&Number.isFinite(v.xp)&&v.xp>=0&&v.xp<100&&STYLES.has(v.style)&&Number.isFinite(v.lastSeen)&&v.lastSeen>=0}
+function validLegacy(v){
+ if(!validProfile(v)||!v.owned||typeof v.owned!=="object"||Array.isArray(v.owned)||!Array.isArray(v.team)||v.team.length!==3)return false;
+ for(const [id,n] of Object.entries(v.owned))if(!SPECIES_IDS.has(id)||!Number.isInteger(n)||n<1)return false;
+ const team=v.team.filter(Boolean);if(new Set(team).size!==team.length||team.some((id)=>!SPECIES_IDS.has(id)||!v.owned[id]))return false;
+ if(!v.fragments||typeof v.fragments!=="object"||Array.isArray(v.fragments))return false;
+ for(const [id,n] of Object.entries(v.fragments))if(!SPECIES_IDS.has(id)||!Number.isInteger(n)||n<0)return false;
+ if(v.pending!==null&&(!v.pending||!SPECIES_IDS.has(v.pending.id)||!Object.hasOwn(packs,v.pending.kind)||typeof v.pending.duplicate!=="boolean"))return false;
+ return true;
 }
-
-export function createInitialSave(now = Date.now()) {
-  const save = structuredClone(initialSave);
-  const legacyCredits = save.coins;
-  delete save.coins;
-  save.version = 2;
-  save.battle = createBattleState();
-  save.incremental = createIncrementalState(now);
-  save.incremental.credits = legacyCredits;
-  save.incremental.lastSeenAt = now;
-  save.lastSeen = now;
-  return save;
+function validV2(v){return v?.version===2&&validLegacy(v)&&isValidBattleState(v.battle)&&isValidIncrementalState(v.incremental)&&v.lastSeen===v.incremental.lastSeenAt}
+function inferBattleState(i){const w=i?.wave||1,b=w>45?3:w>25?2:w>10?1:0,c=b+1;return {...createBattleState(),chapter:c,unlockedChapters:c,bossesDefeated:b,enemiesDefeated:i?.wavesCompleted||0}}
+function migrateV1(v,now){
+ if(v.version!==1||!validLegacy(v)||!Number.isFinite(v.coins)||v.coins<0)return null;
+ const n={...structuredClone(v),version:2,battle:createBattleState(),incremental:createIncrementalState(Math.max(0,Math.min(now,v.lastSeen)))};
+ delete n.coins;n.incremental.credits=v.coins;n.incremental.lastSeenAt=v.lastSeen;n.lastSeen=v.lastSeen;return n;
 }
-
-export function isValidSave(value) {
-  if (!value || typeof value !== "object" || Array.isArray(value)) return false;
-  if (value.version !== 2 || !validLegacyFields(value) || !isValidBattleState(value.battle)) return false;
-  if (!isValidIncrementalState(value.incremental)) return false;
-  if (value.lastSeen !== value.incremental.lastSeenAt) return false;
-  return true;
+function migrateV2(v){
+ if(!validV2(v))return null;
+ const collection=createCollection([],{acquiredAt:v.lastSeen,acquisitionSource:"legacy-migration"}),bySpecies=new Map();
+ for(const d of species){
+  const count=v.owned[d.id]||0,fragments=v.fragments[d.id]||0;
+  if(count>0){
+   const instance=addCreatureToCollection(collection,d.id,{acquiredAt:v.lastSeen,acquisitionSource:"legacy-migration"}).instance;
+   const repeats=Math.max(0,count-1);instance.fragments+=fragments+repeats*5;instance.duplicatesAbsorbed=repeats;bySpecies.set(d.id,instance.instanceId);
+  }else if(fragments>0)collection.orphanFragments[d.id]=fragments;
+ }
+ const squad=v.team.map((id)=>id?(bySpecies.get(id)||null):null);
+ const {owned:_o,team:_t,fragments:_f,...profile}=structuredClone(v);
+ return {...profile,version:SAVE_VERSION,collection,squad};
 }
-
-function inferBattleState(incremental) {
-  const wave = incremental?.wave || 1;
-  const bossesDefeated = wave > 45 ? 3 : wave > 25 ? 2 : wave > 10 ? 1 : 0;
-  const chapter = bossesDefeated + 1;
-  return { ...createBattleState(), chapter, unlockedChapters: chapter, bossesDefeated, enemiesDefeated: incremental?.wavesCompleted || 0 };
+export function createInitialSave(now=Date.now()){
+ const legacy=structuredClone(initialSave);legacy.lastSeen=now;
+ const save=migrateSave(legacy,now);if(!save)throw new Error("Unable to create a valid initial save");
+ save.incremental.lastSeenAt=now;save.lastSeen=now;return save;
 }
-
-export function migrateSave(value, now = Date.now()) {
-  if (!value || typeof value !== "object" || Array.isArray(value)) return null;
-  if (value.version === 2) {
-    const upgraded = structuredClone(value);
-    if (!upgraded.battle) upgraded.battle = inferBattleState(upgraded.incremental);
-    return isValidSave(upgraded) ? upgraded : null;
-  }
-  if (value.version !== 1 || !validLegacyFields(value) || !Number.isFinite(value.coins) || value.coins < 0) return null;
-
-  const migrated = {
-    ...structuredClone(value),
-    version: 2,
-    battle: createBattleState(),
-    incremental: createIncrementalState(Math.max(0, Math.min(now, value.lastSeen)))
-  };
-  delete migrated.coins;
-  migrated.incremental.credits = value.coins;
-  migrated.incremental.lastSeenAt = value.lastSeen;
-  migrated.lastSeen = value.lastSeen;
-  return isValidSave(migrated) ? migrated : null;
+export function isValidSave(v){
+ if(!v||typeof v!=="object"||Array.isArray(v)||v.version!==SAVE_VERSION||!validProfile(v))return false;
+ if(!isValidBattleState(v.battle)||!isValidIncrementalState(v.incremental)||!isValidCollection(v.collection)||!Array.isArray(v.squad)||v.squad.length!==3)return false;
+ const squad=v.squad.filter(Boolean),ids=new Set(v.collection.instances.map((x)=>x.instanceId));
+ if(new Set(squad).size!==squad.length||squad.some((id)=>!ids.has(id)))return false;
+ if(v.pending!==null&&(!v.pending||!SPECIES_IDS.has(v.pending.id)||!Object.hasOwn(packs,v.pending.kind)||typeof v.pending.duplicate!=="boolean"))return false;
+ return v.lastSeen===v.incremental.lastSeenAt;
+}
+export function migrateSave(v,now=Date.now()){
+ if(!v||typeof v!=="object"||Array.isArray(v))return null;
+ if(v.version===SAVE_VERSION)return isValidSave(v)?structuredClone(v):null;
+ let v2;
+ if(v.version===1)v2=migrateV1(v,now);
+ else if(v.version===2){v2=structuredClone(v);if(!v2.battle&&isValidIncrementalState(v2.incremental))v2.battle=inferBattleState(v2.incremental);if(!validV2(v2))return null}
+ else return null;
+ return v2?migrateV2(v2):null;
 }
