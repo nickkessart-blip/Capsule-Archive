@@ -58,4 +58,4 @@ The hub is the player's home and the entry point to Archive, Packs, Training and
 
 ## 9. Loss and pacing
 
-A stalled squad should still preserve earned Credits/Mastery and offer a next-step hint. Do not wipe resources on failure. Use economy simulation to detect hard time walls and dominant purchase orders. Ensure active play is useful without making offline play feel punished.
+A stalled squad should preserve completed-wave Credits/Mastery and offer a next-step hint. Boss gates may stop progression until the player improves the team; ordinary/elite pressure should slow fights rather than permanently softlock idle income. Use the balance lab to detect hard walls and dominant purchase orders.
