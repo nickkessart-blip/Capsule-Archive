@@ -48,8 +48,9 @@ test("first chapter boss is a real gate and unlocks chapter two on victory", () 
   assert.equal(result.battle.bossesDefeated, 1);
   assert.equal(result.battle.unlockedChapters, 2);
   assert.equal(result.battle.chapter, 2);
-  assert.equal(result.battle.lastOutcome, "boss-victory");
-  assert.ok(result.state.wave > 10);
+  assert.equal(result.battle.lastOutcome, "defeat");
+  assert.equal(result.stoppedBy, "boss-wall");
+  assert.equal(result.state.wave, 25);
 });
 
 test("underpowered squad stops at a boss wall without inventing rewards", () => {
