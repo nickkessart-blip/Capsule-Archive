@@ -50,3 +50,7 @@
 - Added battle-state persistence and compatibility migration for existing v2 saves.
 - Added battle simulation tests and a deterministic active/offline balance lab.
 - Balance values remain prototypes; browser/mobile and low-end device QA remain outstanding.
+
+## 0.4.1 — Balance lab refinement
+- Added a balanced one-purchase-per-minute strategy alongside combat-first and economy-first comparisons.
+- Added syntax validation for the balance lab script and made its execution part of full verification.
