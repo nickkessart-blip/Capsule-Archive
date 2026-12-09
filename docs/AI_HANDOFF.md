@@ -9,6 +9,7 @@ Latest combat-style/CI wiring: b4c2954420c5a35979fcbb6daa577479f808c06c
 Latest Arena tick-test fix: 530cb437eea80fe44988cb22e92dcc53af6411b9
 Arena default-launch routing fix: 350ec1fc730108edc85b9998d790440b0fc8350a
 Latest successful CI + Pages: run 48418702804 (51/51 tests)
+Arena resume/persistence implementation: pending CI
 
 ## Read first
 README → AGENTS → MASTER_PROMPT_RU → GAMEPLAY_VISION → GAME_BIBLE → BATTLE_MODES_SPEC → ARENA_PROTOTYPE_SPEC → COLLECTION_AND_PACKS → CORE_LOOP → INCREMENTAL_SYSTEMS → AUTO_BATTLE_SPEC → TECHNICAL_ARCHITECTURE → MVP_SCOPE → DECISIONS → OPEN_QUESTIONS → ROADMAP. Then inspect current source, tests, HEAD and Actions.
@@ -21,12 +22,12 @@ The first screen is Arena, not an idle dashboard.
 - Shared species catalog, CreatureInstance collection, squad IDs, v1/v2 → v3 save migration, seeded pack transaction and rank-up UI.
 - Arena-first UI: battlefield landing screen; separate Archive, Collection, Capsules, Squad and Expedition screens. Responsive desktop/mobile layout.
 - arena-core.js: semi-auto encounter using actual squad instance IDs and shared combat profiles; automatic basic attacks, enemy counterattacks, Guardian frontline targeting, Support healing, Focus/Guard commands, rank-gated active/ultimate abilities, style modifiers and one-time 75 Credits + 8 Mastery reward.
-- One training opponent only. Arena session is temporary in memory and pauses when user leaves Arena; reload loses the active encounter. Arena has no offline simulation.
+- One training opponent only. Arena session is stored separately in localStorage and can resume after reload when the saved squad still matches. Combat pauses while outside Arena and during reload; no offline battle simulation. Invalid or mismatched snapshots are discarded safely.
 - Expedition remains the deterministic aggregate wave simulator, economy, bosses and offline progression in its separate secondary screen.
 - GitHub Actions validation includes arena-core.js; 51 domain tests pass on the last code commit; GitHub Pages deployment succeeded.
 
 ## Not implemented / limitations
-Arena enemy roster, multi-enemy fights, targeting, movement, animation/VFX, Arena boss encounter, persistent fight resume, ability-specific balance pass, creature XP/level progression, complete transformation presentation, pack batch-opening, Combat Protocols, full offline summary, physical Android/weak-PC QA.
+Arena enemy roster, multi-enemy fights, targeting, movement, animation/VFX, Arena boss encounter, multi-enemy fights, targeting, movement, animation/VFX, Arena boss encounter, ability-specific balance pass, creature XP/level progression, complete transformation presentation, pack batch-opening, Combat Protocols, full offline summary, physical Android/weak-PC QA.
 
 ## Technical constraints
 Static web, ES modules, no backend/runtime CDN. Do not fork creature stats between modes. Preserve schema migration. Mobile/weak PC: lightweight DOM/CSS, no heavy 3D or expensive effects. Keep Arena-first hierarchy; never restore the old idle dashboard as the landing screen.
@@ -41,8 +42,9 @@ python -m http.server 8000 --directory site
 Open http://localhost:8000, not file://.
 
 ## Next tasks
-1. Playtest the single Arena fight on desktop and phone; confirm commands, cooldown readability, timer/HP readability and time-to-win.
-2. Adjust encounter HP/attack/reward based on observed result.
-3. Add one enemy telegraph/multiple enemy choice only after the control loop feels satisfying.
-4. Add battle feedback for distinct creature attacks, then prepare Arena reward → development → Expedition vertical slice.
-5. Add XP/level progression only after defining how levels affect shared combat profiles.
+1. Playtest Arena resume after reload, squad-change invalidation, victory reward claim and browser storage failure handling.
+2. Playtest the single Arena fight on desktop and phone; confirm commands, cooldown readability, timer/HP readability and time-to-win.
+3. Adjust encounter HP/attack/reward based on observed result.
+4. Add one enemy telegraph/multiple enemy choice only after the control loop feels satisfying.
+5. Add battle feedback for distinct creature attacks, then prepare Arena reward → development → Expedition vertical slice.
+6. Add XP/level progression only after defining how levels affect shared combat profiles.
