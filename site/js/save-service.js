@@ -1,4 +1,5 @@
 import { initialSave, packs, species } from "./game-data.js";
+import { createBattleState, isValidBattleState } from "./battle-core.js";
 import {
   createIncrementalState,
   isValidIncrementalState
@@ -37,6 +38,7 @@ export function createInitialSave(now = Date.now()) {
   const legacyCredits = save.coins;
   delete save.coins;
   save.version = 2;
+  save.battle = createBattleState();
   save.incremental = createIncrementalState(now);
   save.incremental.credits = legacyCredits;
   save.incremental.lastSeenAt = now;
@@ -46,7 +48,7 @@ export function createInitialSave(now = Date.now()) {
 
 export function isValidSave(value) {
   if (!value || typeof value !== "object" || Array.isArray(value)) return false;
-  if (value.version !== 2 || !validLegacyFields(value)) return false;
+  if (value.version !== 2 || !validLegacyFields(value) || !isValidBattleState(value.battle)) return false;
   if (!isValidIncrementalState(value.incremental)) return false;
   if (value.lastSeen !== value.incremental.lastSeenAt) return false;
   return true;
@@ -60,6 +62,7 @@ export function migrateSave(value, now = Date.now()) {
   const migrated = {
     ...structuredClone(value),
     version: 2,
+    battle: createBattleState(),
     incremental: createIncrementalState(Math.max(0, Math.min(now, value.lastSeen)))
   };
   delete migrated.coins;
