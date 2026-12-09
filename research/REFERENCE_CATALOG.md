@@ -2,38 +2,25 @@
 
 This is a research index, not permission to reuse copyrighted material. Study mechanics and communicate them in original implementations.
 
-## Primary foundation
-- Bakugan Dimensions — official 2010 browser MMO. Main reference for player identity, hub, collection, roster, creature stats/skills, battle progression and rewards. Archived gameplay/video/screenshots should be treated as historical evidence, not current product assets.
+## Primary design references
+- **Bakugan Dimensions:** primary reference for creature collection, player/team identity, transformations/creature presentation, roster progression and direct battles.
+- **Booster Pack Heroes:** primary reference for booster pools, incremental economy, automatic combat progression, Mastery upgrades, chapter bosses and automation.
 
-## Official Bakugan games and products to inspect
-- Bakugan: Battle Brawlers (2009) — arena ritual, turn-based/real-time hybrid battle framing, toy-to-game fantasy.
-- Bakugan: Battle Trainer (2010) — creature growth/training and attachment.
-- Bakugan: Defenders of the Core (2010) — action combat, movement and arena readability.
-- Bakugan: Rise of the Resistance (2011) — waves, defense and escalation.
-- Bakugan: Arcade Battlers — arcade match pacing and physical interaction.
-- Bakugan: Champions of Vestroia (2020) — roster roles, progression and modern presentation.
-- Fan Hub / Champion Brawler — companion collection/profile and engagement loops.
-- Official Flash/browser mini-games — inspect individually; mark uncertain provenance as unverified.
+## Other Bakugan references
+- Bakugan: Battle Brawlers — arena ritual and toy-to-game fantasy.
+- Bakugan: Battle Trainer — creature growth/training.
+- Defenders of the Core — action combat and arena readability.
+- Rise of the Resistance — waves, defense and escalation.
+- Champions of Vestroia — roster roles and progression.
+Use as secondary references, not as instructions to copy their mechanics wholesale.
 
 ## Incremental and pack-opening references
-- Booster Pack Heroes — booster opening to hero roster and automated combat; direct competitive reference.
-- FreeRip — browser pack opening and collection loop.
-- PACKARDOS, Pack Ripper, One More Pack, Last Card — pack-opening presentation, rarity and collection UX.
-- DIGIMON UP — creature collection, evolution, auto-battle and idle rewards.
-- Summoner's Greed, Idle Monster TD — idle combat reward pacing and team composition.
-- Wappenwacht — collection and set completion.
+FreeRip, PACKARDOS, Pack Ripper, One More Pack, Last Card — pack-opening presentation, rarity and collection UX.
+DIGIMON UP, Summoner's Greed, Idle Monster TD — creature collection, auto-battle and idle reward pacing.
+Wappenwacht — collection and set completion.
 
-## User GitHub repositories to inspect for reusable engineering patterns
-- games-workspace — offline HTML templates, Phaser starter, Playwright smoke/capture/visual testing and game skills.
-- GameDevkit — reusable development scripts and templates.
-- Shpy — mobile controls, responsive HUD, handoff and staged development docs.
-- Triglav — data-driven content, asset manifest and regression discipline.
-- story-moba — design bible, architecture and QA documentation.
-- ProjectsMisc, OpencodeSkills, AGW-Desktop — supporting examples; inspect current branch before reuse.
+## User repositories to inspect for engineering patterns
+games-workspace, GameDevkit, Shpy, Triglav, story-moba, ProjectsMisc, OpencodeSkills and AGW-Desktop. Inspect current branches before reuse.
 
 ## Reference rules
-1. Record platform, region, release date and evidence type when known.
-2. Separate observed facts from design interpretation.
-3. Never infer full mechanics from a trailer alone.
-4. Use gameplay footage, screenshots, reviews and official sources when available.
-5. Never copy art, UI assets, models, music or code without explicit compatible license.
+Record platform, region, release date and evidence type when known. Separate observed facts from design interpretation. Never infer full mechanics from a trailer alone. Do not copy art, UI assets, models, music or code without a compatible license.
