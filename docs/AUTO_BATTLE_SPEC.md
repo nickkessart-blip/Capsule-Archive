@@ -63,7 +63,7 @@ Run:
 npm run balance
 ```
 
-The deterministic lab compares 5/15/30/60-minute active sessions, 1/4/8-hour offline returns, and two upgrade purchase orders over a 60-minute session. The initial values are scaffolding, not approved final balance. Use the results to identify walls and pacing problems before changing content volume.
+The deterministic lab compares 5/15/30/60-minute active sessions, 1/4/8-hour offline returns, and three upgrade purchase strategies over a 60-minute session (combat-first, economy-first and balanced). The initial values are scaffolding, not approved final balance. Use the results to identify walls and pacing problems before changing content volume.
 
 ## Known limitations
 
