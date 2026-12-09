@@ -16,7 +16,15 @@
 - [x] Added `docs/INCREMENTAL_SYSTEMS.md`.
 - [x] Added renderer-independent `site/js/incremental-core.js` and 11 unit tests.
 
-## Next milestone: 0.2.3 — integrate and balance
+## Completed slice 0.4.0 — incremental battle integration
+- [x] Schema v2 and v1/earlier-v2 compatibility migration.
+- [x] Active/offline progression routed through the same battle simulator.
+- [x] Role-based squad, enemy scaling, elites and boss gates.
+- [x] Boss victories unlock chapters; defeat preserves prior wave rewards.
+- [x] Automatic battle dashboard replaces manual expedition action.
+- [x] Deterministic 5/15/30/60-minute and 1/4/8-hour balance lab.
+
+## Next milestone: 0.4.1 — tune and deepen combat
 
 1. Add the new progression state to save schema v2 and write a safe v1 → v2 migration.
 2. Preserve valid 0.1.1 profile, species ownership, fragments and currencies during migration.
