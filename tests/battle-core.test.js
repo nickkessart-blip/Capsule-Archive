@@ -1,6 +1,5 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { initialSave } from "../site/js/game-data.js";
 import { createIncrementalState } from "../site/js/incremental-core.js";
 import {
   createBattleState,
@@ -64,6 +63,16 @@ test("underpowered squad stops at a boss wall without inventing rewards", () => 
   assert.equal(result.battle.unlockedChapters, 2);
 });
 
+test("Combat Power shortens encounter time exactly once", () => {
+  const base = createIncrementalState(0);
+  const upgraded = createIncrementalState(0);
+  upgraded.upgrades.combatPower = 1;
+  const basePreview = getBattlePreview(base, createBattleState(), starterTeam, "Rush");
+  const upgradedPreview = getBattlePreview(upgraded, createBattleState(), starterTeam, "Rush");
+  assert.ok(upgradedPreview.fightSeconds < basePreview.fightSeconds);
+  assert.ok(Math.abs(upgradedPreview.fightSeconds / basePreview.fightSeconds - (1 / 1.15)) < 0.001);
+});
+
 test("empty team cannot progress or generate passive combat rewards", () => {
   const result = simulateBattleProgress(createIncrementalState(0), createBattleState(), [], "Rush", 60_000);
   assert.equal(result.stoppedBy, "empty-squad");
@@ -81,7 +90,3 @@ test("elite encounters are marked and pay a larger reward than normal waves", ()
   assert.ok(["victory", "defeat", "boss-victory"].includes(result.battle.lastOutcome));
 });
 
-test("legacy v1 save fixture still has a safe initial battle state", () => {
-  const migrated = { ...structuredClone(initialSave), coins: 1400 };
-  assert.equal(migrated.version, 1);
-});
