@@ -20,7 +20,7 @@ Both modes use the same CreatureDefinition, CreatureInstance and three-slot squa
 - Expedition continues to use the deterministic aggregate simulator, boss gates, Credits/Mastery and offline cap of 8 hours.
 
 ## Arena 0.6.0 limitations
-This is a combat proof, not a finished battle game: one training enemy, one encounter type, no movement, no target selection, no multi-enemy formations, no PvP, no online co-op, and no Arena offline simulation. Arena sessions are temporary and are not saved across reloads. Enemy presentation is a lightweight CSS prototype; existing creature atlas art is reused. Ability effects are functional but have minimal visual feedback. Rank 0 squads use tactical commands; active and ultimate abilities require ranks 1 and 2.
+This is a combat proof, not a finished battle game: one training enemy, one encounter type, no movement, no target selection, no multi-enemy formations, no PvP, no online co-op, and no Arena offline simulation. Arena encounter snapshots are stored locally and resume after reload if the saved squad still matches; combat does not advance offline or while another screen is open. Enemy presentation is a lightweight CSS prototype; existing creature atlas art is reused. Ability effects are functional but have minimal visual feedback. Rank 0 squads use tactical commands; active and ultimate abilities require ranks 1 and 2.
 
 ## Still not implemented
 Creature XP gain/level progression, complete transformation presentation, larger pack pools/batch opening, multiple copies of the same species, Combat Protocol inventory, full offline return summary, Arena boss encounters and physical Android/weak-PC QA.
