@@ -34,7 +34,7 @@ function runCohort(label, elapsedMs, strategy = null) {
         }
       }
     }
-    if ((result.stoppedBy === "boss-wall" || result.stoppedBy === "squad-defeated" || result.stoppedBy === "empty-squad") && !purchasedAny) break;
+    if ((result.stoppedBy === "boss-wall" || result.stoppedBy === "empty-squad") && !purchasedAny) break;
   }
   return {
     cohort: label,
