@@ -40,5 +40,5 @@ Booster → reveal → collection → squad → Arena → rewards → upgrades �
 ## Phase 5 — expansion
 More chapters, creatures, pack pools, Combat Protocols, enemy traits and automation only after core loop is fun. Prestige is a late optional experiment.
 
-## Current implementation 0.6.0
-Arena-first UI and semi-auto single-enemy combat proof, shared collection/instance model, seeded capsules, functional rank-up, schema v3 and Expedition foundation. This is not a finished Arena or complete vertical slice.
+## Current implementation 0.6.1
+Arena-first UI, visible three-creature Arena staging with action pulses, Expedition defence-field visualization, species-colored capsule reveal, shared collection/instance model, seeded capsules, functional rank-up, schema v3 and deterministic Expedition foundation. This is not a finished Arena or complete vertical slice.
