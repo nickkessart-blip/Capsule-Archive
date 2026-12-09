@@ -43,7 +43,17 @@ test("v1 migration preserves profile, collection, team, fragments, pending pack 
   assert.equal(isValidSave(migrated), true);
 });
 
-test("older v2 saves gain battle defaults without losing incremental progress", () => {\n  const save = createInitialSave(1_000);\n  save.incremental.credits = 777;\n  delete save.battle;\n  const migrated = migrateSave(save, 2_000);\n  assert.ok(migrated);\n  assert.equal(migrated.incremental.credits, 777);\n  assert.equal(migrated.battle.chapter, 1);\n});\n\ntest("save validation rejects duplicate roster slots, unknown species and invalid incremental state", () => {
+test("older v2 saves gain battle defaults without losing incremental progress", () => {
+  const save = createInitialSave(1_000);
+  save.incremental.credits = 777;
+  delete save.battle;
+  const migrated = migrateSave(save, 2_000);
+  assert.ok(migrated);
+  assert.equal(migrated.incremental.credits, 777);
+  assert.equal(migrated.battle.chapter, 1);
+});
+
+test("save validation rejects duplicate roster slots, unknown species and invalid incremental state", () => {
   const save = createInitialSave();
   save.team[1] = save.team[0];
   assert.equal(isValidSave(save), false);
