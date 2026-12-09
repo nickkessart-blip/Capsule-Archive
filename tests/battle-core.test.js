@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { createIncrementalState } from "../site/js/incremental-core.js";
 import {
+  BATTLE_CONFIG,
   createBattleState,
   getBattlePreview,
   isValidBattleState,
@@ -72,6 +73,14 @@ test("Combat Power shortens encounter time exactly once", () => {
   const upgradedPreview = getBattlePreview(upgraded, createBattleState(), starterTeam, "Rush");
   assert.ok(upgradedPreview.fightSeconds < basePreview.fightSeconds);
   assert.ok(Math.abs(upgradedPreview.fightSeconds / basePreview.fightSeconds - (1 / 1.15)) < 0.001);
+});
+
+test("ordinary encounters slow down under pressure instead of permanently stopping", () => {
+  const weakTeam = ["aetherfox"];
+  const config = { ...BATTLE_CONFIG, bossWaves: [] };
+  const result = simulateBattleProgress(createIncrementalState(0), createBattleState(), weakTeam, "Rush", 10 * 60 * 1000, config);
+  assert.ok(result.wavesCompleted > 0);
+  assert.notEqual(result.stoppedBy, "squad-defeated");
 });
 
 test("empty team cannot progress or generate passive combat rewards", () => {
