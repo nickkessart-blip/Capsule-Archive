@@ -142,79 +142,72 @@ function renderTeam() {
 }
 function renderArena() {
   const arena = arenaSession;
-  const statusLabels = {
-    ready: "ГОТОВ К ВЫЗОВУ", fighting: "БОЙ ИДЁТ", victory: "ПОБЕДА", defeat: "ПОРАЖЕНИЕ", "empty-squad": "НЕТ ОТРЯДА"
-  };
+  const statusLabels = { ready: "ГОТОВ К ВЫЗОВУ", fighting: "БОЙ ИДЁТ", victory: "ПОБЕДА", defeat: "ПОРАЖЕНИЕ", "empty-squad": "НЕТ ОТРЯДА" };
   document.getElementById("arena-status").textContent = statusLabels[arena.status] || "АРЕНА";
   document.getElementById("arena-clock").textContent = formatTime(arena.elapsedSeconds);
   document.getElementById("arena-enemy-name").textContent = arena.enemy.name;
   document.getElementById("arena-enemy-title").textContent = arena.enemy.title;
   document.getElementById("arena-enemy-hp-text").textContent = Math.ceil(arena.enemy.hp) + " / " + arena.enemy.maxHp;
   document.getElementById("arena-enemy-hp").style.width = (100 * arena.enemy.hp / arena.enemy.maxHp) + "%";
-  document.getElementById("arena-intent").textContent = arena.status !== "fighting"
-    ? (arena.status === "victory" ? "Противник отступил" : arena.status === "defeat" ? "Отряд выведен из строя" : arena.status === "empty-squad" ? "Сначала собери команду" : "Ожидает начала боя")
-    : arena.enemy.attackTimer < 0.8 ? "Вражеский удар готовится!" : "Атака через " + arena.enemy.attackTimer.toFixed(1) + " сек.";
-  document.getElementById("arena-team").innerHTML = arena.team.map((fighter) => {
-    const hpPercent = Math.max(0, 100 * fighter.hp / fighter.maxHp);
-    return '<article class="arena-unit ' + (fighter.hp <= 0 ? "fallen" : "") + '"><div class="arena-unit-top"><span>' + fighter.role.toUpperCase() + '</span><span>R' + fighter.rank + '</span></div><div class="arena-unit-portrait">' + art(get(fighter.speciesId)) + '</div><b>' + fighter.name + '</b><div class="unit-health"><span style="width:' + hpPercent + '%"></span></div><div class="unit-hp"><span>HP</span><b>' + Math.ceil(fighter.hp) + ' / ' + fighter.maxHp + '</b></div></article>';
+  document.getElementById("arena-intent").textContent = arena.status !== "fighting" ? (arena.status === "victory" ? "Противник отступил" : arena.status === "defeat" ? "Отряд выведен из строя" : arena.status === "empty-squad" ? "Сначала собери команду" : "Ожидает начала боя") : arena.enemy.attackTimer < 0.8 ? "Вражеский удар готовится!" : "Атака через " + arena.enemy.attackTimer.toFixed(1) + " сек.";
+  document.getElementById("arena-combatants").innerHTML = arena.team.map((fighter,index) => {
+    const creature=get(fighter.speciesId), accent=creature?.visual?.c1||"#73d8ed";
+    const pulseClass=fighter.hp<=0?"fallen":fighter.hitPulse>0?"taking-hit":fighter.abilityPulse>0?"ability-burst":fighter.attackPulse>0?"attacking":"";
+    const hpPercent=Math.max(0,100*fighter.hp/fighter.maxHp);
+    return '<article class="arena-combatant '+pulseClass+'" style="--fighter-accent:'+accent+';--unit-order:'+index+'"><div class="combatant-art">'+(creature?art(creature):"")+'</div><b>'+fighter.name+'</b><span>'+fighter.role+'</span><div class="combatant-health"><i style="width:'+hpPercent+'%"></i></div></article>';
   }).join("");
-  document.getElementById("arena-commands").innerHTML = [
-    ["focus", "НАТИСК", "Урон +35% на 4 сек.", "⚡"],
-    ["guard", "ЗАЩИТА", "Входящий урон −55%.", "⬡"]
-  ].map(([id, title, copy, icon]) => {
-    const command = arena.commands[id];
-    const disabled = arena.status !== "fighting" || command.cooldown > 0;
-    const suffix = command.cooldown > 0 ? command.cooldown.toFixed(1) + " сек." : command.duration > 0 ? "АКТИВНО" : "ГОТОВО";
-    return '<button class="command-button ' + id + '" data-arena-command="' + id + '" ' + (disabled ? "disabled" : "") + '><span class="command-icon">' + icon + '</span><span class="command-copy"><b>' + title + '</b><small>' + copy + '</small></span><span class="command-cooldown">' + suffix + '</span></button>';
+  const enemyPanel=document.querySelector(".enemy-presentation"); if(enemyPanel) enemyPanel.classList.toggle("striking",(arena.enemy.attackPulse||0)>0);
+  document.getElementById("arena-team").innerHTML=arena.team.map(fighter=>{
+    const hpPercent=Math.max(0,100*fighter.hp/fighter.maxHp);
+    return '<article class="arena-unit '+(fighter.hp<=0?"fallen":"")+'"><div class="arena-unit-top"><span>'+fighter.role.toUpperCase()+'</span><span>R'+fighter.rank+'</span></div><div class="arena-unit-portrait">'+art(get(fighter.speciesId))+'</div><b>'+fighter.name+'</b><div class="unit-health"><span style="width:'+hpPercent+'%"></span></div><div class="unit-hp"><span>HP</span><b>'+Math.ceil(fighter.hp)+' / '+fighter.maxHp+'</b></div></article>';
   }).join("");
-  document.getElementById("arena-abilities").innerHTML = arena.team.map((fighter) => {
-    const creature = get(fighter.speciesId);
-    return creature.abilities.filter((ability) => ability.kind !== "passive").map((ability) => {
-      const unlocked = fighter.unlockedAbilityIds.includes(ability.id);
-      const cooldown = fighter.abilityCooldowns[ability.id] || 0;
-      const label = unlocked ? (cooldown > 0 ? cooldown.toFixed(1) + " сек." : "ИСПОЛЬЗОВАТЬ") : "ТРЕБУЕТСЯ РАНГ " + ability.unlockRank;
-      return '<button class="skill-button ' + (unlocked ? "" : "locked") + '" data-arena-ability="' + fighter.instanceId + '|' + ability.id + '" ' + (!unlocked || arena.status !== "fighting" || fighter.hp <= 0 || cooldown > 0 ? "disabled" : "") + '><span class="skill-kind">' + (ability.kind === "ultimate" ? "ULT" : "ACTIVE") + '</span><b>' + ability.name + '</b><small>' + fighter.name + ' · ' + label + '</small></button>';
+  document.getElementById("arena-commands").innerHTML=[["focus","НАТИСК","Урон +35% на 4 сек.","⚡"],["guard","ЗАЩИТА","Входящий урон −55%.","⬡"]].map(([id,title,copy,icon])=>{
+    const command=arena.commands[id], disabled=arena.status!=="fighting"||command.cooldown>0;
+    const suffix=command.cooldown>0?command.cooldown.toFixed(1)+" сек.":command.duration>0?"АКТИВНО":"ГОТОВО";
+    return '<button class="command-button '+id+'" data-arena-command="'+id+'" '+(disabled?"disabled":"")+'><span class="command-icon">'+icon+'</span><span class="command-copy"><b>'+title+'</b><small>'+copy+'</small></span><span class="command-cooldown">'+suffix+'</span></button>';
+  }).join("");
+  document.getElementById("arena-abilities").innerHTML=arena.team.map(fighter=>{
+    const creature=get(fighter.speciesId);
+    return creature.abilities.filter(ability=>ability.kind!=="passive").map(ability=>{
+      const unlocked=fighter.unlockedAbilityIds.includes(ability.id), cooldown=fighter.abilityCooldowns[ability.id]||0;
+      const label=unlocked?(cooldown>0?cooldown.toFixed(1)+" сек.":"ИСПОЛЬЗОВАТЬ"):"ТРЕБУЕТСЯ РАНГ "+ability.unlockRank;
+      return '<button class="skill-button '+(unlocked?"":"locked")+'" data-arena-ability="'+fighter.instanceId+'|'+ability.id+'" '+(!unlocked||arena.status!=="fighting"||fighter.hp<=0||cooldown>0?"disabled":"")+'><span class="skill-kind">'+(ability.kind==="ultimate"?"ULT":"ACTIVE")+'</span><b>'+ability.name+'</b><small>'+fighter.name+' · '+label+'</small></button>';
     }).join("");
-  }).join("") || '<div class="muted small">Сначала добавь бойцов в команду.</div>';
-
-  const result = document.getElementById("arena-result");
-  if (arena.status === "ready") {
-    result.innerHTML = '<button class="button-primary arena-main-action" data-arena-start>НАЧАТЬ БОЙ</button>';
-  } else if (arena.status === "empty-squad") {
-    result.innerHTML = '<p>Нет доступных бойцов.</p><button class="button-primary" data-go="team">СОБРАТЬ ОТРЯД</button>';
-  } else if (arena.status === "victory" && !arena.rewardClaimed) {
-    result.innerHTML = '<div class="result-title victory-title">ПОБЕДА · НАГРАДА ГОТОВА</div><button class="button-primary arena-main-action" data-arena-reward>ЗАБРАТЬ · 75 ◈ + 8 ✧</button>';
-  } else if (arena.status === "victory") {
-    result.innerHTML = '<div class="result-title victory-title">НАГРАДА ПОЛУЧЕНА</div><button class="button-secondary" data-arena-retry>СЛЕДУЮЩИЙ БОЙ</button>';
-  } else if (arena.status === "defeat") {
-    result.innerHTML = '<div class="result-title defeat-title">ОТРЯД НЕ УДЕРЖАЛ АРЕНУ</div><button class="button-primary" data-arena-retry>ПОВТОРИТЬ БОЙ</button>';
-  } else {
-    result.innerHTML = "";
-  }
-  document.getElementById("arena-event").textContent = arena.lastEvent;
+  }).join("")||'<div class="muted small">Сначала добавь бойцов в команду.</div>';
+  const result=document.getElementById("arena-result");
+  if(arena.status==="ready") result.innerHTML='<button class="button-primary arena-main-action" data-arena-start>НАЧАТЬ БОЙ</button>';
+  else if(arena.status==="empty-squad") result.innerHTML='<p>Нет доступных бойцов.</p><button class="button-primary" data-go="team">СОБРАТЬ ОТРЯД</button>';
+  else if(arena.status==="victory"&&!arena.rewardClaimed) result.innerHTML='<div class="result-title victory-title">ПОБЕДА · НАГРАДА ГОТОВА</div><button class="button-primary arena-main-action" data-arena-reward>ЗАБРАТЬ · 75 ◈ + 8 ✧</button>';
+  else if(arena.status==="victory") result.innerHTML='<div class="result-title victory-title">НАГРАДА ПОЛУЧЕНА</div><button class="button-secondary" data-arena-retry>СЛЕДУЮЩИЙ БОЙ</button>';
+  else if(arena.status==="defeat") result.innerHTML='<div class="result-title defeat-title">ОТРЯД НЕ УДЕРЖАЛ АРЕНУ</div><button class="button-primary" data-arena-retry>ПОВТОРИТЬ БОЙ</button>';
+  else result.innerHTML="";
+  document.getElementById("arena-event").textContent=arena.lastEvent;
 }
 function renderBattle() {
-  const preview = getBattlePreview(state.incremental, state.battle, squadSpecies(), state.style);
-  document.getElementById("battle-chapter").textContent = "ГЛАВА " + state.battle.chapter;
-  document.getElementById("battle-wave").textContent = state.incremental.wave;
-  document.getElementById("battle-wave-kind").textContent = preview.enemy.kind === "boss" ? "БОСС · " + preview.enemy.name : preview.enemy.kind === "elite" ? "ЭЛИТНЫЙ ПРОТИВНИК" : "Обычный противник";
-  const nextBoss = [10, 25, 45].find((wave) => wave >= state.incremental.wave);
-  document.getElementById("battle-next-boss").textContent = nextBoss ? "БОСС · ВОЛНА " + nextBoss : "РУБЕЖ ОТКРЫТ";
-  document.getElementById("battle-boss-state").textContent = state.battle.lastOutcome === "defeat" ? "Отряд остановлен" : state.battle.bossesDefeated + " боссов побеждено";
-  const progress = Math.round(preview.progress * 100);
-  document.getElementById("battle-progress").style.width = progress + "%";
-  document.getElementById("battle-progress-label").textContent = progress + "%";
-  document.getElementById("battle-dps").textContent = preview.squad.dps.toFixed(1);
-  document.getElementById("battle-durability").textContent = Math.round(preview.squad.durability + preview.squad.healing * preview.fightSeconds);
-  document.getElementById("ally-fighter").innerHTML = state.squad.filter(Boolean).map((id) => {
-    const specimen = instanceById(id);
-    return specimen ? art(get(specimen.speciesId)) : "";
+  const preview=getBattlePreview(state.incremental,state.battle,squadSpecies(),state.style), progress=Math.round(preview.progress*100);
+  document.getElementById("battle-chapter").textContent="ГЛАВА "+state.battle.chapter;
+  document.getElementById("battle-wave").textContent=state.incremental.wave;
+  document.getElementById("battle-wave-kind").textContent=preview.enemy.kind==="boss"?"БОСС · "+preview.enemy.name:preview.enemy.kind==="elite"?"ЭЛИТНЫЙ ПРОТИВНИК":"Обычный противник";
+  const nextBoss=[10,25,45].find(wave=>wave>=state.incremental.wave);
+  document.getElementById("battle-next-boss").textContent=nextBoss?"БОСС · ВОЛНА "+nextBoss:"РУБЕЖ ОТКРЫТ";
+  document.getElementById("battle-boss-state").textContent=state.battle.lastOutcome==="defeat"?"Отряд остановлен":state.battle.bossesDefeated+" боссов побеждено";
+  document.getElementById("battle-progress").style.width=progress+"%";
+  document.getElementById("battle-progress-label").textContent=progress+"%";
+  document.getElementById("battle-dps").textContent=preview.squad.dps.toFixed(1);
+  document.getElementById("battle-durability").textContent=Math.round(preview.squad.durability+preview.squad.healing*preview.fightSeconds);
+  document.getElementById("ally-fighter").innerHTML=state.squad.filter(Boolean).map((id,index)=>{
+    const specimen=instanceById(id), creature=specimen?get(specimen.speciesId):null;
+    return specimen&&creature?'<div class="field-hero" style="--hero-accent:'+(creature.visual?.c1||"#73d8ed")+';--unit-order:'+index+'">'+art(creature)+'<b>'+creature.name+'</b></div>':"";
   }).join("");
-  document.getElementById("enemy-fighter").innerHTML = '<div class="enemy-core">◈</div><b>' + preview.enemy.name + '</b>';
-  const log = document.getElementById("battle-log");
-  log.textContent = state.battle.lastOutcome === "defeat"
-    ? "Отряд остановился у " + state.battle.lastEnemy + ". Усиль бойцов или смени тактику."
-    : "Автобой · " + preview.enemy.name + " · расчётное время " + Math.ceil(preview.fightSeconds) + " сек.";
+  const enemyCount=preview.enemy.kind==="boss"?1:preview.enemy.kind==="elite"?2:4;
+  const bodies=Array.from({length:enemyCount},(_,index)=>'<span class="field-monster '+preview.enemy.kind+'" style="--monster-order:'+index+'"><i></i></span>').join("");
+  document.getElementById("enemy-fighter").innerHTML='<div class="field-monster-pack '+preview.enemy.kind+'">'+bodies+'</div><b class="field-enemy-name">'+preview.enemy.name+'</b><small>'+(preview.enemy.kind==="boss"?"БОСС РУБЕЖА":preview.enemy.kind==="elite"?"ЭЛИТНАЯ ЦЕЛЬ":enemyCount+" ЦЕЛИ В ВОЛНЕ")+'</small>';
+  document.getElementById("field-wave-number").textContent="ВОЛНА "+String(state.incremental.wave).padStart(3,"0");
+  document.getElementById("field-wave-kind").textContent=preview.enemy.kind==="boss"?"БОСС · "+preview.enemy.name:preview.enemy.kind==="elite"?"ЭЛИТНАЯ ВОЛНА":"ОЧЕРЕДНАЯ АТАКА РАЗЛОМА";
+  document.getElementById("field-progress-fill").style.width=progress+"%";
+  const field=document.getElementById("battlefield");
+  field.classList.toggle("boss-wave",preview.enemy.kind==="boss"); field.classList.toggle("elite-wave",preview.enemy.kind==="elite");
+  document.getElementById("battle-log").textContent=state.battle.lastOutcome==="defeat"?"Отряд остановился у "+state.battle.lastEnemy+". Усиль бойцов или смени тактику.":"Автобой · "+preview.enemy.name+" · расчётное время "+Math.ceil(preview.fightSeconds)+" сек.";
 }
 function renderUpgrades() {
   const definitions = [
@@ -380,7 +373,13 @@ function openReveal() {
   document.getElementById("reveal-rarity").textContent = creature.rarity.toUpperCase();
   document.getElementById("reveal-rarity").className = "rarity " + creature.rarity;
   document.getElementById("reveal-copy").textContent = pending.duplicate ? "Дубликат найденного вида. Он превратится в фрагменты развития." : creature.desc;
-  document.getElementById("reveal-creature").innerHTML = art(creature);
+  const transformation=creature.transformation||{};
+  document.getElementById("reveal-sealed").textContent=(transformation.sealedForm||"Запечатанная капсула").toUpperCase();
+  document.getElementById("reveal-active").textContent=(transformation.activeForm||creature.name).toUpperCase();
+  const colors=creature.visual||{};
+  document.getElementById("reveal-modal").style.setProperty("--creature-primary",colors.c1||"#73d8ed");
+  document.getElementById("reveal-modal").style.setProperty("--creature-secondary",colors.c2||"#d6eeff");
+  document.getElementById("reveal-creature").innerHTML=art(creature);
   ["shell-left", "shell-right", "reveal-core", "reveal-creature"].forEach((id) => {
     const element = document.getElementById(id);
     element.className = element.className.replace(" open", "").replace(" show", "");

@@ -51,18 +51,13 @@
           </div>
 
           <div class="battle-scene" id="arena-scene">
-            <div class="scene-grid"></div>
-            <div class="scene-rings"></div>
-            <div class="enemy-presentation">
-              <div class="enemy-crest"><i></i><b>RIFT ENTITY</b></div>
-              <div class="rift-creature" aria-hidden="true"><span class="rift-core">◈</span><i class="rift-horn left"></i><i class="rift-horn right"></i></div>
-              <div class="enemy-copy"><div class="eyebrow">ПРОТИВНИК · РАЗЛОМ</div><h2 id="arena-enemy-name">Разоритель</h2><p id="arena-enemy-title">Нарушитель границы</p></div>
-              <div class="enemy-health">
-                <div class="health-caption"><span>ЦЕЛОСТНОСТЬ</span><b id="arena-enemy-hp-text">360 / 360</b></div>
-                <div class="health-track enemy-health-track"><span id="arena-enemy-hp" style="width:100%"></span></div>
-              </div>
-              <div class="enemy-intent"><span class="intent-icon">!</span><span id="arena-intent">Ожидает начала боя</span></div>
-            </div>
+            <div class="scene-grid"></div><div class="scene-rings"></div>
+            <div class="arena-combat-lane"><div class="arena-combatants" id="arena-combatants" aria-label="Бойцы игрока"></div><div class="arena-duel-vs">VS</div>
+              <div class="enemy-presentation"><div class="enemy-crest"><i></i><b>RIFT ENTITY</b></div>
+                <div class="rift-creature" aria-hidden="true"><span class="rift-core">◈</span><i class="rift-horn left"></i><i class="rift-horn right"></i></div>
+                <div class="enemy-copy"><div class="eyebrow">ПРОТИВНИК · РАЗЛОМ</div><h2 id="arena-enemy-name">Разоритель</h2><p id="arena-enemy-title">Нарушитель границы</p></div>
+                <div class="enemy-health"><div class="health-caption"><span>ЦЕЛОСТНОСТЬ</span><b id="arena-enemy-hp-text">360 / 360</b></div><div class="health-track enemy-health-track"><span id="arena-enemy-hp" style="width:100%"></span></div></div>
+                <div class="enemy-intent"><span class="intent-icon">!</span><span id="arena-intent">Ожидает начала боя</span></div></div></div>
             <div class="scene-floor"></div>
             <div class="scene-caption"><span>ARCHIVE ARENA</span><span>SIMULATION BUILD · 0.6</span></div>
           </div>
@@ -129,7 +124,12 @@
     <section class="screen" id="screen-expedition">
       <div class="screen-heading"><div><div class="eyebrow">EXPEDITION · AUTO DEFENSE</div><h1>Экспедиция</h1><p>Пока ты занимаешься коллекцией, отряд автоматически удерживает рубеж и добывает ресурсы.</p></div><span class="collection-counter" id="battle-chapter">ГЛАВА 1</span></div>
       <div class="expedition-stats"><article class="expedition-stat"><span>ТЕКУЩАЯ ВОЛНА</span><b id="battle-wave">1</b><small id="battle-wave-kind">Обычный противник</small></article><article class="expedition-stat"><span>СЛЕДУЮЩИЙ РУБЕЖ</span><b id="battle-next-boss">Волна 10</b><small id="battle-boss-state">Страж ждёт вызова</small></article></div>
-      <div class="expedition-field" id="battlefield"><div class="expedition-fighter" id="ally-fighter"></div><div class="expedition-vs">VS</div><div class="expedition-fighter enemy" id="enemy-fighter"></div></div>
+      <div class="expedition-field" id="battlefield" aria-label="Поле автоматической обороны">
+        <div class="field-skyline"></div><div class="field-readout"><b id="field-wave-number">ВОЛНА 001</b><span id="field-wave-kind">АТАКА РАЗЛОМНЫХ СУЩЕСТВ</span></div>
+        <div class="field-label field-label-team">АРХИВНЫЙ ОТРЯД</div><div class="expedition-fighter" id="ally-fighter"></div>
+        <div class="field-tower"><div class="tower-halo"></div><div class="tower-core">✧</div><b>ARCHIVE</b><small>DEFENCE CORE</small><span class="tower-base"></span></div>
+        <div class="field-enemy-wave" id="enemy-fighter"></div><div class="field-label field-label-enemy">НАСТУПАЮЩИЕ</div>
+        <div class="field-ground"></div><div class="field-progress"><span id="field-progress-fill"></span></div></div>
       <section class="expedition-panel"><div class="health-caption"><span>ПРОГРЕСС СТОЛКНОВЕНИЯ</span><b id="battle-progress-label">0%</b></div><div class="health-track"><span id="battle-progress" style="width:0%"></span></div><div class="expedition-metrics"><div><small>УРОН ОТРЯДА</small><b id="battle-dps">0</b></div><div><small>ЖИВУЧЕСТЬ</small><b id="battle-durability">0</b></div></div><div class="expedition-log" id="battle-log">Экспедиция готовится…</div></section>
       <section class="upgrade-section"><div class="panel-title"><div><div class="eyebrow">ARCHIVE RESEARCH</div><h2>Постоянные исследования</h2></div></div><div class="upgrade-grid" id="upgrade-grid"></div></section>
     </section>
@@ -141,7 +141,7 @@
   </main>
 </div>
 
-<div class="modal" id="reveal-modal"><div class="modal-box"><button class="close-x" id="close-reveal" aria-label="Закрыть">×</button><div class="eyebrow">CAPSULE TERMINAL · REVEAL</div><h2 id="reveal-heading">Капсула обнаружена</h2><div class="reveal-stage"><div class="reveal-core" id="reveal-core"></div><div class="shell left" id="shell-left"></div><div class="shell right" id="shell-right"></div><div class="reveal-creature" id="reveal-creature"></div></div><div class="rarity" id="reveal-rarity">RARE</div><h2 id="reveal-name">Эмберхорн</h2><p class="sub" id="reveal-copy">Капсула раскрывается…</p><button class="button-primary reveal-claim" id="claim-reveal">ЗАБРАТЬ В КОЛЛЕКЦИЮ</button></div></div>
+<div class="modal" id="reveal-modal"><div class="modal-box"><button class="close-x" id="close-reveal" aria-label="Закрыть">×</button><div class="eyebrow">CAPSULE TERMINAL · REVEAL</div><h2 id="reveal-heading">Капсула обнаружена</h2><div class="reveal-stage"><div class="reveal-core" id="reveal-core"></div><div class="shell left" id="shell-left"></div><div class="shell right" id="shell-right"></div><div class="reveal-creature" id="reveal-creature"></div></div><div class="reveal-transform-row"><span id="reveal-sealed">ЗАПЕЧАТАННАЯ ФОРМА</span><b>→</b><span id="reveal-active">АКТИВНАЯ ФОРМА</span></div><div class="rarity" id="reveal-rarity">RARE</div><h2 id="reveal-name">Эмберхорн</h2><p class="sub" id="reveal-copy">Капсула раскрывается…</p><button class="button-primary reveal-claim" id="claim-reveal">ЗАБРАТЬ В КОЛЛЕКЦИЮ</button></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script type="module" src="./app.js"></script>
 </body>

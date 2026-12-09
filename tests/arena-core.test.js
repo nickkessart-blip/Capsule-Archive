@@ -105,3 +105,5 @@ test("Arena session can be restored only for the exact saved squad and valid enc
   assert.equal(isArenaSessionCompatible(corrupted,save.collection,save.squad),false);
   assert.equal(isArenaSessionCompatible(null,save.collection,save.squad),false);
 });
+
+test("combatants expose short visual action pulses",()=>{const {arena}=readyEncounter();startArenaEncounter(arena);stepArenaEncounter(arena,0.5);assert.ok(arena.team.some(x=>x.attackPulse>0));stepArenaEncounter(arena,2);assert.ok(arena.enemy.attackPulse>0||arena.team.some(x=>x.hitPulse>0));});

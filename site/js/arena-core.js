@@ -33,7 +33,10 @@ function createFighter(instance, definition, index, attackMultiplier = 1) {
     attackInterval: 1 / Math.max(0.35, profile.speed),
     attackTimer: 0.45 + index * 0.12,
     supportTimer: 1.7,
-    abilityCooldowns: {}
+    abilityCooldowns: {},
+    attackPulse: 0,
+    hitPulse: 0,
+    abilityPulse: 0
   };
 }
 
@@ -78,7 +81,8 @@ export function createArenaEncounter(collection, squad, encounterId = "training"
       hp: encounter.hp,
       attack: encounter.attack * style.enemyDamage,
       attackInterval: encounter.attackInterval * style.enemyTempo,
-      attackTimer: 2.4
+      attackTimer: 2.4,
+      attackPulse: 0
     },
     commands: {
       focus: { cooldown: 0, duration: 0 },
@@ -137,6 +141,8 @@ function performEnemyAttack(state) {
   state.shield -= absorbed;
   damage = Math.max(0, Math.round(damage - absorbed));
   target.hp = Math.max(0, target.hp - damage);
+  target.hitPulse = 0.42;
+  state.enemy.attackPulse = 0.42;
   state.lastEvent = target.hp > 0
     ? state.enemy.name + " атакует " + target.name + " · -" + damage + " HP."
     : target.name + " выведен из строя!";
@@ -151,11 +157,15 @@ export function stepArenaEncounter(state, deltaSeconds) {
   if (delta <= 0) return state;
 
   state.elapsedSeconds += delta;
+  state.enemy.attackPulse = Math.max(0, (state.enemy.attackPulse || 0) - delta);
   for (const command of Object.values(state.commands)) {
     command.cooldown = Math.max(0, command.cooldown - delta);
     command.duration = Math.max(0, command.duration - delta);
   }
   for (const fighter of state.team) {
+    fighter.attackPulse = Math.max(0, (fighter.attackPulse || 0) - delta);
+    fighter.hitPulse = Math.max(0, (fighter.hitPulse || 0) - delta);
+    fighter.abilityPulse = Math.max(0, (fighter.abilityPulse || 0) - delta);
     for (const abilityId of Object.keys(fighter.abilityCooldowns)) {
       fighter.abilityCooldowns[abilityId] = Math.max(0, fighter.abilityCooldowns[abilityId] - delta);
     }
@@ -165,6 +175,7 @@ export function stepArenaEncounter(state, deltaSeconds) {
       let damage = fighter.attack * (state.commands.focus.duration > 0 ? 1.35 : 1);
       damage = Math.max(1, Math.round(damage));
       state.enemy.hp = Math.max(0, state.enemy.hp - damage);
+      fighter.attackPulse = 0.38;
       fighter.attackTimer += fighter.attackInterval;
       if (state.enemy.hp === 0) break;
     }
@@ -223,6 +234,7 @@ export function useArenaAbility(state, instanceId, abilityId) {
   if ((fighter.abilityCooldowns[abilityId] || 0) > 0) return { used: false, reason: "cooldown" };
 
   const ultimate = ability.kind === "ultimate";
+  fighter.abilityPulse = 0.62;
   const multiplier = ultimate ? 6.2 : 4.1;
   if (fighter.roleId === "support") {
     const ratio = ultimate ? 0.38 : 0.23;
