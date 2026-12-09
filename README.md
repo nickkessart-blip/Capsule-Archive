@@ -24,7 +24,7 @@ Automatic squad combat → Credits and wave milestones → boosters and upgrades
 2. `docs/GAME_BIBLE.md`.
 3. `docs/INCREMENTAL_SYSTEMS.md` — genre contract and progression architecture.
 4. `docs/BOOSTER_PACK_HEROES_FOUNDATION.md` and `docs/DIMENSIONS_FOUNDATION.md`.
-5. `docs/CORE_LOOP.md`, `docs/COLLECTION_AND_PACKS.md`, `docs/DEFENSE_BATTLE_SPEC.md`.
+5. `docs/CORE_LOOP.md`, `docs/COLLECTION_AND_PACKS.md`, `docs/DEFENSE_BATTLE_SPEC.md`, `docs/AUTO_BATTLE_SPEC.md`.
 6. `docs/MVP_SCOPE.md`, `docs/ROADMAP.md`, `docs/TECHNICAL_ARCHITECTURE.md`.
 7. `docs/DEVKIT_INTEGRATION.md`, `docs/DECISIONS.md`, `docs/OPEN_QUESTIONS.md`.
 8. `docs/AI_HANDOFF.md`, art/asset documents and `research/REFERENCE_CATALOG.md`.
