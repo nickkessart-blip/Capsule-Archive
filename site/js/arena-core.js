@@ -266,3 +266,23 @@ export function claimArenaReward(save, encounterState) {
   encounterState.rewardClaimed = true;
   return { claimed: true, ...encounterState.rewards };
 }
+
+
+export function isArenaSessionCompatible(session, collection, squad) {
+  if (!session || typeof session !== "object") return false;
+  const statuses = ["ready", "fighting", "victory", "defeat", "empty-squad"];
+  if (!statuses.includes(session.status) || session.encounterId !== "training") return false;
+  if (!Array.isArray(session.team) || !session.enemy || !session.commands) return false;
+  const expectedIds = (Array.isArray(squad) ? squad : []).filter(Boolean);
+  const actualIds = session.team.map((fighter) => fighter?.instanceId);
+  if (expectedIds.length !== actualIds.length || expectedIds.some((id, index) => id !== actualIds[index])) return false;
+  if (session.team.some((fighter) => !collection?.instances?.some((item) => item.instanceId === fighter.instanceId && item.speciesId === fighter.speciesId))) return false;
+  if (!Number.isFinite(session.enemy.hp) || !Number.isFinite(session.enemy.maxHp) || session.enemy.maxHp <= 0) return false;
+  if (session.enemy.hp < 0 || session.enemy.hp > session.enemy.maxHp) return false;
+  if (!Number.isFinite(session.elapsedSeconds) || session.elapsedSeconds < 0) return false;
+  if (typeof session.rewardClaimed !== "boolean" || !session.rewards) return false;
+  return ["focus", "guard"].every((id) =>
+    Number.isFinite(session.commands[id]?.cooldown) &&
+    Number.isFinite(session.commands[id]?.duration)
+  );
+}
