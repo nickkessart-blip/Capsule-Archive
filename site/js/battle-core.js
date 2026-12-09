@@ -78,7 +78,7 @@ function getSquadStats(team, styleName, upgrades) {
     healing,
     mitigation,
     control,
-    durability: hp + healing * 90
+    durability: hp
   };
 }
 
