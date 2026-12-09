@@ -441,8 +441,7 @@ if (offline.credits || offline.waves || offline.bosses) {
 }
 save();
 refresh();
-const hashScreen = location.hash.slice(1);
-if (hashScreen && document.getElementById("screen-" + hashScreen)) go(hashScreen);
+history.replaceState(null, "", "#arena");
 let activeCheckpoint = Date.now();
 window.setInterval(() => {
   const now = Date.now();
