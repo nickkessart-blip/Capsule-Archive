@@ -73,7 +73,8 @@ function getSquadStats(team, styleName, upgrades) {
   return {
     members: members.length,
     roles: [...roles],
-    baseDps: rawDps * style.attack * comboBonus,\n    dps: rawDps * style.attack * comboBonus * upgradeMultiplier,
+    baseDps: rawDps * style.attack * comboBonus,
+    dps: rawDps * style.attack * comboBonus * upgradeMultiplier,
     hp,
     healing,
     mitigation,
