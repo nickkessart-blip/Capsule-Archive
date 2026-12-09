@@ -15,7 +15,7 @@ let state = load();
 let currentFilter = "Все";
 let selected = "emberhorn";
 let currentScreen = "arena";
-let arenaSession = createArenaEncounter(state.collection, state.squad);
+let arenaSession = createArenaEncounter(state.collection, state.squad, "training", state.style);
 let lastArenaTick = Date.now();
 let lastArenaRender = 0;
 
@@ -237,7 +237,7 @@ function go(screen) {
   history.replaceState(null, "", "#" + screen);
 }
 function resetArena() {
-  arenaSession = createArenaEncounter(state.collection, state.squad);
+  arenaSession = createArenaEncounter(state.collection, state.squad, "training", state.style);
   renderArena();
 }
 
@@ -270,6 +270,7 @@ document.getElementById("species-detail").addEventListener("click", (event) => {
     return;
   }
   save();
+  if (arenaSession.status !== "fighting") resetArena();
   refresh();
   showToast("Ранг повышен до " + result.instance.rank);
 });
@@ -292,6 +293,7 @@ document.getElementById("style-row").addEventListener("click", (event) => {
   if (!button) return;
   state.style = button.dataset.style;
   save();
+  if (arenaSession.status !== "fighting") resetArena();
   renderTeam();
   renderBattle();
 });

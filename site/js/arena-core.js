@@ -13,7 +13,7 @@ export const ARENA_ENCOUNTERS = Object.freeze({
   })
 });
 
-function createFighter(instance, definition, index) {
+function createFighter(instance, definition, index, attackMultiplier = 1) {
   const profile = getCreatureCombatProfile(instance.speciesId);
   return {
     instanceId: instance.instanceId,
@@ -26,7 +26,7 @@ function createFighter(instance, definition, index) {
     unlockedAbilityIds: [...instance.unlockedAbilityIds],
     maxHp: profile.hp,
     hp: profile.hp,
-    attack: profile.attack,
+    attack: profile.attack * attackMultiplier,
     speed: profile.speed,
     healing: profile.heal,
     mitigation: profile.mitigation,
@@ -37,23 +37,35 @@ function createFighter(instance, definition, index) {
   };
 }
 
-export function createArenaEncounter(collection, squad, encounterId = "training") {
+export function createArenaEncounter(collection, squad, encounterId = "training", styleName = "Rush") {
   const encounter = ARENA_ENCOUNTERS[encounterId];
   if (!encounter) throw new RangeError("Unknown Arena encounter: " + encounterId);
   if (!Array.isArray(squad)) throw new TypeError("Arena squad must be an array");
 
+  const styles = {
+    Rush: { attack: 1.12, enemyDamage: 0.9, enemyTempo: 1 },
+    Guard: { attack: 0.96, enemyDamage: 0.72, enemyTempo: 1 },
+    Control: { attack: 1.02, enemyDamage: 0.9, enemyTempo: 1.15 },
+    Combo: { attack: 1.08, enemyDamage: 0.9, enemyTempo: 1 }
+  };
+  const style = styles[styleName] || styles.Rush;
+  const squadIds = squad.filter(Boolean);
+  const roleIds = squadIds.map((instanceId) => collection?.instances?.find((item) => item.instanceId === instanceId)?.speciesId)
+    .filter(Boolean).map((speciesId) => getCreatureDefinition(speciesId)?.roleId).filter(Boolean);
+  const comboBonus = styleName === "Combo" && roleIds.length === 3 && new Set(roleIds).size === 3 ? 1.12 : 1;
   const members = squad
     .filter(Boolean)
     .map((instanceId, index) => {
       const instance = collection?.instances?.find((item) => item.instanceId === instanceId);
       if (!instance) return null;
       const definition = getCreatureDefinition(instance.speciesId);
-      return definition ? createFighter(instance, definition, index) : null;
+      return definition ? createFighter(instance, definition, index, style.attack * comboBonus) : null;
     })
     .filter(Boolean);
 
   return {
     encounterId,
+    style: styleName,
     status: members.length ? "ready" : "empty-squad",
     elapsedSeconds: 0,
     team: members,
@@ -64,8 +76,8 @@ export function createArenaEncounter(collection, squad, encounterId = "training"
       description: encounter.description,
       maxHp: encounter.hp,
       hp: encounter.hp,
-      attack: encounter.attack,
-      attackInterval: encounter.attackInterval,
+      attack: encounter.attack * style.enemyDamage,
+      attackInterval: encounter.attackInterval * style.enemyTempo,
       attackTimer: 2.4
     },
     commands: {
