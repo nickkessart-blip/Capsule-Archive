@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.5.1 — Seeded capsule opening — 2026-12-10
+- Added a reproducible 32-bit seeded random stream for pack rarity and species selection.
+- Centralized pack opening into one domain transaction: validate pool, preserve pending pull, charge Credits once and save the seed/result before reveal.
+- Reopening a pending capsule resumes the exact same result; a second pack cannot be charged until the pending result is claimed.
+- Save validation accepts old pending pulls without a seed and validates seed values when present.
+- Added regression coverage for seeded replay, seed bounds, one-time spending, pending reveal persistence and insufficient funds.
+- Functional reveal animation and final pack UX remain prototype-level.
+
 ## 0.5.0 — Shared creature and specimen foundation — 2026-12-10
 - Added one canonical creature definition catalog for identity, rarity, role, base combat stats, three ability slots, transformation stages and atlas references.
 - Added persistent CreatureInstance records with stable IDs, level/XP/rank, fragments, duplicate history, acquisition metadata and unlocked abilities.

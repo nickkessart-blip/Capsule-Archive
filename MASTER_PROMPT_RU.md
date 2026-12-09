@@ -17,7 +17,7 @@ Capsule Archive = Bakugan Dimensions + Booster Pack Heroes.
 
 ## 4. КОЛЛЕКЦИЯ
 Единый CreatureDefinition содержит личность, редкость, роль, базовые характеристики, способности, трансформацию и визуальные ссылки. CreatureInstance хранит стабильный ID, вид, уровень, XP, ранг, фрагменты, историю дубликатов, источник получения и открытые способности. Squad хранит только IDs экземпляров.
-На MVP один связанный экземпляр каждого обнаруженного вида; дубликат превращается в 5 фрагментов и 45 Credits. Ранг 1/2 открывает active/ultimate метаданные способностей. Это основа данных, не готовая система Arena-умений.
+На MVP один связанный экземпляр каждого обнаруженного вида; дубликат превращается в 5 фрагментов и 45 Credits. Ранг 1/2 открывает active/ultimate метаданные способностей. Это основа данных, не готовая система Arena-умений. Pack opening уже использует воспроизводимый seed, сохраняет конкретный pending pull до reveal и списывает Credits только один раз.
 
 ## 5. МЕТА-ПРОГРЕССИЯ
 Credits — бустеры и базовые улучшения. Mastery — постоянные исследования/автоматизация. Species Fragments — развитие конкретного экземпляра. Arena даёт активные награды и испытания; Expedition — повторяемый ресурсный поток. Ни один режим не должен обесценивать другой. Не добавлять валюту без отдельного назначения и не продавать paid random packs.
@@ -26,7 +26,7 @@ Credits — бустеры и базовые улучшения. Mastery — п�
 Доступ к Archive, Booster Terminal, Arena, Expedition, Training и Chapters. Не заставлять ходить по карте ради базовых функций.
 
 ## 7. ЧЕСТНОЕ СОСТОЯНИЕ
-Runtime 0.5.0 содержит общие определения/экземпляры существ, squad references, rank unlock metadata и миграцию schema v1/v2 → v3. Expedition 0.4.1 foundation сохранён. Полноценной Arena, исполнения active abilities, законченной seeded booster/reveal loop и полноценного dual-mode UI ещё нет.
+Runtime 0.5.1 содержит общие определения/экземпляры существ, squad references, rank unlock metadata, seeded pending pack transaction и миграцию schema v1/v2 → v3. Expedition 0.4.1 foundation сохранён. Полноценной Arena, исполнения active abilities, полностью отполированной reveal loop и полноценного dual-mode UI ещё нет.
 
 ## 8. ТЕХНИКА
 Web-first, static hosting, ES modules. creature-data.js — единственный источник CreatureDefinition; collection-core.js — единственный источник CreatureInstance/collection rules. Domain logic независима от renderer. Offline simulation детерминирована, ограничена и защищена от двойных наград/отката часов. Сохранения версионируются. Слабый ПК и Android — ограничения с самого начала. Без тяжёлого 3D/runtime CDN.

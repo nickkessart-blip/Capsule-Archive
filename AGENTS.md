@@ -10,7 +10,7 @@ README.md, MASTER_PROMPT_RU.md, docs/GAMEPLAY_VISION.md, docs/GAME_BIBLE.md, doc
 - Существа и битвы — эмоциональный центр; idle — мета-прогрессия и удобство.
 - Предпочтительная архитектура: Arena/Direct Battles + Expedition/Auto Defense на общей коллекции.
 - Модель управления Arena требует прототипа.
-- Runtime 0.5.0 содержит общую модель CreatureDefinition/CreatureInstance и Expedition prototype, но не полноценную Arena.
+- Runtime 0.5.1 содержит общую модель CreatureDefinition/CreatureInstance, сохраняемый seeded pack opening и Expedition prototype, но не полноценную Arena.
 - Prestige не входит в ближайший MVP.
 
 ## Shared creature model
@@ -24,7 +24,7 @@ README.md, MASTER_PROMPT_RU.md, docs/GAMEPLAY_VISION.md, docs/GAME_BIBLE.md, doc
 - Миграция schema v1/v2 → v3 обязательна; никогда не сбрасывать существующие сохранения. Незакреплённые старые фрагменты должны сохраняться до обнаружения вида.
 
 ## Economy/collection
-Прототипные ресурсы: Credits, Mastery, Species Fragments. У каждого отдельное назначение. Прозрачные вероятности бустеров, seedable pulls, полезные дубликаты. Никаких paid random packs.
+Прототипные ресурсы: Credits, Mastery, Species Fragments. У каждого отдельное назначение. Прозрачные вероятности бустеров, seedable pulls, полезные дубликаты. Пул должен открываться через startPackOpening: единое списание Credits, seed и конкретный результат сохраняются в pending до reveal. Нельзя повторно списывать валюту при возобновлении pending. Никаких paid random packs.
 
 ## IP/assets
 Все существа, капсулы, мир, UI, лор, звук и графика должны быть оригинальными или очищенными по лицензии. Референсы не являются источниками ассетов. Внешние ассеты записывать в docs/ASSET_CATALOG.md. Не генерировать изображения без явной просьбы в текущем запросе.
